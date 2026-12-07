@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { posts } from "@/lib/blog";
@@ -6,7 +6,7 @@ import { posts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog & conseils — Développeur Freelance Bordeaux",
   description:
-    "Conseils pratiques sur la création de sites, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
   keywords: [
     "blog développeur Bordeaux",
     "conseils création site web",
@@ -16,6 +16,21 @@ export const metadata: Metadata = {
     "veille tech freelance",
   ],
   alternates: { canonical: "https://www.gregodev.com/blog" },
+  openGraph: {
+    title: "Blog & conseils — Développeur Freelance Bordeaux",
+    description: "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    url: "https://www.gregodev.com/blog",
+    siteName: "GregoDev",
+    locale: "fr_FR",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & conseils — Développeur Freelance Bordeaux",
+    description: "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function BlogPage() {

@@ -6,7 +6,7 @@ import { ExternalLink, MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "À propos — Grégoire, développeur freelance Bordeaux",
   description:
-    "Je m'appelle Grégoire, j'ai 32 ans et je suis développeur freelance à Bordeaux. Parcours atypique, autodidacte, spécialisé Next.js, TypeScript et Tailwind CSS.",
+    "Grégoire Pelizzardi, développeur freelance à Bordeaux : des outils digitaux sur mesure pour les organisations de toutes tailles, en France et ailleurs.",
   keywords: [
     "développeur freelance Bordeaux",
     "Grégoire Pelizzardi",
@@ -18,11 +18,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "À propos — Grégoire, développeur freelance Bordeaux",
     description:
-      "Parcours atypique : préparateur auto, commercial, puis développeur freelance. Je construis des outils digitaux pour les freelances et TPE.",
+      "Développeur freelance basé à Bordeaux, je construis des outils digitaux pour les organisations de toutes tailles, en France et ailleurs.",
     url: "https://www.gregodev.com/about",
     type: "profile",
     siteName: "GregoDev",
     images: [{ url: "https://www.gregodev.com/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "À propos — Grégoire, développeur freelance Bordeaux",
+    description: "Développeur freelance basé à Bordeaux, je construis des outils digitaux pour les organisations de toutes tailles, en France et ailleurs.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -71,9 +77,10 @@ export default function AboutPage() {
               retrouve aujourd&apos;hui dans mon travail de dev freelance.
             </p>
             <p>
-              J&apos;ai créé GREGODEV pour accompagner les freelances et petites entreprises qui
-              n&apos;ont pas les moyens d&apos;une agence mais méritent un outil digital qui
-              travaille vraiment pour eux.
+              J&apos;ai créé GREGODEV pour accompagner les organisations de toutes tailles et de
+              tous secteurs : indépendants et entrepreneurs, TPE, PME, ETI, grandes entreprises,
+              associations, institutions et organismes publics. Depuis Bordeaux, je conçois des
+              outils digitaux qui travaillent pour eux, en France comme à l&apos;international.
             </p>
           </div>
 

@@ -8,29 +8,29 @@ import { fadeInUp, staggerContainer } from "@/lib/animations";
 const services = [
   {
     icon: Monitor,
-    title: "Sites Vitrines",
+    title: "Création et refonte de sites internet",
     tagline: "Un site qui convertit, pas juste qui informe",
     description:
       "Design sur-mesure, SEO optimisé, performances maximales. Un site qui reflète votre image et transforme les visiteurs en clients.",
   },
   {
     icon: Layers,
-    title: "Applications SaaS",
+    title: "Applications web et SaaS",
     tagline: "De l'idée au produit en production",
     description:
       "Architecture solide, authentification, base de données, tableau de bord — tout ce qu'il faut pour lancer votre produit.",
   },
   {
     icon: Cpu,
-    title: "Outils Internes",
+    title: "Outils internes et de gestion",
     tagline: "Automatisez ce qui vous fait perdre du temps",
     description:
       "CRM, tableau de bord, outil de gestion spécifique à votre métier. Développé pour s'intégrer à votre flux de travail existant.",
   },
   {
     icon: Sparkles,
-    title: "Automations IA",
-    tagline: "Faites travailler l'IA pour votre business",
+    title: "Automatisation et intégration IA",
+    tagline: "Faites travailler l'IA pour votre organisation",
     description:
       "Chatbots, traitement de documents, génération de contenu, analyse de données — l'IA au service de votre productivité.",
   },
@@ -57,7 +57,7 @@ export default function Services() {
               Services
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Des solutions numériques sur-mesure pour faire grandir votre activité.
+              Des solutions numériques sur-mesure pour les organisations de toutes tailles et de tous secteurs.
             </p>
           </motion.div>
 

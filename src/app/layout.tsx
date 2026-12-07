@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Providers from "@/components/Providers";
@@ -15,11 +15,11 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "GregoDev — Développeur Freelance Bordeaux",
+    default: "GregoDev — Développement web et IA à Bordeaux",
     template: "%s · GregoDev",
   },
   description:
-    "Grégoire, développeur freelance à Bordeaux. Création de sites vitrines, applications SaaS et outils internes pour freelances et TPE. Devis gratuit en 48h.",
+    "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
   keywords: [
     "développeur freelance Bordeaux",
     "création site web Bordeaux",
@@ -29,6 +29,10 @@ export const metadata: Metadata = {
     "application web Bordeaux",
     "développeur Next.js Bordeaux",
     "SaaS Bordeaux",
+    "création site internet France",
+    "développement application web SaaS",
+    "outils internes sur mesure",
+    "automatisation intelligence artificielle",
     "GregoDev",
   ],
   authors: [{ name: "Grégoire Pelizzardi", url: "https://www.gregodev.com" }],
@@ -40,9 +44,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "GregoDev — Développeur Freelance Bordeaux",
+    title: "GregoDev — Développement web et IA à Bordeaux",
     description:
-      "Grégoire, développeur freelance à Bordeaux. Création de sites vitrines, applications SaaS et outils internes pour freelances et TPE. Devis gratuit en 48h.",
+      "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
     url: "https://www.gregodev.com",
     siteName: "GregoDev",
     locale: "fr_FR",
@@ -52,15 +56,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "GregoDev - Développeur Freelance Bordeaux",
+        alt: "GregoDev - Développement web et IA à Bordeaux",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GregoDev — Développeur Freelance Bordeaux",
+    title: "GregoDev — Développement web et IA à Bordeaux",
     description:
-      "Grégoire, développeur freelance à Bordeaux. Création de sites vitrines, applications SaaS et outils internes pour freelances et TPE. Devis gratuit en 48h.",
+      "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
     images: ["/og-image.png"],
   },
 };

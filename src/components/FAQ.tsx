@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: "Vous travaillez hors Bordeaux ?",
-    a: "Oui, 100% remote. Peu importe où vous êtes en France, on collabore facilement par visio et messagerie.",
+    a: "Oui, je travaille à distance depuis Bordeaux, en France et à l'international. Nous collaborons par visio et messagerie, où que vous soyez.",
   },
   {
     q: "Est-ce que je garde la propriété de mon site ?",

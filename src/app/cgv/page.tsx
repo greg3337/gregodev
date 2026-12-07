@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,6 +9,21 @@ export const metadata: Metadata = {
   description:
     "Conditions Générales de Vente de GregoDev — Grégoire Pelizzardi, développeur freelance à Bordeaux. Tarifs, acompte, délais et médiation.",
   alternates: { canonical: "https://www.gregodev.com/cgv" },
+  openGraph: {
+    title: "CGV · GregoDev",
+    description: "Conditions Générales de Vente de GregoDev — Grégoire Pelizzardi, développeur freelance à Bordeaux. Tarifs, acompte, délais et médiation.",
+    url: "https://www.gregodev.com/cgv",
+    siteName: "GregoDev",
+    locale: "fr_FR",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CGV · GregoDev",
+    description: "Conditions Générales de Vente de GregoDev — Grégoire Pelizzardi, développeur freelance à Bordeaux. Tarifs, acompte, délais et médiation.",
+    images: ["/og-image.png"],
+  },
 };
 
 function H2({ children }: { children: React.ReactNode }) {

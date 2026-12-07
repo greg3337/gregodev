@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,7 +7,7 @@ import DevisSimulator from "@/components/DevisSimulator";
 export const metadata: Metadata = {
   title: "Simulateur de devis — Développeur Freelance Bordeaux",
   description:
-    "Estimez le budget de votre projet web en 2 questions. Site vitrine à partir de 490€, application SaaS dès 2 000€. Devis personnalisé gratuit en 48h à Bordeaux.",
+    "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
   keywords: [
     "simulateur devis site web",
     "devis site vitrine Bordeaux",
@@ -17,6 +17,21 @@ export const metadata: Metadata = {
     "estimation projet web",
   ],
   alternates: { canonical: "https://www.gregodev.com/devis" },
+  openGraph: {
+    title: "Simulateur de devis — Développeur Freelance Bordeaux",
+    description: "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
+    url: "https://www.gregodev.com/devis",
+    siteName: "GregoDev",
+    locale: "fr_FR",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Simulateur de devis — Développeur Freelance Bordeaux",
+    description: "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function DevisPage() {

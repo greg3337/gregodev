@@ -60,15 +60,14 @@ export default function Hero() {
           className="glow-text text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-foreground mb-6"
         >
           Je construis des outils digitaux{" "}
-          <span className="text-accent">qui travaillent pour vous</span>
+          <span className="text-accent">qui travaillent pour vous.</span>
         </motion.h1>
 
         <motion.p
           variants={fadeInUp}
           className="text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10"
         >
-          Sites vitrines, applications SaaS et outils internes pour freelances
-          et petites entreprises à Bordeaux
+          Sites internet, applications SaaS, outils internes et automatisations IA pour les organisations de toutes tailles et de tous secteurs d’activité.
         </motion.p>
 
         <motion.div

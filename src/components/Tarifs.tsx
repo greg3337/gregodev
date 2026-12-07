@@ -107,13 +107,13 @@ export default function Tarifs() {
         >
           <motion.div variants={fadeInUp} className="text-center mb-16">
             <span className="text-accent text-sm font-semibold uppercase tracking-widest">
-              Tarifs transparents
+              Nos offres
             </span>
             <h2 className="text-3xl md:text-5xl font-bold mt-2 text-foreground">
-              Investissement
+              Tarifs et prestations
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Des prix clairs, sans mauvaises surprises.
+              Des solutions adaptées à vos besoins et à votre budget.
             </p>
           </motion.div>
 

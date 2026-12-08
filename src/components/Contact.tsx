@@ -157,18 +157,6 @@ export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
-  const handlePrefill = useCallback((e: Event) => {
-    const message = (e as CustomEvent<{ message: string }>).detail.message;
-    setForm((f) => ({ ...f, message }));
-    setTouched((t) => ({ ...t, message: false }));
-    setErrors((err) => ({ ...err, message: "" }));
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("prefill-contact", handlePrefill);
-    return () => window.removeEventListener("prefill-contact", handlePrefill);
-  }, [handlePrefill]);
-
   const [form, setForm] = useState<FormData>({
     name: "",
     email: "",
@@ -183,6 +171,18 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const submission = useRef<{ payload: string; id: string } | null>(null);
   const submitting = useRef(false);
+
+  const handlePrefill = useCallback((e: Event) => {
+    const message = (e as CustomEvent<{ message: string }>).detail.message;
+    setForm((f) => ({ ...f, message }));
+    setTouched((t) => ({ ...t, message: false }));
+    setErrors((err) => ({ ...err, message: "" }));
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("prefill-contact", handlePrefill);
+    return () => window.removeEventListener("prefill-contact", handlePrefill);
+  }, [handlePrefill]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

@@ -421,11 +421,11 @@ export function DevisRecapPDF({
             <Text style={s.metaVal}>{quoteNumber}</Text>
           </View>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>DATE D'ÉMISSION</Text>
+            <Text style={s.metaKey}>DATE D&apos;ÉMISSION</Text>
             <Text style={s.metaVal}>{emissionDate}</Text>
           </View>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>VALABLE JUSQU'AU</Text>
+            <Text style={s.metaKey}>VALABLE JUSQU&apos;AU</Text>
             <Text style={s.metaVal}>{validityDate}</Text>
           </View>
           {timeline ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import {
@@ -96,6 +96,16 @@ function getQuote(plan: string): { plan: Plan; price: string; planLabel: string 
   return { plan: "sur-mesure", price: "À partir de 2 000€", planLabel: "Sur-mesure" };
 }
 
+function getInitialMessage(plan: string, withMaintenance: boolean | null, timeline: string) {
+  if (plan === "maintenance") {
+    return `Pack : Maintenance "Sérénité" (59€/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`;
+  }
+  const q = getQuote(plan);
+  const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
+  const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59€/mois" : "";
+  return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nDélai souhaité : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
+}
+
 // ─── Animation ───────────────────────────────────────────────────────────────
 
 const slide: Variants = {
@@ -142,7 +152,11 @@ export default function DevisSimulator() {
   });
   const [withMaintenance, setWithMaintenance] = useState<boolean | null>(null);
   const [timeline, setTimeline] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", address: "", message: "", consent: false });
+  const [formData, setFormData] = useState(() => ({
+    name: "", email: "", address: "",
+    message: packParam === "maintenance" ? getInitialMessage("maintenance", null, "") : "",
+    consent: false,
+  }));
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
   const [pdfLoading, setPdfLoading] = useState(false);
   const requestId = useRef<string | null>(null);
@@ -150,25 +164,6 @@ export default function DevisSimulator() {
 
   const canContinue = [selectedPack !== "", withMaintenance !== null, timeline !== ""];
   const isDone = step === 3;
-
-  useEffect(() => {
-    if (!isDone) return;
-    if (selectedPack === "maintenance") {
-      setFormData((f) => ({
-        ...f,
-        message: `Pack : Maintenance "Sérénité" (59€/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`,
-      }));
-    } else {
-      const q = getQuote(selectedPack);
-      const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
-      const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59€/mois" : "";
-      setFormData((f) => ({
-        ...f,
-        message: `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nDélai souhaité : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`,
-      }));
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDone]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -196,8 +191,10 @@ export default function DevisSimulator() {
 
   function next() {
     setDir(1);
-    if (step === 0 && selectedPack === "maintenance") setStep(3);
-    else setStep((s) => s + 1);
+    if ((step === 0 && selectedPack === "maintenance") || step === 2) {
+      setFormData((f) => ({ ...f, message: getInitialMessage(selectedPack, withMaintenance, timeline) }));
+      setStep(3);
+    } else setStep((s) => s + 1);
   }
   function prev() { setDir(-1); setStep((s) => s - 1); }
 
@@ -619,19 +616,21 @@ export default function DevisSimulator() {
                           {formStatus === "error" ? "L’envoi a été refusé. Vous pouvez réessayer ou écrire directement à " : "Nous ne savons pas si votre demande a été transmise. Pour éviter un doublon, contactez directement "}
                           <a href="mailto:contact@gregodev.com" className="text-accent underline underline-offset-2">contact@gregodev.com</a>.
                         </p>
-                        {formStatus === "error" && (
-                          <button onClick={handleSubmit} className="mt-4 text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
-                        )}
                       </>
                     )}
-                    <button
-                      onClick={downloadPDF}
-                      disabled={pdfLoading}
-                      className="mt-5 inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <Download size={15} />
-                      {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
-                    </button>
+                    <div className="mt-5 flex flex-col items-center gap-4">
+                      {formStatus === "error" && (
+                        <button onClick={handleSubmit} className="text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
+                      )}
+                      <button
+                        onClick={downloadPDF}
+                        disabled={pdfLoading}
+                        className="inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        <Download size={15} />
+                        {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">

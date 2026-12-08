@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Sun, Moon, Phone } from "lucide-react";
 import Link from "next/link";
@@ -19,10 +19,12 @@ const NAV_ITEMS = [
   { label: "Contact", anchor: "contact" },
 ];
 
+const subscribeToMount = () => () => {};
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeToMount, () => true, () => false);
   const { resolvedTheme, setTheme } = useTheme();
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -33,7 +35,6 @@ export default function Navbar() {
   }));
 
   useEffect(() => {
-    setMounted(true);
     const handler = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);

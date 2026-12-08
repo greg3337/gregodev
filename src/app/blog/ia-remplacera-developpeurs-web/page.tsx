@@ -323,12 +323,12 @@ export default function ArticleIADevs() {
 
         <p className="text-foreground/60 text-sm italic mt-8 pb-8 border-b border-black/10 dark:border-white/10">
           Vous avez un projet de site web à Bordeaux ?{" "}
-          <a
+          <Link
             href="/#contact"
             className="text-accent hover:text-accent/80 underline underline-offset-2 transition-colors"
           >
             Contactez GregoDev
-          </a>{" "}
+          </Link>{" "}
           pour en discuter — première consultation gratuite.
         </p>
 

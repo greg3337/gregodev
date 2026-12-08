@@ -1,26 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
-export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+const subscribeToStorage = (callback: () => void) => {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+};
 
-  useEffect(() => {
-    const consent = localStorage.getItem("cookie_consent");
-    if (!consent) setVisible(true);
-  }, []);
+export default function CookieBanner() {
+  const [dismissed, setDismissed] = useState(false);
+  const needsConsent = useSyncExternalStore(
+    subscribeToStorage,
+    () => !localStorage.getItem("cookie_consent"),
+    () => false,
+  );
+  const visible = needsConsent && !dismissed;
 
   function accept() {
     localStorage.setItem("cookie_consent", "accepted");
     window.dispatchEvent(new Event("consent-update"));
-    setVisible(false);
+    setDismissed(true);
   }
 
   function refuse() {
     localStorage.setItem("cookie_consent", "refused");
-    setVisible(false);
+    setDismissed(true);
   }
 
   return (

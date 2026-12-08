@@ -55,7 +55,6 @@ function ToolCard({
   name,
   tag,
   gradient,
-  forWho,
   strength,
   limit,
   children,

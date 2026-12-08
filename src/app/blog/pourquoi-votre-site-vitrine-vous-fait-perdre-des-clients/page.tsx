@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
@@ -151,10 +151,9 @@ export default function Article1() {
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={2} title="Votre site met plus de 3 secondes à charger">
+        <NumberedPoint number={2} title="Votre site est lent à charger">
           <P>
-            53% des visiteurs quittent une page si elle met plus de 3 secondes à charger. Testez
-            votre site sur{" "}
+            Un chargement lent peut décourager les visiteurs. Testez votre site sur{" "}
             <a
               href="https://pagespeed.web.dev"
               target="_blank"
@@ -163,11 +162,11 @@ export default function Article1() {
             >
               PageSpeed Insights
             </a>{" "}
-            et visez un score de 90+.
+            et examinez les métriques et recommandations, qui varient selon les conditions de test.
           </P>
           <Tip>
-            <strong>Ce qu&apos;il faut faire :</strong> hébergez sur Vercel, compressez vos images en
-            WebP, utilisez Next.js pour le Server-Side Rendering et la mise en cache automatique.
+            <strong>Ce qu&apos;il faut faire :</strong> choisissez un hébergement adapté, optimisez vos images
+            et configurez le rendu et la mise en cache en fonction des besoins de votre projet.
           </Tip>
         </NumberedPoint>
 
@@ -185,8 +184,8 @@ export default function Article1() {
 
         <NumberedPoint number={4} title="Votre site est illisible sur mobile">
           <P>
-            60% du trafic web vient des smartphones. Si votre site n&apos;est pas conçu en mobile-first,
-            vous perdez la moitié de vos visiteurs avant même qu&apos;ils aient lu votre offre.
+            Une partie de vos visiteurs consulte votre site sur smartphone. Une interface difficile
+            à lire ou à utiliser sur mobile peut les décourager avant même qu&apos;ils découvrent votre offre.
           </P>
           <Tip>
             <strong>Ce qu&apos;il faut faire :</strong> testez sur votre téléphone maintenant. Pas dans

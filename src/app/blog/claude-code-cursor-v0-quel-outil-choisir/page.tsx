@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
@@ -297,8 +297,8 @@ export default function Article3() {
         <H2>Quelle est la vraie compétence à développer ?</H2>
         <P>
           Ces outils ne remplacent pas la compréhension du code. Ils l&apos;amplifient. Un développeur
-          qui maîtrise ses outils IA code 3x plus vite et produit un code de qualité équivalente ou
-          supérieure.
+          qui maîtrise ses outils IA peut gagner du temps sur certaines tâches, à condition de
+          vérifier et tester le code produit. Les gains et la qualité dépendent du contexte.
         </P>
         <P>
           La vraie compétence en 2026, c&apos;est savoir <strong>diriger l&apos;IA vers le bon

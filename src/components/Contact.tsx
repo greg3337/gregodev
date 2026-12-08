@@ -5,7 +5,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Phone, Send, Check, ChevronDown } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success" | "partial" | "error" | "unknown";
 
 type FormData = {
   name: string;
@@ -181,6 +181,8 @@ export default function Contact() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<FieldTouched>({});
   const [status, setStatus] = useState<Status>("idle");
+  const submission = useRef<{ payload: string; id: string } | null>(null);
+  const submitting = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -233,21 +235,31 @@ export default function Contact() {
     setErrors(newErrors);
     if (Object.values(newErrors).some((e) => e)) return;
 
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus("loading");
+    const payload = JSON.stringify(form);
+    if (submission.current?.payload !== payload) submission.current = { payload, id: crypto.randomUUID() };
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, requestId: submission.current.id }),
       });
-      if (!res.ok) throw new Error();
-      setStatus("success");
+      const result = await res.json();
+      if (res.ok && result.status === "sent") setStatus("success");
+      else if (res.ok && result.status === "partial") setStatus("partial");
+      else if (result.status === "rejected" || res.status === 400) setStatus("error");
+      else setStatus("unknown");
     } catch {
-      setStatus("error");
+      setStatus("unknown");
+    } finally {
+      submitting.current = false;
     }
   };
 
   const resetForm = () => {
+    submission.current = null;
     setStatus("idle");
     setForm({ name: "", email: "", subject: "", message: "", budget: "", projectType: "", consent: false });
     setErrors({});
@@ -330,7 +342,7 @@ export default function Contact() {
             {/* Right: form or success */}
             <motion.div variants={fadeInUp}>
               <AnimatePresence mode="wait">
-                {status === "success" ? (
+                {status === "success" || status === "partial" || status === "unknown" ? (
                   <motion.div
                     key="success"
                     initial={{ opacity: 0, scale: 0.92 }}
@@ -350,7 +362,7 @@ export default function Contact() {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.35, type: "spring", stiffness: 260, damping: 20 }}
                       >
-                        <Check size={36} className="text-green-400" />
+                        {status === "unknown" ? <Mail size={36} className="text-green-400" /> : <Check size={36} className="text-green-400" />}
                       </motion.div>
                     </motion.div>
 
@@ -359,10 +371,16 @@ export default function Contact() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5, duration: 0.4 }}
                     >
-                      <h3 className="text-foreground font-bold text-2xl mb-2">
-                        Message envoyé !
-                      </h3>
-                      <p className="text-muted">Je vous répondrai dans les 48h.</p>
+                      <div role="status" aria-live="polite">
+                        <h3 className="text-foreground font-bold text-2xl mb-2">
+                          {status === "unknown" ? "Envoi non confirmé" : "Message envoyé !"}
+                        </h3>
+                        {status === "unknown" ? (
+                          <p className="text-muted">Nous ne savons pas si votre message a été transmis. Pour éviter un doublon, contactez directement <a href="mailto:contact@gregodev.com" className="text-accent underline">contact@gregodev.com</a>.</p>
+                        ) : status === "partial" ? (
+                          <p className="text-muted">Votre demande a été acceptée pour envoi à GregoDev, mais la confirmation par email n&apos;a pas pu être confirmée. Il est inutile de renvoyer votre demande.</p>
+                        ) : <p className="text-muted">Je vous répondrai dans les 48h.</p>}
+                      </div>
                     </motion.div>
 
                     <motion.button

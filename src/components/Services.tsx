@@ -105,7 +105,7 @@ export default function Services() {
                   Next.js vs WordPress
                 </h3>
                 <p className="text-muted text-sm mt-2 leading-relaxed">
-                  Contrairement à WordPress, vos sites sont développés en Next.js : 3x plus rapides, zéro plugin vulnérable, SEO technique natif et score Lighthouse 95+. Un avantage concret sur Google.
+                  Next.js permet de construire des sites sur mesure avec des outils pour travailler les performances et le référencement technique. WordPress peut aussi convenir selon vos besoins. Les résultats dépendent du projet et de sa configuration : les mesures Lighthouse permettent de guider les améliorations, sans garantir un score ou un classement sur Google.
                 </p>
               </div>
             </div>

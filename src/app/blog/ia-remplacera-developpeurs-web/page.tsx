@@ -251,8 +251,9 @@ export default function ArticleIADevs() {
             proposés
           </Li>
           <Li>
-            <strong>Performance moindre</strong> : ces plateformes génèrent souvent du code lourd,
-            ce qui pénalise votre référencement Google
+            <strong>Performance à vérifier</strong> : selon la configuration et les contenus,
+            certains sites peuvent être plus lents. La performance contribue à l&apos;expérience
+            de page, mais ne détermine pas à elle seule le classement Google.
           </Li>
           <Li>
             <strong>Dépendance à la plateforme</strong> : si Wix change ses tarifs ou ferme, votre

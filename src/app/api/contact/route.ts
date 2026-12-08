@@ -1,4 +1,5 @@
-﻿import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { NextResponse } from "next/server";
 
 function esc(str: string): string {
   return str
@@ -10,44 +11,62 @@ function esc(str: string): string {
     .replace(/\n/g, "<br>");
 }
 
-async function sendEmail(payload: object): Promise<boolean> {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": process.env.BREVO_API_KEY!,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-  return res.ok;
+type DeliveryResult = "accepted" | "rejected" | "unknown";
+
+async function sendEmail(payload: object, idempotencyKey: string): Promise<DeliveryResult> {
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": process.env.BREVO_API_KEY!,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ ...payload, headers: { idempotencyKey } }),
+    });
+    if (res.ok) return "accepted";
+    if (res.status >= 500 || res.status === 408) return "unknown";
+    const error = await res.json().catch(() => null);
+    if ((res.status === 400 && typeof error?.code !== "string") || error?.code === "duplicate_parameter" || error?.code === "duplicate_request") return "unknown";
+    return "rejected";
+  } catch {
+    return "unknown";
+  }
 }
 
 export async function POST(request: Request) {
-  let body: Record<string, string>;
+  let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid body");
+    body = parsed as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return NextResponse.json({ status: "rejected", error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { name, email, message, subject, budget, projectType } = body;
-
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
-    return NextResponse.json({ error: "Champs requis manquants" }, { status: 400 });
+  const { name, email, message, subject, budget, projectType, requestId } = body;
+  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string" ||
+      !name.trim() || !email.trim() || !message.trim() || name.length > 200 || email.length > 254 || message.length > 10000 ||
+      [subject, budget, projectType].some((value) => value !== undefined && (typeof value !== "string" || value.length > 500)) ||
+      (requestId !== undefined && (typeof requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)))) {
+    return NextResponse.json({ status: "rejected", error: "Champs invalides ou manquants" }, { status: 400 });
   }
+  const safeSubject = typeof subject === "string" ? subject : "";
+  const safeBudget = typeof budget === "string" ? budget : "";
+  const safeProjectType = typeof projectType === "string" ? projectType : "";
+  const deliveryKey = typeof requestId === "string" ? requestId : randomUUID();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Email invalide" }, { status: 400 });
+    return NextResponse.json({ status: "rejected", error: "Email invalide" }, { status: 400 });
   }
   if (!process.env.BREVO_API_KEY) {
-    return NextResponse.json({ error: "Configuration manquante" }, { status: 500 });
+    return NextResponse.json({ status: "rejected", error: "Configuration manquante" }, { status: 500 });
   }
 
-  const emailSubject = subject?.trim() || `Nouveau contact de ${name.trim()}`;
+  const emailSubject = safeSubject.trim() || `Nouveau contact de ${name.trim()}`;
 
   const extraRows = [
-    budget ? `<tr><td style="color:#94a3b8;padding:4px 0;width:120px;">Budget</td><td style="color:#f8fafc;">${esc(budget)}</td></tr>` : "",
-    projectType ? `<tr><td style="color:#94a3b8;padding:4px 0;width:120px;">Type de projet</td><td style="color:#f8fafc;">${esc(projectType)}</td></tr>` : "",
+    safeBudget ? `<tr><td style="color:#94a3b8;padding:4px 0;width:120px;">Budget</td><td style="color:#f8fafc;">${esc(safeBudget)}</td></tr>` : "",
+    safeProjectType ? `<tr><td style="color:#94a3b8;padding:4px 0;width:120px;">Type de projet</td><td style="color:#f8fafc;">${esc(safeProjectType)}</td></tr>` : "",
   ].join("");
 
   const recapEmail = {
@@ -68,7 +87,7 @@ export async function POST(request: Request) {
       <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
         <tr><td style="color:#94a3b8;padding:4px 0;width:120px;">Nom</td><td style="color:#f8fafc;">${esc(name)}</td></tr>
         <tr><td style="color:#94a3b8;padding:4px 0;">Email</td><td style="color:#f8fafc;"><a href="mailto:${esc(email)}" style="color:#60a5fa;">${esc(email)}</a></td></tr>
-        ${subject?.trim() ? `<tr><td style="color:#94a3b8;padding:4px 0;">Sujet</td><td style="color:#f8fafc;">${esc(subject)}</td></tr>` : ""}
+        ${safeSubject.trim() ? `<tr><td style="color:#94a3b8;padding:4px 0;">Sujet</td><td style="color:#f8fafc;">${esc(safeSubject)}</td></tr>` : ""}
         ${extraRows}
       </table>
       <div style="background:#0a0a0f;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.06);">
@@ -87,7 +106,7 @@ export async function POST(request: Request) {
   const confirmEmail = {
     sender: { name: "GregoDev", email: "contact@gregodev.com" },
     to: [{ email: email.trim(), name: name.trim() }],
-    subject: "Votre demande a bien été reçue — GregoDev",
+    subject: "Votre demande est en cours de transmission — GregoDev",
     htmlContent: `
 <!DOCTYPE html>
 <html lang="fr">
@@ -95,14 +114,14 @@ export async function POST(request: Request) {
   <div style="max-width:600px;margin:40px auto;background:#111118;border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden;">
     <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:32px 40px;">
       <p style="color:#93c5fd;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;margin:0 0 4px;">GregoDev</p>
-      <h1 style="color:#fff;font-size:22px;margin:0;">Votre demande a bien été reçue !</h1>
+      <h1 style="color:#fff;font-size:22px;margin:0;">Votre demande est en cours de transmission</h1>
     </div>
     <div style="padding:32px 40px;">
       <p style="color:#f8fafc;font-size:16px;line-height:1.7;margin:0 0 20px;">
         Bonjour ${esc(name)},
       </p>
       <p style="color:#cbd5e1;line-height:1.7;margin:0 0 20px;">
-        Merci pour votre message — j'en ai bien pris note et je reviendrai vers vous <strong style="color:#f8fafc;">sous 48h</strong> avec une réponse personnalisée.
+        Merci pour votre message — il a été accepté pour transmission à GregoDev. Je reviendrai vers vous <strong style="color:#f8fafc;">sous 48h</strong> avec une réponse personnalisée.
       </p>
       <p style="color:#cbd5e1;line-height:1.7;margin:0 0 32px;">
         En attendant, si vous avez des questions urgentes, vous pouvez me joindre directement par email à
@@ -111,7 +130,7 @@ export async function POST(request: Request) {
       </p>
       <div style="background:#0a0a0f;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.06);margin-bottom:32px;">
         <p style="color:#94a3b8;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px;">Récapitulatif de votre message</p>
-        <p style="color:#94a3b8;font-size:13px;margin:0 0 8px;">${emailSubject}</p>
+        <p style="color:#94a3b8;font-size:13px;margin:0 0 8px;">${esc(emailSubject)}</p>
         <p style="color:#f8fafc;line-height:1.7;margin:0;font-size:14px;">${esc(message)}</p>
       </div>
       <p style="color:#cbd5e1;line-height:1.7;margin:0;">
@@ -131,13 +150,14 @@ export async function POST(request: Request) {
 </html>`,
   };
 
-  try {
-    const [ok1, ok2] = await Promise.all([sendEmail(recapEmail), sendEmail(confirmEmail)]);
-    if (!ok1 || !ok2) {
-      return NextResponse.json({ error: "Erreur d'envoi" }, { status: 502 });
-    }
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
+  const delivery = await sendEmail(recapEmail, deliveryKey);
+  if (delivery === "rejected") {
+    return NextResponse.json({ status: "rejected", error: "Envoi refusé" }, { status: 502 });
   }
+  if (delivery === "unknown") {
+    return NextResponse.json({ status: "unknown", error: "Statut d'envoi inconnu" }, { status: 502 });
+  }
+
+  const confirmation = await sendEmail(confirmEmail, randomUUID());
+  return NextResponse.json({ success: true, status: confirmation === "accepted" ? "sent" : "partial" });
 }

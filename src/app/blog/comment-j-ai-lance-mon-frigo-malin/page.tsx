@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
@@ -182,7 +182,7 @@ export default function Article2() {
         <P>
           J&apos;ai choisi de ne pas intégrer Stripe dès le début — le premier mois, les
           conversions Premium se faisaient manuellement via email. Ça m&apos;a évité 2 semaines de
-          dev pour une fonctionnalité que 3% des utilisateurs utiliseraient au départ.
+          dev pour une fonctionnalité qui ne serait utilisée que par une petite partie des utilisateurs au départ.
         </P>
 
         <H3>3. La gestion des emails avec Brevo</H3>

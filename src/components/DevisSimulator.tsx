@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import {
@@ -143,8 +143,10 @@ export default function DevisSimulator() {
   const [withMaintenance, setWithMaintenance] = useState<boolean | null>(null);
   const [timeline, setTimeline] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", address: "", message: "", consent: false });
-  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
   const [pdfLoading, setPdfLoading] = useState(false);
+  const requestId = useRef<string | null>(null);
+  const submitting = useRef(false);
 
   const canContinue = [selectedPack !== "", withMaintenance !== null, timeline !== ""];
   const isDone = step === 3;
@@ -170,16 +172,25 @@ export default function DevisSimulator() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setFormStatus("loading");
+    requestId.current ??= crypto.randomUUID();
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, requestId: requestId.current }),
       });
-      setFormStatus(res.ok ? "success" : "error");
+      const result = await res.json();
+      if (res.ok && result.status === "sent") setFormStatus("success");
+      else if (res.ok && result.status === "partial") setFormStatus("partial");
+      else if (result.status === "rejected" || res.status === 400) setFormStatus("error");
+      else setFormStatus("unknown");
     } catch {
-      setFormStatus("error");
+      setFormStatus("unknown");
+    } finally {
+      submitting.current = false;
     }
   }
 
@@ -209,8 +220,7 @@ export default function DevisSimulator() {
       const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
       const emissionDate = fmt(now);
       const validityDate = fmt(new Date(now.getTime() + 30 * 24 * 3600 * 1000));
-      const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 1).getTime()) / 86400000) + 1;
-      const quoteNumber = `DEV-${now.getFullYear()}-${String(dayOfYear).padStart(3, "0")}`;
+      const quoteNumber = `DEV-${crypto.randomUUID()}`;
       const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
       const blob = await pdf(
         <DevisRecapPDF
@@ -252,6 +262,7 @@ export default function DevisSimulator() {
     setSelectedPack(""); setWithMaintenance(null); setTimeline("");
     setFormData({ name: "", email: "", address: "", message: "", consent: false });
     setFormStatus("idle");
+    requestId.current = null;
   }
 
   const quote = isDone ? getQuote(selectedPack) : null;
@@ -586,23 +597,31 @@ export default function DevisSimulator() {
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-6">Démarrer ce projet</p>
 
-                {formStatus === "success" || formStatus === "error" ? (
-                  <div className="text-center py-6">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${formStatus === "success" ? "bg-accent/10" : "bg-orange-400/10"}`}>
-                      <Check size={22} className={formStatus === "success" ? "text-accent" : "text-orange-400"} />
+                {formStatus === "success" || formStatus === "partial" || formStatus === "error" || formStatus === "unknown" ? (
+                  <div className="text-center py-6" role="status" aria-live="polite">
+                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${formStatus === "success" || formStatus === "partial" ? "bg-accent/10" : "bg-orange-400/10"}`}>
+                      {formStatus === "success" || formStatus === "partial" ? <Check size={22} className="text-accent" /> : <X size={22} className="text-orange-400" />}
                     </div>
                     {formStatus === "success" ? (
                       <>
                         <p className="text-foreground font-semibold">Message envoyé !</p>
                         <p className="text-muted text-sm mt-1">Je vous réponds sous 48h.</p>
                       </>
+                    ) : formStatus === "partial" ? (
+                      <>
+                        <p className="text-foreground font-semibold">Demande transmise</p>
+                        <p className="text-muted text-sm mt-1">Votre demande a été acceptée pour envoi à GregoDev, mais la confirmation par email n&apos;a pas pu être confirmée. Il est inutile de renvoyer votre demande.</p>
+                      </>
                     ) : (
                       <>
-                        <p className="text-foreground font-semibold">Demande enregistrée</p>
+                        <p className="text-foreground font-semibold">{formStatus === "error" ? "Demande non transmise" : "Envoi non confirmé"}</p>
                         <p className="text-muted text-sm mt-1">
-                          L&apos;envoi email a échoué — écrivez directement à{" "}
+                          {formStatus === "error" ? "L’envoi a été refusé. Vous pouvez réessayer ou écrire directement à " : "Nous ne savons pas si votre demande a été transmise. Pour éviter un doublon, contactez directement "}
                           <a href="mailto:contact@gregodev.com" className="text-accent underline underline-offset-2">contact@gregodev.com</a>.
                         </p>
+                        {formStatus === "error" && (
+                          <button onClick={handleSubmit} className="mt-4 text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
+                        )}
                       </>
                     )}
                     <button
@@ -619,6 +638,8 @@ export default function DevisSimulator() {
                     <input
                       type="text"
                       placeholder="Votre nom"
+                      aria-label="Votre nom"
+                      disabled={formStatus === "loading"}
                       value={formData.name}
                       onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
                       required
@@ -627,6 +648,8 @@ export default function DevisSimulator() {
                     <input
                       type="email"
                       placeholder="Votre email"
+                      aria-label="Votre email"
+                      disabled={formStatus === "loading"}
                       value={formData.email}
                       onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
                       required
@@ -635,12 +658,16 @@ export default function DevisSimulator() {
                     <input
                       type="text"
                       placeholder="Votre adresse (rue, code postal, ville)"
+                      aria-label="Votre adresse (rue, code postal, ville)"
+                      disabled={formStatus === "loading"}
                       value={formData.address}
                       onChange={(e) => setFormData((f) => ({ ...f, address: e.target.value }))}
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
                     />
                     <textarea
                       rows={5}
+                      aria-label="Votre message"
+                      disabled={formStatus === "loading"}
                       value={formData.message}
                       onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))}
                       required
@@ -650,6 +677,7 @@ export default function DevisSimulator() {
                       <input
                         type="checkbox"
                         checked={formData.consent}
+                        disabled={formStatus === "loading"}
                         onChange={(e) => setFormData((f) => ({ ...f, consent: e.target.checked }))}
                         required
                         className="mt-0.5 w-4 h-4 shrink-0 accent-accent cursor-pointer"
@@ -682,7 +710,8 @@ export default function DevisSimulator() {
 
               <button
                 onClick={restart}
-                className="flex items-center justify-center gap-2 w-full text-muted hover:text-foreground text-sm transition-colors py-2"
+                disabled={formStatus === "loading"}
+                className="flex items-center justify-center gap-2 w-full text-muted hover:text-foreground text-sm transition-colors py-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RefreshCw size={15} />
                 Recommencer la simulation

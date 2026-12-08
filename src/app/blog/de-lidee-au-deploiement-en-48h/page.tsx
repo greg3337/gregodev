@@ -123,9 +123,9 @@ export default function ArticleProcess48h() {
           vite sans sacrifier la qualité.
         </P>
         <P>
-          Next.js pour les performances et le SEO natif. Tailwind pour aller vite sur le design
-          sans écrire du CSS from scratch. Framer Motion pour les animations qui donnent vie au
-          site sans alourdir le code.
+          Next.js offre des outils pour travailler les performances et le référencement technique,
+          selon la configuration du projet. Tailwind facilite la création des interfaces, et
+          Framer Motion permet d&apos;ajouter des animations en veillant à leur impact sur les performances.
         </P>
         <P>
           Le déploiement se fait sur Vercel — quelques clics et le site est en ligne, avec HTTPS

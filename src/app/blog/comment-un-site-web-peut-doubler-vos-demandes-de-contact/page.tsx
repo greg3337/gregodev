@@ -1,10 +1,10 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 
 export const metadata: Metadata = {
-  title: "Comment un site web peut doubler vos demandes de contact",
+  title: "Comment un site web peut augmenter vos demandes de contact",
   description:
     "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. Découvrez 5 leviers concrets pour transformer vos visiteurs en prospects qualifiés.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
       "https://www.gregodev.com/blog/comment-un-site-web-peut-doubler-vos-demandes-de-contact",
   },
   openGraph: {
-    title: "Comment un site web peut doubler vos demandes de contact",
+    title: "Comment un site web peut augmenter vos demandes de contact",
     description:
       "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. 5 leviers concrets pour convertir vos visiteurs en prospects qualifiés.",
     url: "https://www.gregodev.com/blog/comment-un-site-web-peut-doubler-vos-demandes-de-contact",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Comment un site web peut doubler vos demandes de contact",
+    title: "Comment un site web peut augmenter vos demandes de contact",
     description:
       "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. 5 leviers concrets pour convertir vos visiteurs en prospects qualifiés.",
     images: ["https://www.gregodev.com/og-image.png"],
@@ -111,7 +111,7 @@ export default function ArticleDoublerDemandes() {
 
         {/* Title */}
         <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
-          Comment un site web peut doubler vos demandes de contact
+          Comment un site web peut augmenter vos demandes de contact
         </h1>
 
         {/* Meta */}
@@ -153,17 +153,15 @@ export default function ArticleDoublerDemandes() {
           </P>
           <Tip>
             <strong>Action immédiate :</strong> vérifiez votre fiche Google Business Profile. Une
-            fiche bien renseignée — photos, horaires, description, avis — peut doubler votre
-            visibilité locale en quelques semaines, sans toucher à votre site.
+            fiche bien renseignée — photos, horaires, description, avis — peut aider les clients
+            à découvrir votre activité localement, sans garantir un résultat précis.
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={2} title="Le design : convaincre en moins de 5 secondes">
+        <NumberedPoint number={2} title="Le design : soigner la première impression">
           <P>
-            Vous avez en moyenne 5 secondes pour que votre visiteur décide de rester ou de repartir.
-            Ce n&apos;est pas le contenu qui le retient à ce stade — c&apos;est l&apos;impression
-            générale. Un design daté, des couleurs criardes, une typographie illisible : le visiteur
-            part avant même d&apos;avoir lu votre offre.
+            La première impression compte. Un message clair, une présentation cohérente et une
+            typographie lisible aident le visiteur à comprendre votre offre et à poursuivre sa lecture.
           </P>
           <P>
             Un design professionnel ne veut pas dire clinquant ou compliqué. Cela veut dire :
@@ -191,9 +189,9 @@ export default function ArticleDoublerDemandes() {
           </P>
           <Tip>
             <strong>La règle d&apos;or :</strong> un CTA principal par page, formulé avec un verbe
-            d&apos;action et un bénéfice clair. &ldquo;Obtenir un devis gratuit en 48h&rdquo; est
-            100 fois plus efficace que &ldquo;Nous contacter&rdquo;. Répétez-le à chaque section
-            sans vous en excuser.
+            d&apos;action et un bénéfice clair. Un libellé précis comme &ldquo;Obtenir un devis
+            gratuit en 48h&rdquo; peut être plus explicite que &ldquo;Nous contacter&rdquo;. Testez
+            les formulations adaptées à votre public.
           </Tip>
         </NumberedPoint>
 
@@ -220,10 +218,9 @@ export default function ArticleDoublerDemandes() {
 
         <NumberedPoint number={5} title="La vitesse : votre argument silencieux">
           <P>
-            Google l&apos;a prouvé : au-delà de 3 secondes de chargement, plus de la moitié des
-            visiteurs partent. Et Google lui-même pénalise les sites lents dans ses résultats de
-            recherche. La vitesse n&apos;est donc pas qu&apos;une question d&apos;expérience
-            utilisateur — c&apos;est aussi un levier SEO direct.
+            Un chargement lent peut frustrer les visiteurs et les inciter à partir. La vitesse
+            contribue à l&apos;expérience de page, que Google prend en compte parmi de nombreux
+            facteurs ; l&apos;améliorer ne garantit toutefois pas un meilleur classement.
           </P>
           <P>
             Les gains les plus rapides : compresser vos images (passez au format WebP), choisir un
@@ -240,7 +237,8 @@ export default function ArticleDoublerDemandes() {
             >
               PageSpeed Insights
             </a>
-            . Un score en dessous de 70 sur mobile est un signal d&apos;alarme. Visez 90+.
+            . Examinez les métriques et les recommandations : le score varie selon les conditions
+            de test et ne garantit pas un classement dans les résultats de recherche.
           </Tip>
         </NumberedPoint>
 
@@ -252,16 +250,15 @@ export default function ArticleDoublerDemandes() {
         </P>
         <P>
           Le bon côté : vous n&apos;avez pas à tout faire en même temps. Commencez par le SEO local
-          et le formulaire de contact — ce sont les deux ajustements qui ont le meilleur retour sur
-          investissement. Ensuite, travaillez le design et les CTA. La vitesse, elle, peut souvent
-          être améliorée significativement en une demi-journée.
+          et le formulaire de contact, puis travaillez le design et les CTA. Les priorités et les
+          gains possibles dépendent de votre site : mesurez les résultats pour guider vos choix.
         </P>
         <P>
           Un site qui convertit bien, c&apos;est un site qui a été pensé pour son visiteur — pas
           pour impressionner son propriétaire.
         </P>
 
-        <ShareButtons title="Comment un site web peut doubler vos demandes de contact" />
+        <ShareButtons title="Comment un site web peut augmenter vos demandes de contact" />
 
         {/* CTA */}
         <div className="mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 text-center">

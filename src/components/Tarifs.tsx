@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 const MotionLink = motion(Link);
 
@@ -83,7 +84,8 @@ const plans = [
       "Hébergement & déploiement Vercel",
       "Mises à jour de sécurité",
       "Sauvegardes mensuelles",
-      "1h de modifications incluse",
+      MAINTENANCE_INCLUDED,
+      MAINTENANCE_ADDITIONAL,
     ],
     featuresNote: "Résiliation à tout moment · Facturation mensuelle",
     cta: "Souscrire à la maintenance",

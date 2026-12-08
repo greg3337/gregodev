@@ -1,6 +1,7 @@
 // Imported ONLY via dynamic import() inside event handlers — never at module level.
 
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -92,7 +93,8 @@ const PACK_DATA: Record<string, {
       "Hébergement haute disponibilité (Vercel Pro)",
       "Mises à jour de sécurité mensuelles",
       "Sauvegardes automatiques quotidiennes",
-      "1 heure de modifications par mois incluse",
+      MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
       "Support prioritaire — réponse sous 48h ouvrées",
       "Rapport mensuel d'activité",
     ],
@@ -109,7 +111,8 @@ const MAINTENANCE_ADDON = {
     "Hébergement haute disponibilité (Vercel Pro)",
     "Mises à jour de sécurité mensuelles",
     "Sauvegardes automatiques quotidiennes",
-    "1 heure de modifications par mois incluse",
+    MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
     "Support prioritaire — réponse sous 48h ouvrées",
   ],
   price: 59,

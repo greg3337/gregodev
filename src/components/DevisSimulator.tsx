@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -81,7 +82,8 @@ const packFeatures = {
     "Hébergement haute disponibilité",
     "Mises à jour de sécurité",
     "Sauvegardes automatiques quotidiennes",
-    "2h de modifications par mois",
+    MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
     "Support prioritaire",
     "Rapport mensuel",
   ],
@@ -331,7 +333,8 @@ export default function DevisSimulator() {
                 <div className="space-y-5">
                   <div className="mb-6">
                     <h2 className="text-xl font-semibold text-foreground">Souhaitez-vous ajouter la Maintenance Sérénité ?</h2>
-                    <p className="text-muted text-sm mt-2">Hébergement, sécurité et 1h de modifications · 59€/mois · Sans engagement</p>
+                    <p className="text-muted text-sm mt-2">Hébergement et sécurité · 59€/mois · Sans engagement</p>
+                    <p className="text-muted text-sm mt-2">{MAINTENANCE_INCLUDED}. {MAINTENANCE_ADDITIONAL}</p>
                   </div>
 
                   {/* Oui */}
@@ -483,7 +486,11 @@ export default function DevisSimulator() {
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        1h de modifications par mois
+                        {MAINTENANCE_INCLUDED}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        {MAINTENANCE_ADDITIONAL}
                       </li>
                     </>
                   )}

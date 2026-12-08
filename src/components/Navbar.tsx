@@ -55,7 +55,7 @@ export default function Navbar() {
           : ""
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" aria-label="GregoDev — Accueil">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -101,7 +101,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-5">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -114,7 +114,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop right actions */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden xl:flex items-center gap-2 shrink-0">
           <a
             href="tel:0658936788"
             className="flex items-center gap-1.5 text-muted hover:text-foreground text-sm transition-colors duration-200 px-2 py-2"
@@ -144,7 +144,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile actions */}
-        <div className="flex md:hidden items-center gap-1">
+        <div className="flex xl:hidden items-center gap-1">
           <button
             onClick={() => setTheme(isDark ? "light" : "dark")}
             className="p-2 rounded-lg text-muted hover:text-foreground transition-all"
@@ -159,7 +159,9 @@ export default function Navbar() {
           <button
             className="p-1 text-foreground"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -168,7 +170,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden backdrop-blur-md bg-background/95 border-t border-black/10 dark:border-white/10 px-6 py-4 flex flex-col gap-4">
+        <div id="mobile-navigation" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto backdrop-blur-md bg-background/95 border-t border-black/10 dark:border-white/10 px-6 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}

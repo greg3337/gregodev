@@ -92,7 +92,6 @@ const PACK_DATA: Record<string, {
     features: [
       "Hébergement haute disponibilité (Vercel Pro)",
       "Mises à jour de sécurité mensuelles",
-      "Sauvegardes automatiques quotidiennes",
       MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
       "Support prioritaire — réponse sous 48h ouvrées",
@@ -110,10 +109,10 @@ const MAINTENANCE_ADDON = {
   features: [
     "Hébergement haute disponibilité (Vercel Pro)",
     "Mises à jour de sécurité mensuelles",
-    "Sauvegardes automatiques quotidiennes",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
     "Support prioritaire — réponse sous 48h ouvrées",
+    "Rapport mensuel d'activité",
   ],
   price: 59,
   display: "59,00",

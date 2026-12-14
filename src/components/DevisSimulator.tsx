@@ -80,8 +80,7 @@ const packFeatures = {
   ],
   maintenance: [
     "Hébergement haute disponibilité",
-    "Mises à jour de sécurité",
-    "Sauvegardes automatiques quotidiennes",
+    "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
     "Support prioritaire",
@@ -482,7 +481,7 @@ export default function DevisSimulator() {
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Sécurité &amp; sauvegardes automatiques
+                        Mises à jour de sécurité mensuelles et suivi de maintenance
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />

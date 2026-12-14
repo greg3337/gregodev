@@ -82,10 +82,11 @@ const plans = [
     badge: "Sans engagement",
     features: [
       "Hébergement & déploiement Vercel",
-      "Mises à jour de sécurité",
-      "Sauvegardes mensuelles",
+      "Mises à jour de sécurité mensuelles",
       MAINTENANCE_INCLUDED,
       MAINTENANCE_ADDITIONAL,
+      "Support prioritaire — réponse sous 48h ouvrées",
+      "Rapport mensuel d'activité",
     ],
     featuresNote: "Résiliation à tout moment · Facturation mensuelle",
     cta: "Souscrire à la maintenance",

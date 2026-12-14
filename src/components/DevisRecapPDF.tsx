@@ -28,7 +28,7 @@ const PROVIDER = {
   address: "108 B Cours Saint Louis, Bâtiment G1",
   city: "33000 Bordeaux",
   siret: "989 527 809 00010",
-  tva: "Non applicable, art. 293 B du CGI",
+  tva: "Non applicable, article 293 B du CGI",
   email: "contact@gregodev.com",
   web: "gregodev.com",
 };
@@ -98,8 +98,8 @@ const PACK_DATA: Record<string, {
       "Rapport mensuel d'activité",
     ],
     price: 59,
-    display: "59,00",
-    unit: "€ HT / mois",
+    display: "59",
+    unit: "€/mois",
     delay: "Abonnement mensuel — sans délai de livraison, sans engagement",
   },
 };
@@ -115,8 +115,8 @@ const MAINTENANCE_ADDON = {
     "Rapport mensuel d'activité",
   ],
   price: 59,
-  display: "59,00",
-  unit: "€ HT / mois",
+  display: "59",
+  unit: "€/mois",
 };
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
@@ -354,25 +354,16 @@ export function DevisRecapPDF({
   const isMaintenance = packId === "maintenance";
   const hasAddon = withMaintenance && !isMaintenance;
 
-  // Total HT computation
   let totalHT = "";
   let totalTTC = "";
-  if (isMaintenance) {
-    totalHT = "59,00 € HT / mois";
-    totalTTC = "59,00 € TTC / mois";
-  } else if (packId === "sur-mesure") {
-    totalHT = hasAddon ? "À partir de 2 000,00 € HT + 59,00 € HT/mois" : "À partir de 2 000,00 € HT";
-    totalTTC = totalHT.replace("HT", "TTC");
-  } else {
+  if (packId === "sur-mesure") {
+    totalHT = "À partir de 2 000,00 € HT";
+    totalTTC = "À partir de 2 000,00 € TTC";
+  } else if (!isMaintenance) {
     const base = pack.price ?? 0;
     const baseDisplay = base.toLocaleString("fr-FR", { minimumFractionDigits: 2 });
-    if (hasAddon) {
-      totalHT = `${baseDisplay} € HT + 59,00 € HT/mois`;
-      totalTTC = `${baseDisplay} € TTC + 59,00 € TTC/mois`;
-    } else {
-      totalHT = `${baseDisplay} € HT`;
-      totalTTC = `${baseDisplay} € TTC`;
-    }
+    totalHT = `${baseDisplay} € HT`;
+    totalTTC = `${baseDisplay} € TTC`;
   }
 
   const paymentConditions = isMaintenance
@@ -444,7 +435,7 @@ export function DevisRecapPDF({
           {/* Table */}
           <View style={s.tableHeader}>
             <Text style={s.tableHeaderDesig}>DÉSIGNATION DE LA PRESTATION</Text>
-            <Text style={s.tableHeaderPrice}>MONTANT HT</Text>
+            <Text style={s.tableHeaderPrice}>{isMaintenance || hasAddon ? "MONTANT" : "MONTANT HT"}</Text>
           </View>
 
           {/* Main pack row */}
@@ -482,17 +473,26 @@ export function DevisRecapPDF({
 
           {/* Totals */}
           <View style={s.totals}>
-            <View style={s.totalRow}>
-              <Text style={s.totalKey}>Total HT</Text>
-              <Text style={s.totalVal}>{totalHT}</Text>
-            </View>
+            {isMaintenance ? (
+              <View style={s.totalRow}>
+                <Text style={s.totalKey}>Tarif mensuel</Text>
+                <Text style={s.totalVal}>59 €/mois</Text>
+              </View>
+            ) : (
+              <>
+                <View style={s.totalRow}>
+                  <Text style={s.totalKey}>{hasAddon ? "Total HT (hors maintenance)" : "Total HT"}</Text>
+                  <Text style={s.totalVal}>{totalHT}</Text>
+                </View>
+                <View style={s.grandTotalRow}>
+                  <Text style={s.grandTotalKey}>{hasAddon ? "TOTAL TTC (HORS MAINTENANCE)" : "TOTAL TTC"}</Text>
+                  <Text style={s.grandTotalVal}>{totalTTC}</Text>
+                </View>
+              </>
+            )}
             <View style={s.tvaRow}>
-              <Text style={s.tvaKey}>TVA non applicable — art. 293 B du CGI</Text>
+              <Text style={s.tvaKey}>TVA non applicable, article 293 B du CGI</Text>
               <Text style={s.tvaVal}>0,00 €</Text>
-            </View>
-            <View style={s.grandTotalRow}>
-              <Text style={s.grandTotalKey}>TOTAL TTC</Text>
-              <Text style={s.grandTotalVal}>{totalTTC}</Text>
             </View>
           </View>
 

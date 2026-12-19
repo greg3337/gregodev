@@ -43,9 +43,9 @@ const packOptions = [
 ];
 
 const timelines = [
-  { id: "urgent", icon: Zap, label: "Urgent", desc: "Livraison en moins de 2 semaines" },
-  { id: "standard", icon: Clock, label: "Standard", desc: "2 à 4 semaines" },
-  { id: "flexible", icon: Calendar, label: "Flexible", desc: "Plus d'un mois" },
+  { id: "urgent", icon: Zap, label: "Démarrage rapide", desc: "À discuter selon le périmètre et les disponibilités" },
+  { id: "standard", icon: Clock, label: "Rythme standard", desc: "Délai indicatif communiqué après cadrage" },
+  { id: "flexible", icon: Calendar, label: "Planning flexible", desc: "Un calendrier adapté à votre projet" },
 ];
 
 // Step indices for non-maintenance packs: 0=Pack, 1=Options, 2=Délai, 3=Result
@@ -56,35 +56,37 @@ const STEPS = ["Pack", "Options", "Délai"];
 
 const packFeatures = {
   starter: [
-    "Site 1 – 3 pages",
-    "Design responsive mobile-first",
+    "Site vitrine de 1 à 3 pages (landing page possible dans cette limite)",
+    "Design responsive",
     "SEO de base",
     "Formulaire de contact",
-    "Déploiement inclus",
+    "Mise en ligne",
   ],
   "vitrine-pro": [
-    "Site 5 – 8 pages",
-    "Animations Framer Motion",
+    "Site vitrine de 5 à 8 pages",
+    "Design responsive et animations",
     "SEO avancé",
-    "Blog / Articles",
     "Formulaire de contact avancé",
-    "Déploiement inclus",
+    "Google Analytics",
+    "Blog et articles (nombre, rédaction et intégration définis dans le périmètre du projet)",
   ],
   "sur-mesure": [
-    "Application web sur mesure",
-    "Authentification utilisateurs",
+    "Application web, SaaS ou outil interne",
+    "Authentification",
+    "Base de données et API",
     "Paiement en ligne",
     "Intégrations IA",
-    "Dashboard admin",
-    "Support 3 mois",
+    "Dashboard",
+    "Support technique de 3 mois",
+    "Fonctionnalités définies selon le projet et le devis accepté",
   ],
   maintenance: [
-    "Hébergement haute disponibilité",
+    "Hébergement et déploiement selon le périmètre convenu",
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    "Support prioritaire",
-    "Rapport mensuel",
+    "Support prioritaire avec réponse sous 48 heures ouvrées",
+    "Rapport mensuel d'activité",
   ],
 } as const;
 
@@ -104,7 +106,7 @@ function getInitialMessage(plan: string, withMaintenance: boolean | null, timeli
   const q = getQuote(plan);
   const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
   const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59€/mois" : "";
-  return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nDélai souhaité : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
+  return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nPréférence de planning : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
 }
 
 // ─── Animation ───────────────────────────────────────────────────────────────
@@ -217,14 +219,12 @@ export default function DevisSimulator() {
       const now = new Date();
       const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
       const emissionDate = fmt(now);
-      const validityDate = fmt(new Date(now.getTime() + 30 * 24 * 3600 * 1000));
-      const quoteNumber = `DEV-${crypto.randomUUID()}`;
+      const quoteNumber = `EST-${crypto.randomUUID()}`;
       const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
       const blob = await pdf(
         <DevisRecapPDF
           quoteNumber={quoteNumber}
           emissionDate={emissionDate}
-          validityDate={validityDate}
           name={formData.name}
           email={formData.email}
           address={formData.address}
@@ -245,7 +245,7 @@ export default function DevisSimulator() {
         .replace(/[^a-z0-9-]/g, "");
       const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `devis-gregodev-${safeName}-${dateStr}.pdf`;
+      a.download = `estimation-gregodev-${safeName}-${dateStr}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -332,7 +332,7 @@ export default function DevisSimulator() {
                 <div className="space-y-5">
                   <div className="mb-6">
                     <h2 className="text-xl font-semibold text-foreground">Souhaitez-vous ajouter la Maintenance Sérénité ?</h2>
-                    <p className="text-muted text-sm mt-2">Hébergement et sécurité · 59€/mois · Sans engagement</p>
+                    <p className="text-muted text-sm mt-2">Hébergement et déploiement selon le périmètre convenu · mises à jour de sécurité · 59€/mois</p>
                     <p className="text-muted text-sm mt-2">{MAINTENANCE_INCLUDED}. {MAINTENANCE_ADDITIONAL}</p>
                   </div>
 
@@ -391,7 +391,9 @@ export default function DevisSimulator() {
               {/* Step 2 — Délai */}
               {step === 2 && (
                 <div className="space-y-4">
-                  <h2 className="text-xl font-semibold text-foreground mb-6">Délai souhaité ?</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-2">Quelle est votre préférence de planning ?</h2>
+                  <p className="text-muted text-sm mb-3">À titre indicatif : Starter, 7 jours ouvrés ; Vitrine Pro, 2 à 3 semaines ; sur-mesure, généralement 4 à 8 semaines.</p>
+                  <p className="text-muted text-sm mb-6">Votre choix est une préférence, pas une garantie de livraison. Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.</p>
                   {timelines.map(({ id, icon: Icon, label, desc }) => (
                     <OptionCard key={id} selected={timeline === id} onClick={() => setTimeline(id)}>
                       <div className="flex items-center gap-4">
@@ -430,7 +432,7 @@ export default function DevisSimulator() {
                   <Sparkles size={30} className="text-accent" />
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">Votre estimation</h2>
-                <p className="text-muted text-sm mt-2">Indicatif — un devis précis sera établi après échange.</p>
+                <p className="text-muted text-sm mt-2">Estimation indicative non contractuelle. Un devis personnalisé et contractuel sera établi après échange et validation du périmètre.</p>
               </div>
 
               {/* Price */}
@@ -455,7 +457,7 @@ export default function DevisSimulator() {
                 )}
                 {quote.plan !== "maintenance" && (
                   <div className="text-muted text-xs mt-2">
-                    Délai : {timelines.find((t) => t.id === timeline)?.label}
+                    Préférence de planning : {timelines.find((t) => t.id === timeline)?.label}
                   </div>
                 )}
                 {quote.plan === "maintenance" && (
@@ -477,7 +479,7 @@ export default function DevisSimulator() {
                     <>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium pt-1 border-t border-accent/10 mt-1">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Hébergement haute disponibilité
+                        Hébergement et déploiement selon le périmètre convenu
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
@@ -490,6 +492,14 @@ export default function DevisSimulator() {
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
                         {MAINTENANCE_ADDITIONAL}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        Support prioritaire avec réponse sous 48 heures ouvrées
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        Rapport mensuel d&apos;activité
                       </li>
                     </>
                   )}
@@ -517,7 +527,7 @@ export default function DevisSimulator() {
                 )}
                 {quote.plan !== "maintenance" && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted">Délai</span>
+                    <span className="text-muted">Préférence de planning</span>
                     <span className="text-foreground font-medium">
                       {timelines.find((t) => t.id === timeline)?.label}
                     </span>

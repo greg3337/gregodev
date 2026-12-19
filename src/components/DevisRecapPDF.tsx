@@ -8,7 +8,6 @@ import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance"
 export interface DevisRecapProps {
   quoteNumber: string;
   emissionDate: string;
-  validityDate: string;
   name: string;
   email: string;
   address: string;
@@ -46,55 +45,58 @@ const PACK_DATA: Record<string, {
   starter: {
     title: "Développement site vitrine — Pack Starter",
     features: [
-      "Conception et intégration d'un site vitrine (1 à 3 pages)",
-      "Design responsive mobile-first",
-      "Optimisation SEO de base (balises, métadonnées)",
+      "Site vitrine de 1 à 3 pages (landing page possible dans cette limite)",
+      "Design responsive",
+      "SEO de base",
       "Formulaire de contact",
-      "Déploiement et mise en ligne inclus (Vercel)",
+      "Mise en ligne",
     ],
     price: 490,
     display: "490,00",
     unit: "€ HT",
-    delay: "7 jours ouvrés à compter de la signature du devis",
+    delay: "Délai indicatif : 7 jours ouvrés. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   "vitrine-pro": {
     title: "Développement site vitrine — Pack Vitrine Pro",
     features: [
-      "Conception et intégration d'un site vitrine (5 à 8 pages)",
-      "Design responsive avec animations (Framer Motion)",
-      "Optimisation SEO avancée (sitemap XML, Core Web Vitals)",
+      "Site vitrine de 5 à 8 pages",
+      "Design responsive et animations",
+      "SEO avancé",
       "Formulaire de contact avancé",
-      "Intégration Google Analytics",
-      "Déploiement et mise en ligne inclus (Vercel)",
+      "Google Analytics",
+      "Blog et articles (nombre, rédaction et intégration définis dans le périmètre du projet)",
+      "Mise en ligne",
     ],
     price: 1500,
     display: "1 500,00",
     unit: "€ HT",
-    delay: "2 à 3 semaines à compter de la signature du devis",
+    delay: "Délai indicatif : 2 à 3 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   "sur-mesure": {
     title: "Développement sur mesure — Application web",
     features: [
-      "Développement d'une application web (périmètre à cadrer ensemble)",
-      "Authentification et gestion des utilisateurs",
-      "Base de données et API back-end",
-      "Intégrations IA selon cahier des charges",
-      "Dashboard d'administration",
-      "Support technique 3 mois post-livraison inclus",
+      "Application web, SaaS ou outil interne",
+      "Authentification",
+      "Base de données et API",
+      "Paiement en ligne",
+      "Intégrations IA",
+      "Dashboard",
+      "Support technique de 3 mois",
+      "Fonctionnalités définies selon le projet et le devis accepté",
     ],
     price: null,
     display: "À partir de 2 000,00",
     unit: "€ HT",
-    delay: "4 à 8 semaines à compter de la signature du devis (selon périmètre)",
+    delay: "Délai indicatif : généralement 4 à 8 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   maintenance: {
     title: 'Abonnement maintenance "Sérénité"',
     features: [
-      "Hébergement haute disponibilité (Vercel Pro)",
+      "Hébergement et déploiement selon le périmètre convenu",
       "Mises à jour de sécurité mensuelles",
       MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-      "Support prioritaire — réponse sous 48h ouvrées",
+      "Support prioritaire avec réponse sous 48 heures ouvrées",
       "Rapport mensuel d'activité",
     ],
     price: 59,
@@ -107,7 +109,7 @@ const PACK_DATA: Record<string, {
 const MAINTENANCE_ADDON = {
   title: 'Abonnement maintenance "Sérénité" (mensuel)',
   features: [
-    "Hébergement haute disponibilité (Vercel Pro)",
+      "Hébergement et déploiement selon le périmètre convenu",
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
@@ -298,26 +300,6 @@ const s = StyleSheet.create({
   },
   conditionText: { fontSize: 8, color: C.ink, lineHeight: 1.5 },
 
-  // ── Bon pour accord
-  bonPourAccord: {
-    marginTop: 14,
-    borderWidth: 1,
-    borderColor: C.border,
-    padding: 14,
-  },
-  bpaTitle: {
-    fontSize: 7,
-    fontFamily: "Helvetica-Bold",
-    color: C.ink,
-    letterSpacing: 1.5,
-    marginBottom: 10,
-  },
-  bpaCols: { flexDirection: "row", gap: 20 },
-  bpaCol: { flex: 1 },
-  bpaLabel: { fontSize: 7.5, color: C.inkMid, marginBottom: 16 },
-  bpaLine: { borderBottomWidth: 1, borderBottomColor: C.border, marginBottom: 4 },
-  bpaLineSub: { fontSize: 7, color: C.inkLight },
-
   // ── Footer
   footer: {
     position: "absolute",
@@ -342,7 +324,6 @@ const s = StyleSheet.create({
 export function DevisRecapPDF({
   quoteNumber,
   emissionDate,
-  validityDate,
   name,
   email,
   address,
@@ -372,9 +353,9 @@ export function DevisRecapPDF({
 
   return (
     <Document
-      title={`${quoteNumber} — Devis GregoDev pour ${name}`}
+      title={`${quoteNumber} — Estimation GregoDev pour ${name}`}
       author={PROVIDER.name}
-      subject="Devis de prestation de services informatiques"
+      subject="Estimation indicative non contractuelle de prestations informatiques"
     >
       <Page size="A4" style={s.page}>
 
@@ -398,7 +379,7 @@ export function DevisRecapPDF({
 
           {/* Client */}
           <View style={s.headerHalf}>
-            <Text style={s.clientLabel}>DEVIS ADRESSÉ À</Text>
+            <Text style={s.clientLabel}>ESTIMATION PRÉPARÉE POUR</Text>
             <Text style={s.clientName}>{name}</Text>
             <Text style={s.clientLine}>{email}</Text>
             {address ? (
@@ -410,7 +391,7 @@ export function DevisRecapPDF({
         {/* ── Metadata bar */}
         <View style={s.metaBar}>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>N° DEVIS</Text>
+            <Text style={s.metaKey}>RÉFÉRENCE ESTIMATION</Text>
             <Text style={s.metaVal}>{quoteNumber}</Text>
           </View>
           <View style={s.metaItem}>
@@ -418,12 +399,12 @@ export function DevisRecapPDF({
             <Text style={s.metaVal}>{emissionDate}</Text>
           </View>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>VALABLE JUSQU&apos;AU</Text>
-            <Text style={s.metaVal}>{validityDate}</Text>
+            <Text style={s.metaKey}>ESTIMATION</Text>
+            <Text style={s.metaVal}>Non contractuelle</Text>
           </View>
           {timeline ? (
             <View style={s.metaItem}>
-              <Text style={s.metaKey}>DÉLAI SOUHAITÉ</Text>
+              <Text style={s.metaKey}>PRÉFÉRENCE DE PLANNING</Text>
               <Text style={s.metaVal}>{timeline}</Text>
             </View>
           ) : null}
@@ -505,32 +486,15 @@ export function DevisRecapPDF({
             <View style={s.conditionBox}>
               <Text style={s.conditionTitle}>DÉLAI DE RÉALISATION ESTIMÉ</Text>
               <Text style={s.conditionText}>{pack.delay}</Text>
-              {packId === "sur-mesure" && (
-                <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
-                  Le délai définitif sera fixé lors du cadrage du projet.
-                </Text>
-              )}
+              <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
+                Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.
+              </Text>
             </View>
           </View>
 
-          {/* Bon pour accord */}
-          <View style={s.bonPourAccord}>
-            <Text style={s.bpaTitle}>BON POUR ACCORD — ACCEPTATION DU DEVIS</Text>
-            <View style={s.bpaCols}>
-              <View style={s.bpaCol}>
-                <Text style={s.bpaLabel}>Le client soussigné accepte le présent devis :</Text>
-                <View style={s.bpaLine} />
-                <Text style={s.bpaLineSub}>Date</Text>
-                <View style={[s.bpaLine, { marginTop: 14 }]} />
-                <Text style={s.bpaLineSub}>Signature précédée de la mention « Bon pour accord »</Text>
-              </View>
-              <View style={s.bpaCol}>
-                <Text style={s.bpaLabel}>Pour le prestataire :</Text>
-                <Text style={[s.conditionText, { marginBottom: 6 }]}>{PROVIDER.name} ({PROVIDER.brand})</Text>
-                <View style={s.bpaLine} />
-                <Text style={s.bpaLineSub}>Date : {emissionDate}</Text>
-              </View>
-            </View>
+          <View style={{ marginTop: 12, padding: 10, borderWidth: 1, borderColor: C.border }}>
+            <Text style={[s.conditionText, { fontFamily: "Helvetica-Bold" }]}>ESTIMATION INDICATIVE NON CONTRACTUELLE</Text>
+            <Text style={[s.conditionText, { marginTop: 4 }]}>Un devis personnalisé et contractuel sera établi après échange et validation du périmètre du projet.</Text>
           </View>
 
         </View>
@@ -538,7 +502,7 @@ export function DevisRecapPDF({
         {/* ── Footer */}
         <View style={s.footer} fixed>
           <Text style={s.footerLeft}>
-            {PROVIDER.name} — {PROVIDER.status} — SIRET {PROVIDER.siret} — Devis indicatif valable 30 jours
+            {PROVIDER.name} — {PROVIDER.status} — SIRET {PROVIDER.siret} — Estimation indicative non contractuelle
           </Text>
           <Text style={s.footerRight}>{PROVIDER.web}</Text>
         </View>

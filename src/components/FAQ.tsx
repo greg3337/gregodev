@@ -8,11 +8,27 @@ import { fadeInUp, staggerContainer } from "@/lib/animations";
 const faqs = [
   {
     q: "Combien de temps pour livrer un site ?",
-    a: "Starter : 7 jours. Vitrine Pro : 2 à 3 semaines. Sur-mesure : 4 à 8 semaines selon le périmètre défini ensemble.",
+    a: "À titre indicatif, comptez 7 jours ouvrés pour Starter, 2 à 3 semaines pour Vitrine Pro et généralement 4 à 8 semaines pour le sur-mesure. Ces délais ne sont pas garantis : le délai définitif est confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
+  },
+  {
+    q: "Que comprend l'offre Starter ?",
+    a: "Starter à 490 € comprend un site vitrine de 1 à 3 pages (une landing page est possible dans cette limite), un design responsive, le SEO de base, un formulaire de contact et la mise en ligne.",
+  },
+  {
+    q: "Que comprend l'offre Vitrine Pro ?",
+    a: "Elle comprend un site vitrine de 5 à 8 pages, un design responsive avec animations, le SEO avancé, un formulaire de contact avancé, Google Analytics, ainsi qu'un blog et des articles. Le nombre d'articles, leur rédaction et leur intégration sont définis dans le périmètre du projet.",
   },
   {
     q: "Comment se passe le paiement ?",
     a: "30% d'acompte à la signature du devis, 70% solde à la livraison. Paiement en 2 ou 3 fois sans frais disponible sur demande.",
+  },
+  {
+    q: "Que comprend le sur-mesure ?",
+    a: "À partir de 2 000 €, l'offre peut couvrir une application web, un SaaS ou un outil interne, avec authentification, base de données et API, paiement en ligne, intégrations IA, dashboard et 3 mois de support technique. Les fonctionnalités et leur périmètre sont définis selon le projet et le devis accepté.",
+  },
+  {
+    q: "Que comprend la Maintenance Sérénité ?",
+    a: "Pour 59 €/mois : hébergement et déploiement selon le périmètre convenu, mises à jour de sécurité mensuelles, une heure de modifications mineures par mois, support prioritaire avec réponse sous 48 heures ouvrées et rapport mensuel d'activité.",
   },
   {
     q: "Vous travaillez hors Bordeaux ?",

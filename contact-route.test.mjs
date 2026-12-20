@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 function loadHandler(fetchMock) {
   const source = fs.readFileSync('src/app/api/contact/route.ts', 'utf8');
@@ -13,19 +13,24 @@ function loadHandler(fetchMock) {
     exports,
     require(id) {
       if (id === 'next/server') return { NextResponse: { json: (body, options) => Response.json(body, options) } };
-      if (id === 'node:crypto') return { randomUUID };
+      if (id === 'node:crypto') return { createHash, randomUUID };
       throw new Error(`Unexpected import: ${id}`);
     },
     process: { env: { BREVO_API_KEY: 'simulated-key' } },
     fetch: fetchMock,
     Response,
+    TextEncoder,
   };
   vm.runInNewContext(code, context);
   return exports.POST;
 }
 
-const input = { name: 'Test', email: 'test@example.com', message: 'Message de test', requestId: randomUUID() };
-const request = (data = input) => new Request('http://localhost/api/contact', { method: 'POST', body: JSON.stringify(data) });
+const input = { name: 'Test', email: 'test@example.com', message: 'Message de test', privacyAcknowledged: true, companyWebsite: '', requestId: randomUUID() };
+const request = (data = input) => new Request('http://localhost/api/contact', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(data),
+});
 const response = (status, body = {}) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 test('succès : la confirmation suit l’acceptation du message pour GregoDev', async () => {
@@ -123,4 +128,41 @@ test('données invalides : aucun appel externe', async () => {
   const result = await post(request({ ...input, name: { unexpected: true } }));
   assert.equal(result.status, 400);
   assert.equal(calls, 0);
+});
+
+test('prise de connaissance requise côté serveur', async () => {
+  let calls = 0;
+  const post = loadHandler(async () => { calls++; return response(201); });
+  const result = await post(request({ ...input, privacyAcknowledged: false }));
+  assert.equal(result.status, 400);
+  assert.equal(calls, 0);
+});
+
+test('honeypot rempli : aucun appel externe', async () => {
+  let calls = 0;
+  const post = loadHandler(async () => { calls++; return response(201); });
+  const result = await post(request({ ...input, companyWebsite: 'spam.example' }));
+  assert.equal(result.status, 400);
+  assert.equal(calls, 0);
+});
+
+test('adresse de simulateur non autorisée dans la charge API', async () => {
+  let calls = 0;
+  const post = loadHandler(async () => { calls++; return response(201); });
+  const result = await post(request({ ...input, address: '1 rue de test' }));
+  assert.equal(result.status, 400);
+  assert.equal(calls, 0);
+});
+
+test('limitation par adresse : cinq envois autorisés, le suivant est limité', async () => {
+  let calls = 0;
+  const post = loadHandler(async () => { calls++; return response(201); });
+  for (let i = 0; i < 5; i++) {
+    const result = await post(request({ ...input, requestId: randomUUID() }));
+    assert.equal(result.status, 200);
+  }
+  const limited = await post(request({ ...input, requestId: randomUUID() }));
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('Retry-After')) > 0);
+  assert.equal(calls, 10);
 });

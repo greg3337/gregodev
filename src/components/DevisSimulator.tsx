@@ -158,7 +158,8 @@ export default function DevisSimulator() {
   const [formData, setFormData] = useState(() => ({
     name: "", email: "", address: "",
     message: packParam === "maintenance" ? getInitialMessage("maintenance", null, "") : "",
-    consent: false,
+    privacyAcknowledged: false,
+    companyWebsite: "",
   }));
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
   const [pdfLoading, setPdfLoading] = useState(false);
@@ -178,7 +179,14 @@ export default function DevisSimulator() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, requestId: requestId.current }),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          privacyAcknowledged: formData.privacyAcknowledged,
+          companyWebsite: formData.companyWebsite,
+          requestId: requestId.current,
+        }),
       });
       const result = await res.json();
       if (res.ok && result.status === "sent") setFormStatus("success");
@@ -258,7 +266,7 @@ export default function DevisSimulator() {
   function restart() {
     setDir(-1); setStep(0);
     setSelectedPack(""); setWithMaintenance(null); setTimeline("");
-    setFormData({ name: "", email: "", address: "", message: "", consent: false });
+    setFormData({ name: "", email: "", address: "", message: "", privacyAcknowledged: false, companyWebsite: "" });
     setFormStatus("idle");
     requestId.current = null;
   }
@@ -688,17 +696,29 @@ export default function DevisSimulator() {
                       required
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
                     />
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="quote-company-website">Ne pas remplir ce champ</label>
+                      <input
+                        id="quote-company-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.companyWebsite}
+                        onChange={(e) => setFormData((f) => ({ ...f, companyWebsite: e.target.value }))}
+                      />
+                    </div>
                     <label className="flex items-start gap-3 cursor-pointer group">
                       <input
                         type="checkbox"
-                        checked={formData.consent}
+                        checked={formData.privacyAcknowledged}
                         disabled={formStatus === "loading"}
-                        onChange={(e) => setFormData((f) => ({ ...f, consent: e.target.checked }))}
+                        onChange={(e) => setFormData((f) => ({ ...f, privacyAcknowledged: e.target.checked }))}
                         required
                         className="mt-0.5 w-4 h-4 shrink-0 accent-accent cursor-pointer"
                       />
                       <span className="text-xs text-muted leading-relaxed">
-                        J&apos;accepte la{" "}
+                        Je confirme avoir pris connaissance de la{" "}
                         <a
                           href="/confidentialite"
                           target="_blank"
@@ -712,7 +732,7 @@ export default function DevisSimulator() {
                     </label>
                     <button
                       type="submit"
-                      disabled={formStatus === "loading" || !formData.consent}
+                      disabled={formStatus === "loading" || !formData.privacyAcknowledged}
                       className="flex items-center justify-center gap-2 w-full bg-accent text-white font-semibold py-3.5 px-6 rounded-xl shadow-glow hover:bg-accent/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
                     >
                       {formStatus === "loading" ? "Envoi en cours…" : (

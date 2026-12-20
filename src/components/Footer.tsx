@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -34,6 +35,8 @@ export default function Footer() {
             <Link href="/confidentialite" className="hover:text-foreground transition-colors">
               Politique de confidentialité
             </Link>
+            <span className="text-muted/40">·</span>
+            <CookieSettingsButton />
             <span className="text-muted/40">·</span>
             <Link href="/cgv" className="hover:text-foreground transition-colors">
               CGV

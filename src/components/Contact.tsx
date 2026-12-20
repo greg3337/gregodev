@@ -14,7 +14,8 @@ type FormData = {
   message: string;
   budget: string;
   projectType: string;
-  consent: boolean;
+  privacyAcknowledged: boolean;
+  companyWebsite: string;
 };
 
 type FieldErrors = Partial<Record<keyof FormData, string>>;
@@ -164,7 +165,8 @@ export default function Contact() {
     message: "",
     budget: "",
     projectType: "",
-    consent: false,
+    privacyAcknowledged: false,
+    companyWebsite: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<FieldTouched>({});
@@ -261,7 +263,7 @@ export default function Contact() {
   const resetForm = () => {
     submission.current = null;
     setStatus("idle");
-    setForm({ name: "", email: "", subject: "", message: "", budget: "", projectType: "", consent: false });
+    setForm({ name: "", email: "", subject: "", message: "", budget: "", projectType: "", privacyAcknowledged: false, companyWebsite: "" });
     setErrors({});
     setTouched({});
   };
@@ -487,17 +489,30 @@ export default function Contact() {
                       )}
                     </div>
 
-                    {/* Consentement */}
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="contact-company-website">Ne pas remplir ce champ</label>
+                      <input
+                        id="contact-company-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.companyWebsite}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    {/* Prise de connaissance */}
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={form.consent}
-                        onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))}
+                        checked={form.privacyAcknowledged}
+                        onChange={(e) => setForm((f) => ({ ...f, privacyAcknowledged: e.target.checked }))}
                         required
                         className="mt-0.5 w-4 h-4 shrink-0 accent-accent cursor-pointer"
                       />
                       <span className="text-xs text-muted leading-relaxed">
-                        J&apos;accepte la{" "}
+                        Je confirme avoir pris connaissance de la{" "}
                         <a
                           href="/confidentialite"
                           target="_blank"
@@ -513,7 +528,7 @@ export default function Contact() {
                     {/* Submit */}
                     <button
                       type="submit"
-                      disabled={status === "loading" || !form.consent}
+                      disabled={status === "loading" || !form.privacyAcknowledged}
                       className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-semibold text-sm transition-all duration-200 ${
                         status === "error"
                           ? "bg-red-600/20 border border-red-500/30 text-red-400"

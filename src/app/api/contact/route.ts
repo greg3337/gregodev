@@ -1,5 +1,36 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const MAX_RATE_LIMIT_BUCKETS = 10_000;
+const RATE_LIMIT_SALT = randomUUID();
+const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function getRateLimitRetryAfter(clientAddress: string): number | null {
+  const now = Date.now();
+  for (const [key, bucket] of rateLimitBuckets) {
+    if (bucket.resetAt <= now) rateLimitBuckets.delete(key);
+  }
+
+  const key = createHash("sha256").update(`${RATE_LIMIT_SALT}:${clientAddress}`).digest("hex");
+  const bucket = rateLimitBuckets.get(key);
+  if (!bucket) {
+    if (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+      const oldestKey = rateLimitBuckets.keys().next().value;
+      if (oldestKey) rateLimitBuckets.delete(oldestKey);
+    }
+    rateLimitBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return null;
+  }
+
+  if (bucket.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+  }
+
+  bucket.count += 1;
+  return null;
+}
 
 function esc(str: string): string {
   return str
@@ -35,27 +66,62 @@ async function sendEmail(payload: object, idempotencyKey: string): Promise<Deliv
 }
 
 export async function POST(request: Request) {
+  const clientAddress = request.headers.get("x-real-ip")
+    || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || "unknown";
+  const retryAfter = getRateLimitRetryAfter(clientAddress.slice(0, 64));
+  if (retryAfter !== null) {
+    return NextResponse.json(
+      { status: "rejected", error: "Trop de tentatives. Réessayez plus tard." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > 16_384) {
+    return NextResponse.json({ status: "rejected", error: "Requête trop volumineuse" }, { status: 413 });
+  }
+
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ status: "rejected", error: "Format non pris en charge" }, { status: 415 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    const parsed: unknown = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 16_384) {
+      return NextResponse.json({ status: "rejected", error: "Requête trop volumineuse" }, { status: 413 });
+    }
+    const parsed: unknown = JSON.parse(rawBody);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid body");
     body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ status: "rejected", error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { name, email, message, subject, budget, projectType, requestId } = body;
-  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string" ||
-      !name.trim() || !email.trim() || !message.trim() || name.length > 200 || email.length > 254 || message.length > 10000 ||
-      [subject, budget, projectType].some((value) => value !== undefined && (typeof value !== "string" || value.length > 500)) ||
-      (requestId !== undefined && (typeof requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)))) {
+  const { name, email, message, subject, budget, projectType, requestId, privacyAcknowledged, companyWebsite } = body;
+  const allowedFields = new Set([
+    "name", "email", "message", "subject", "budget", "projectType", "requestId",
+    "privacyAcknowledged", "companyWebsite",
+  ]);
+  if (Object.keys(body).some((field) => !allowedFields.has(field)) ||
+      privacyAcknowledged !== true ||
+      (companyWebsite !== undefined && (typeof companyWebsite !== "string" || companyWebsite.length > 300)) ||
+      (typeof companyWebsite === "string" && companyWebsite.trim().length > 0) ||
+      typeof name !== "string" || name.trim().length < 2 || name.length > 120 ||
+      typeof email !== "string" || email.length > 254 ||
+      typeof message !== "string" || message.trim().length < 10 || message.length > 10000 ||
+      [subject, budget, projectType].some((value) => value !== undefined && (typeof value !== "string" || value.length > 150))) {
     return NextResponse.json({ status: "rejected", error: "Champs invalides ou manquants" }, { status: 400 });
   }
   const safeSubject = typeof subject === "string" ? subject : "";
   const safeBudget = typeof budget === "string" ? budget : "";
   const safeProjectType = typeof projectType === "string" ? projectType : "";
+  if (requestId !== undefined && (typeof requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId))) {
+    return NextResponse.json({ status: "rejected", error: "Identifiant de demande invalide" }, { status: 400 });
+  }
   const deliveryKey = typeof requestId === "string" ? requestId : randomUUID();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     return NextResponse.json({ status: "rejected", error: "Email invalide" }, { status: 400 });
   }
   if (!process.env.BREVO_API_KEY) {

@@ -5,14 +5,14 @@ import Footer from "@/components/Footer";
 import { ChevronLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Projet de CGV — GregoDev",
+  title: "Conditions Générales de Vente",
   description:
-    "Projet de Conditions Générales de Vente de GregoDev, proposé à la relecture avant validation et publication.",
+    "Conditions Générales de Vente de GregoDev pour les prestations de création, développement et maintenance de sites internet et d’applications web.",
   alternates: { canonical: "https://www.gregodev.com/cgv" },
   openGraph: {
-    title: "Projet de CGV · GregoDev",
+    title: "Conditions Générales de Vente · GregoDev",
     description:
-      "Projet de Conditions Générales de Vente de GregoDev, proposé à la relecture avant validation et publication.",
+      "Conditions Générales de Vente de GregoDev pour les prestations de création, développement et maintenance de sites internet et d’applications web.",
     url: "https://www.gregodev.com/cgv",
     siteName: "GregoDev",
     locale: "fr_FR",
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projet de CGV · GregoDev",
+    title: "Conditions Générales de Vente · GregoDev",
     description:
-      "Projet de Conditions Générales de Vente de GregoDev, proposé à la relecture avant validation et publication.",
+      "Conditions Générales de Vente de GregoDev pour les prestations de création, développement et maintenance de sites internet et d’applications web.",
     images: ["/og-image.png"],
   },
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 function H2({ children }: { children: React.ReactNode }) {
@@ -50,22 +50,6 @@ function Li({ children }: { children: React.ReactNode }) {
   );
 }
 
-function DraftNotice() {
-  return (
-    <aside
-      aria-label="Statut du document"
-      className="mb-8 rounded-xl border border-accent/30 bg-accent/5 p-4"
-    >
-      <p className="font-semibold text-foreground">Projet de rédaction — à valider avant publication</p>
-      <p className="mt-1 text-sm leading-relaxed text-foreground/80">
-        Ce document est une proposition de travail, pas un avis juridique. Les points de validation
-        indiqués à la fin, notamment le médiateur de la consommation et certaines précisions
-        d’identité, doivent être confirmés avant toute publication ou acceptation d’un devis.
-      </p>
-    </aside>
-  );
-}
-
 export default function CGV() {
   return (
     <>
@@ -83,10 +67,7 @@ export default function CGV() {
           <h1 className="mb-1 text-3xl font-bold text-foreground md:text-4xl">
             Conditions Générales de Vente
           </h1>
-          <p className="mb-1 text-sm text-muted">GregoDev — Grégoire Pelizzardi, entrepreneur individuel</p>
-          <p className="mb-8 text-sm text-muted">Version de travail du 20 décembre 2026</p>
-
-          <DraftNotice />
+          <p className="mb-8 text-sm text-muted">GregoDev — Grégoire Pelizzardi, entrepreneur individuel</p>
 
           <H2>1. Objet et champ d’application</H2>
           <P>
@@ -120,9 +101,8 @@ export default function CGV() {
             </a>
           </address>
           <P>
-            Si le Prestataire bénéficie toujours de la franchise en base de TVA, la mention
-            « TVA non applicable, article 293 B du CGI » figure sur les documents commerciaux et
-            comptables concernés.
+            Le régime de TVA applicable est indiqué sur les devis et factures conformément à la
+            situation du Prestataire et à la réglementation en vigueur.
           </P>
 
           <H2>3. Prestations, tarifs et frais externes</H2>
@@ -134,9 +114,9 @@ export default function CGV() {
           </ul>
           <P>
             Ces montants sont les montants annoncés au Client et effectivement dus au titre des
-            offres décrites, sous réserve du périmètre définitif indiqué dans le devis. La TVA n’est
-            pas ajoutée lorsque la franchise en base est applicable. Toute évolution du régime de
-            TVA sera reflétée sur les devis et factures conformément à la loi.
+            offres décrites, sous réserve du périmètre définitif indiqué dans le devis. Le régime de
+            TVA applicable est précisé sur le devis et la facture conformément à la réglementation
+            en vigueur.
           </P>
           <P>
             L’hébergement, le nom de domaine, les licences et les services de tiers ne sont pas
@@ -196,9 +176,12 @@ export default function CGV() {
           <H2>6. Prix, acompte et paiement</H2>
           <P>
             Pour les prestations ponctuelles, le Client verse un acompte de 30 % à la commande. Le
-            solde de 70 % est exigible avant la mise en ligne du projet, après présentation en
-            préproduction et correction des anomalies relevant du périmètre initial. Un échéancier
-            spécifique peut être prévu pour un projet Sur-mesure; il doit figurer au devis accepté.
+            solde de 70 % est demandé après la vérification en préproduction et la correction des
+            anomalies signalées qui relèvent du périmètre convenu. Le paiement intégral des sommes
+            dues au titre du projet est requis avant la mise à disposition des livrables finaux et
+            avant la mise en ligne. Un échéancier spécifique peut être prévu pour un projet
+            Sur-mesure; il doit figurer au devis accepté et être réglé intégralement avant la remise
+            finale des livrables et la mise en ligne.
           </P>
           <P>
             Le paiement s’effectue par Stripe ou par virement bancaire, selon les modalités figurant
@@ -242,35 +225,58 @@ export default function CGV() {
             Client sur son prix et son calendrier.
           </P>
 
-          <H2>8. Préproduction, vérification et livraison</H2>
+          <H2>8. Préproduction, vérification et livraison finale</H2>
           <P>
-            Le Prestataire présente le projet en préproduction. Le Client dispose d’un délai
-            indicatif de 7 jours ouvrés pour vérifier les livrables et signaler par écrit les
-            anomalies qu’il constate au regard du périmètre du devis. Le Prestataire corrige avant
-            le solde les anomalies relevant de ce périmètre.
+            Le Prestataire présente le projet en préproduction afin que le Client puisse vérifier les
+            livrables au regard du périmètre convenu. Cette présentation constitue une étape de
+            vérification et non la livraison finale. Le Client dispose d’un délai indicatif de 7 jours
+            ouvrés à compter de cette présentation pour signaler par écrit les anomalies constatées.
+            Le Prestataire corrige, avant l’appel du solde, les anomalies signalées qui relèvent du
+            périmètre convenu.
           </P>
           <P>
-            Ce délai facilite la recette mais ne constitue ni une acceptation automatique par
-            silence, ni une renonciation aux garanties ou droits légaux. Si le Client ne répond pas,
-            le Prestataire peut le relancer et proposer un calendrier actualisé. La mise en ligne
-            intervient après paiement du solde, sauf échéancier distinct prévu au devis.
+            À défaut de réponse à l’issue du délai initial, le Prestataire adresse au Client une
+            relance écrite lui accordant un délai supplémentaire de 5 jours ouvrés. Sans réponse à
+            l’issue de ce délai, le Prestataire peut suspendre temporairement le projet et en
+            informe le Client par écrit. Le calendrier sera réactualisé lors de la reprise du projet.
+            Le silence du Client ou l’expiration de l’un de ces délais ne vaut jamais acceptation
+            automatique des livrables ni renonciation à ses droits.
+          </P>
+          <P>
+            Après la vérification et, le cas échéant, la correction des anomalies signalées, le
+            Prestataire demande le règlement du solde conformément à l’article 6. Après encaissement
+            intégral des sommes dues au titre du projet, il met les livrables finaux prévus au devis à
+            la disposition du Client et lui adresse un courriel de livraison finale le jour même. La
+            date de livraison finale est celle à laquelle l’ensemble des livrables prévus au devis
+            est effectivement accessible. Si l’accès à un ou plusieurs livrables est ouvert
+            ultérieurement, la date de mise à disposition effective de l’ensemble des livrables est
+            retenue.
+          </P>
+          <P>
+            La mise en ligne effective est distincte de la livraison finale. Elle intervient après
+            paiement intégral, à la même date ou ultérieurement si des opérations ou accès distincts
+            sont nécessaires. La mise en ligne ne modifie pas la date de livraison finale ni le point
+            de départ prévu à l’article 9.
           </P>
 
-          <H2>9. Garanties et support technique</H2>
+          <H2>9. Garantie commerciale et support technique</H2>
           <P>
-            Toutes les prestations bénéficient d’une garantie commerciale de 30 jours contre les
-            bugs imputables au développement initial et relevant du périmètre livré. Le Client les
-            signale par e-mail en décrivant le comportement observé et, si possible, les étapes pour
-            le reproduire. Cette garantie commerciale ne couvre pas les nouvelles fonctionnalités,
-            évolutions, interventions de tiers, modifications du Client, défaillances de services
-            tiers ou incidents dus à un environnement non conforme au périmètre convenu.
+            Toutes les prestations bénéficient d’une garantie commerciale de 30 jours calendaires à
+            compter de la date de livraison finale constatée conformément à l’article 8. Elle couvre
+            les bugs imputables au développement initial et relevant du périmètre effectivement livré.
+            Le Client les signale par e-mail en décrivant le comportement observé et, si possible, les
+            étapes permettant de le reproduire. Cette garantie ne couvre pas les nouvelles
+            fonctionnalités, évolutions ou modifications hors périmètre, les interventions ou
+            modifications de tiers ou du Client, les défaillances de services tiers ni les incidents
+            dus à un environnement non conforme au périmètre convenu.
           </P>
           <P>
-            Pour le Sur-mesure, un support technique additionnel de trois mois porte sur l’utilisation
-            et l’assistance des fonctionnalités livrées. Il n’inclut pas les nouvelles
-            fonctionnalités ni les évolutions, qui nécessitent un devis accepté. Le point de départ
-            de cette période est fixé dans le devis; à défaut, il court à compter de la livraison
-            finale.
+            Pour le Sur-mesure, un support technique de trois mois commence à la même date de
+            livraison finale que la garantie commerciale. Les deux périodes courent simultanément et
+            non successivement. Le support porte sur l’utilisation et l’assistance des fonctionnalités
+            livrées. Il n’inclut pas les nouvelles fonctionnalités, évolutions, modifications hors
+            périmètre ni demandes supplémentaires, qui nécessitent un devis accepté avant leur
+            réalisation.
           </P>
           <P>
             Les garanties légales auxquelles le Client peut prétendre, notamment celles applicables
@@ -281,11 +287,12 @@ export default function CGV() {
           <H2>10. Propriété intellectuelle et éléments tiers</H2>
           <P>
             Sous réserve des droits de tiers et des éléments préexistants, les droits patrimoniaux
-            sur les créations spécifiques réalisées pour le Client sont transférés après paiement
-            intégral des sommes dues. Le devis ou un écrit qui y est annexé identifie les livrables
-            concernés et décrit séparément les droits transférés, leur destination, leur territoire,
-            leur durée et les modes d’exploitation autorisés, conformément au Code de la propriété
-            intellectuelle. Les droits moraux restent régis par la loi.
+            sur les créations spécifiques réalisées pour le Client au titre du projet concerné sont
+            transférés après paiement intégral des sommes dues pour ce projet. Le devis ou un écrit
+            qui y est annexé identifie les livrables concernés et décrit séparément les droits
+            transférés, leur destination, leur territoire, leur durée et les modes d’exploitation
+            autorisés, conformément au Code de la propriété intellectuelle. Les droits moraux restent
+            régis par la loi.
           </P>
           <P>
             GregoDev conserve la propriété de ses outils, méthodes, savoir-faire, bibliothèques et
@@ -410,17 +417,6 @@ export default function CGV() {
             directement avec le Prestataire avant de saisir le médiateur compétent, dans les
             conditions applicables.
           </P>
-          <aside className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 text-sm leading-relaxed text-foreground/80">
-            <strong>À compléter avant publication :</strong> médiateur de la consommation auquel
-            GregoDev a effectivement adhéré, adresse postale, site internet et modalités de saisine.
-            La mention de MEDICYS présente dans l’ancienne version ne doit être conservée qu’après
-            confirmation de l’adhésion et de sa compétence pour cette activité.
-          </aside>
-          <P>
-            La plateforme européenne de règlement en ligne des litiges n’est plus disponible et
-            n’est pas mentionnée dans le présent projet.
-          </P>
-
           <H2>17. Droit applicable et règlement des litiges</H2>
           <P>
             Les présentes CGV sont régies par le droit français, sous réserve des dispositions
@@ -431,15 +427,6 @@ export default function CGV() {
             invoquée que lorsqu’elle est valable, notamment au regard de l’article 48 du Code de
             procédure civile.
           </P>
-
-          <H2>18. Validation avant publication</H2>
-          <ul className="mb-5 ml-1 space-y-2">
-            <Li>Confirmer l’adresse professionnelle complète et son code postal avant de la reprendre dans les CGV et les mentions légales.</Li>
-            <Li>Confirmer l’adhésion à un médiateur, puis insérer ses coordonnées exactes.</Li>
-            <Li>Confirmer que la franchise en base de TVA est toujours applicable à la date de publication.</Li>
-            <Li>Confirmer le point de départ du support additionnel de trois mois pour le Sur-mesure; le présent projet retient la livraison finale à défaut de stipulation contraire au devis.</Li>
-            <Li>Faire relire les clauses de rétractation, propriété intellectuelle, responsabilité et résiliation par un professionnel du droit avant publication.</Li>
-          </ul>
 
           <P>
             Pour toute question relative à ces CGV, le Client peut écrire à{" "}

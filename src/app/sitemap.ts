@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/cgv`,
-      lastModified: new Date("2026-05-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

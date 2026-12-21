@@ -27,7 +27,6 @@ const PROVIDER = {
   address: "108 B Cours Saint Louis, Bâtiment G1",
   city: "33000 Bordeaux",
   siret: "989 527 809 00010",
-  tva: "Non applicable, article 293 B du CGI",
   email: "contact@gregodev.com",
   web: "gregodev.com",
 };
@@ -53,7 +52,7 @@ const PACK_DATA: Record<string, {
     ],
     price: 490,
     display: "490,00",
-    unit: "€ HT",
+    unit: "€",
     delay: "Délai indicatif : 7 jours ouvrés. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   "vitrine-pro": {
@@ -69,7 +68,7 @@ const PACK_DATA: Record<string, {
     ],
     price: 1500,
     display: "1 500,00",
-    unit: "€ HT",
+    unit: "€",
     delay: "Délai indicatif : 2 à 3 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   "sur-mesure": {
@@ -86,7 +85,7 @@ const PACK_DATA: Record<string, {
     ],
     price: null,
     display: "À partir de 2 000,00",
-    unit: "€ HT",
+    unit: "€",
     delay: "Délai indicatif : généralement 4 à 8 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   maintenance: {
@@ -124,9 +123,9 @@ const MAINTENANCE_ADDON = {
 // ─── Colors ───────────────────────────────────────────────────────────────────
 
 const C = {
-  // Brand accent — used ONLY in the "Dev" wordmark and the TOTAL TTC block
+  // Brand accent — used in the "Dev" wordmark and estimated amount
   accent: "#00D2FF",
-  // Dark background — used ONLY in the TOTAL TTC row
+  // Dark background used for the estimated amount row
   totalBg: "#0F0F1A",
   // Black/white document palette
   ink: "#111111",
@@ -267,7 +266,6 @@ const s = StyleSheet.create({
     borderBottomColor: C.border,
   },
   tvaKey: { fontSize: 8, color: C.inkMid, fontFamily: "Helvetica-Oblique" },
-  tvaVal: { fontSize: 8, color: C.inkMid, fontFamily: "Helvetica-Oblique" },
   grandTotalRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -335,21 +333,18 @@ export function DevisRecapPDF({
   const isMaintenance = packId === "maintenance";
   const hasAddon = withMaintenance && !isMaintenance;
 
-  let totalHT = "";
-  let totalTTC = "";
+  let totalAmount = "";
   if (packId === "sur-mesure") {
-    totalHT = "À partir de 2 000,00 € HT";
-    totalTTC = "À partir de 2 000,00 € TTC";
+    totalAmount = "À partir de 2 000,00 €";
   } else if (!isMaintenance) {
     const base = pack.price ?? 0;
     const baseDisplay = base.toLocaleString("fr-FR", { minimumFractionDigits: 2 });
-    totalHT = `${baseDisplay} € HT`;
-    totalTTC = `${baseDisplay} € TTC`;
+    totalAmount = `${baseDisplay} €`;
   }
 
   const paymentConditions = isMaintenance
-    ? "Facturation mensuelle à terme échu.\nRésiliation possible à tout moment sans frais."
-    : "Acompte de 30 % à la signature du devis.\nSolde de 70 % à la livraison du projet.\nPaiement par virement bancaire ou chèque.";
+    ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
+    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies convenues, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document
@@ -373,7 +368,6 @@ export function DevisRecapPDF({
             <Text style={s.providerLine}>{PROVIDER.address}</Text>
             <Text style={s.providerLine}>{PROVIDER.city}</Text>
             <Text style={[s.providerLine, { marginTop: 5 }]}>SIRET : <Text style={s.providerBold}>{PROVIDER.siret}</Text></Text>
-            <Text style={s.providerLine}>TVA : {PROVIDER.tva}</Text>
             <Text style={[s.providerLine, { marginTop: 5 }]}>{PROVIDER.email} · {PROVIDER.web}</Text>
           </View>
 
@@ -416,7 +410,7 @@ export function DevisRecapPDF({
           {/* Table */}
           <View style={s.tableHeader}>
             <Text style={s.tableHeaderDesig}>DÉSIGNATION DE LA PRESTATION</Text>
-            <Text style={s.tableHeaderPrice}>{isMaintenance || hasAddon ? "MONTANT" : "MONTANT HT"}</Text>
+            <Text style={s.tableHeaderPrice}>MONTANT</Text>
           </View>
 
           {/* Main pack row */}
@@ -460,20 +454,13 @@ export function DevisRecapPDF({
                 <Text style={s.totalVal}>59 €/mois</Text>
               </View>
             ) : (
-              <>
-                <View style={s.totalRow}>
-                  <Text style={s.totalKey}>{hasAddon ? "Total HT (hors maintenance)" : "Total HT"}</Text>
-                  <Text style={s.totalVal}>{totalHT}</Text>
-                </View>
-                <View style={s.grandTotalRow}>
-                  <Text style={s.grandTotalKey}>{hasAddon ? "TOTAL TTC (HORS MAINTENANCE)" : "TOTAL TTC"}</Text>
-                  <Text style={s.grandTotalVal}>{totalTTC}</Text>
-                </View>
-              </>
+              <View style={s.grandTotalRow}>
+                <Text style={s.grandTotalKey}>{hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
+                <Text style={s.grandTotalVal}>{totalAmount}</Text>
+              </View>
             )}
             <View style={s.tvaRow}>
-              <Text style={s.tvaKey}>TVA non applicable, article 293 B du CGI</Text>
-              <Text style={s.tvaVal}>0,00 €</Text>
+              <Text style={s.tvaKey}>Le régime de TVA applicable sera précisé dans le devis contractuel.</Text>
             </View>
           </View>
 

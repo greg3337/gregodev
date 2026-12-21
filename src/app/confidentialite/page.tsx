@@ -64,7 +64,7 @@ export default function Confidentialite() {
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
             Politique de confidentialité
           </h1>
-          <p className="text-muted text-sm mb-10">Dernière mise à jour : 20 mai 2026</p>
+          <p className="text-muted text-sm mb-10">Dernière mise à jour : 21 décembre 2026</p>
 
           <H2>Responsable du traitement</H2>
           <P>

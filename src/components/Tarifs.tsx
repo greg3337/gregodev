@@ -71,7 +71,7 @@ const plans = [
       "Support technique de 3 mois",
     ],
     featuresNote: "Fonctionnalités définies selon le projet et le devis accepté. Délai indicatif : généralement 4 à 8 semaines ; délai définitif confirmé dans le devis après cadrage et réception des éléments nécessaires.",
-    cta: "Demander un devis",
+    cta: "Devis gratuit et sans engagement",
     href: "/devis?pack=sur-mesure",
     highlighted: false,
   },

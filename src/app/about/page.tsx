@@ -137,13 +137,13 @@ export default function AboutPage() {
               Un projet en tête ?
             </h2>
             <p className="text-muted mb-6 max-w-md mx-auto">
-              Estimez votre projet en 2 minutes — je vous réponds sous 48h.
+              Estimez votre projet en 2 minutes. Le devis personnalisé est gratuit et sans engagement.
             </p>
             <a
               href="/devis"
               className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
             >
-              Demander un devis gratuit
+              Devis gratuit et sans engagement
             </a>
           </div>
 

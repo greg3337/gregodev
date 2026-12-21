@@ -483,7 +483,7 @@ export function DevisRecapPDF({
 
           <View style={{ marginTop: 12, padding: 10, borderWidth: 1, borderColor: C.border }}>
             <Text style={[s.conditionText, { fontFamily: "Helvetica-Bold" }]}>ESTIMATION INDICATIVE NON CONTRACTUELLE</Text>
-            <Text style={[s.conditionText, { marginTop: 4 }]}>Un devis personnalisé et contractuel sera établi après échange et validation du périmètre du projet.</Text>
+            <Text style={[s.conditionText, { marginTop: 4 }]}>Le devis personnalisé précisant le périmètre du projet est gratuit et sans engagement.</Text>
             <Text style={[s.conditionText, { marginTop: 4 }]}>{EXTERNAL_COSTS_NOTE}</Text>
           </View>
 

@@ -189,7 +189,7 @@ export default function ArticleDoublerDemandes() {
           </P>
           <Tip>
             <strong>La règle d&apos;or :</strong> un CTA principal par page, formulé avec un verbe
-            d&apos;action et un bénéfice clair. Un libellé précis comme &ldquo;Demander un devis
+            d&apos;action et un bénéfice clair. Un libellé précis comme &ldquo;Obtenir un devis
             personnalisé&rdquo; peut être plus explicite que &ldquo;Nous contacter&rdquo;. Testez
             les formulations adaptées à votre public.
           </Tip>
@@ -274,7 +274,7 @@ export default function ArticleDoublerDemandes() {
             href="/devis"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Estimer mon projet
+            Devis gratuit et sans engagement
           </a>
         </div>
       </div>

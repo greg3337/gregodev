@@ -139,7 +139,7 @@ export default function Navbar() {
             whileTap={{ scale: 0.97 }}
             className="bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Demander un devis
+            Devis gratuit et sans engagement
           </motion.a>
         </div>
 
@@ -193,7 +193,7 @@ export default function Navbar() {
             whileTap={{ scale: 0.97 }}
             className="bg-accent text-white text-sm font-semibold px-5 py-3 rounded-xl text-center mt-2"
           >
-            Demander un devis
+            Devis gratuit et sans engagement
           </motion.a>
         </div>
       )}

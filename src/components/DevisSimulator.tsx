@@ -282,7 +282,7 @@ export default function DevisSimulator() {
         <div className="text-center mb-12">
           <span className="text-accent text-sm font-semibold uppercase tracking-widest">Simulateur</span>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mt-2">Estimez votre projet</h1>
-          <p className="text-muted mt-3 text-base">Quelques questions pour une estimation personnalisée.</p>
+          <p className="text-muted mt-3 text-base">Quelques questions pour une estimation personnalisée. Le devis détaillé est gratuit et sans engagement.</p>
         </div>
 
         {/* Progress bar */}
@@ -441,7 +441,7 @@ export default function DevisSimulator() {
                   <Sparkles size={30} className="text-accent" />
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">Votre estimation</h2>
-                <p className="text-muted text-sm mt-2">Estimation indicative non contractuelle. Un devis personnalisé et contractuel sera établi après échange et validation du périmètre.</p>
+                <p className="text-muted text-sm mt-2">Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement.</p>
               </div>
 
               {/* Price */}

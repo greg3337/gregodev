@@ -347,7 +347,7 @@ export default function ArticleIADevs() {
             href="/devis"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Demander un devis
+            Devis gratuit et sans engagement
           </a>
         </div>
       </div>

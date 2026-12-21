@@ -69,6 +69,7 @@ const packFeatures = {
     "Formulaire de contact avancé",
     "Google Analytics",
     "Blog et articles (nombre, rédaction et intégration définis dans le périmètre du projet)",
+    "Mise en ligne",
   ],
   "sur-mesure": [
     "Application web, SaaS ou outil interne",
@@ -651,7 +652,15 @@ export default function DevisSimulator() {
                     )}
                     <div className="mt-5 flex flex-col items-center gap-4">
                       {formStatus === "error" && (
-                        <button onClick={handleSubmit} className="text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
+                        <>
+                          <button onClick={handleSubmit} className="text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
+                          <button
+                            onClick={() => setFormStatus("idle")}
+                            className="text-accent text-sm font-semibold underline underline-offset-2"
+                          >
+                            Modifier ma demande
+                          </button>
+                        </>
                       )}
                       <button
                         onClick={downloadPDF}

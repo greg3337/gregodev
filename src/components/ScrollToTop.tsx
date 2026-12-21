@@ -22,7 +22,7 @@ export default function ScrollToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 bg-accent hover:bg-accent/90 text-white p-3 rounded-xl shadow-glow transition-colors duration-200"
+          className="hidden fixed bottom-6 right-6 z-40 bg-accent hover:bg-accent/90 text-white p-3 rounded-xl shadow-glow transition-colors duration-200 xl:flex"
           aria-label="Retour en haut"
         >
           <ChevronUp size={20} />

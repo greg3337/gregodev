@@ -201,20 +201,31 @@ export default function DevisSimulator() {
     }
   }
 
+  function scrollToStepStart() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function next() {
     setDir(1);
     if ((step === 0 && selectedPack === "maintenance") || step === 2) {
       setFormData((f) => ({ ...f, message: getInitialMessage(selectedPack, withMaintenance, timeline) }));
       setStep(3);
     } else setStep((s) => s + 1);
+    scrollToStepStart();
   }
-  function prev() { setDir(-1); setStep((s) => s - 1); }
+
+  function prev() {
+    setDir(-1);
+    setStep((s) => s - 1);
+    scrollToStepStart();
+  }
 
   // Auto-advance from Options step on Yes/No click
   function selectMaintenance(val: boolean) {
     setWithMaintenance(val);
     setDir(1);
     setStep(2);
+    scrollToStepStart();
   }
 
   async function downloadPDF() {
@@ -270,6 +281,7 @@ export default function DevisSimulator() {
     setFormData({ name: "", email: "", address: "", message: "", privacyAcknowledged: false, companyWebsite: "" });
     setFormStatus("idle");
     requestId.current = null;
+    scrollToStepStart();
   }
 
   const quote = isDone ? getQuote(selectedPack) : null;

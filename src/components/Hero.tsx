@@ -5,8 +5,8 @@ import { motion, useInView } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const stats = [
-  { value: "100%", label: "Remote-friendly" },
-  { value: "48h", label: "Réponse" },
+  { value: "100%", label: "Remote-friendly", animated: true },
+  { value: "Réponse", label: "sous 48 heures", animated: false },
 ];
 
 function parseStat(value: string): { to: number; suffix: string } {
@@ -99,7 +99,7 @@ export default function Hero() {
             return (
               <div key={stat.label} className="px-8 py-3 text-center">
                 <div className="text-2xl font-bold text-foreground">
-                  <CountUp to={to} suffix={suffix} />
+                  {stat.animated ? <CountUp to={to} suffix={suffix} /> : stat.value}
                 </div>
                 <div className="text-sm text-muted mt-0.5">{stat.label}</div>
               </div>

@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -37,7 +37,7 @@ const packOptions = [
     id: "maintenance",
     icon: Shield,
     label: 'Maintenance "Sérénité"',
-    sublabel: "Hébergement, sécurité et modifications mensuelles",
+    sublabel: "Hébergement défini au devis, sécurité et modifications mensuelles",
     price: "59 €/mois",
   },
 ];
@@ -587,6 +587,9 @@ export default function DevisSimulator() {
                 )}
               </div>
 
+              <p className="text-center text-xs text-muted leading-relaxed">
+                {EXTERNAL_COSTS_NOTE}
+              </p>
               <p className="text-center text-xs text-muted">
                 TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.
               </p>

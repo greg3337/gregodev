@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 const MotionLink = motion(Link);
 
@@ -176,6 +176,7 @@ export default function Tarifs() {
                 {plan.featuresNote && (
                   <p className="text-xs text-muted/60 italic mb-5">{plan.featuresNote}</p>
                 )}
+                <p className="text-xs text-muted/70 mb-5">{EXTERNAL_COSTS_NOTE}</p>
 
                 <MotionLink
                   href={plan.href}

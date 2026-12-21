@@ -1,7 +1,7 @@
 // Imported ONLY via dynamic import() inside event handlers — never at module level.
 
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -484,6 +484,7 @@ export function DevisRecapPDF({
           <View style={{ marginTop: 12, padding: 10, borderWidth: 1, borderColor: C.border }}>
             <Text style={[s.conditionText, { fontFamily: "Helvetica-Bold" }]}>ESTIMATION INDICATIVE NON CONTRACTUELLE</Text>
             <Text style={[s.conditionText, { marginTop: 4 }]}>Un devis personnalisé et contractuel sera établi après échange et validation du périmètre du projet.</Text>
+            <Text style={[s.conditionText, { marginTop: 4 }]}>{EXTERNAL_COSTS_NOTE}</Text>
           </View>
 
         </View>

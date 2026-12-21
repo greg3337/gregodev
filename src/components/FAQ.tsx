@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { MAINTENANCE_HOSTING } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_HOSTING } from "@/lib/maintenance";
 
 const faqs = [
   {
@@ -13,11 +13,11 @@ const faqs = [
   },
   {
     q: "Que comprend l'offre Starter ?",
-    a: "Starter à 490 € comprend un site vitrine de 1 à 3 pages (une landing page est possible dans cette limite), un design responsive, le SEO de base, un formulaire de contact et la mise en ligne.",
+    a: `Starter à 490 € comprend un site vitrine de 1 à 3 pages (une landing page est possible dans cette limite), un design responsive, le SEO de base, un formulaire de contact et la mise en ligne. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Que comprend l'offre Vitrine Pro ?",
-    a: "Elle comprend un site vitrine de 5 à 8 pages, un design responsive avec animations, le SEO avancé, un formulaire de contact avancé, Google Analytics, ainsi qu'un blog et des articles. Le nombre d'articles, leur rédaction et leur intégration sont définis dans le périmètre du projet.",
+    a: `Elle comprend un site vitrine de 5 à 8 pages, un design responsive avec animations, le SEO avancé, un formulaire de contact avancé, Google Analytics, ainsi qu'un blog et des articles. Le nombre d'articles, leur rédaction et leur intégration sont définis dans le périmètre du projet. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Comment se passe le paiement ?",
@@ -25,11 +25,11 @@ const faqs = [
   },
   {
     q: "Que comprend le sur-mesure ?",
-    a: "À partir de 2 000 €, l'offre peut couvrir une application web, un SaaS ou un outil interne, avec authentification, base de données et API, paiement en ligne, intégrations IA, dashboard et 3 mois de support technique. Les fonctionnalités et leur périmètre sont définis selon le projet et le devis accepté.",
+    a: `À partir de 2 000 €, l'offre peut couvrir une application web, un SaaS ou un outil interne, avec authentification, base de données et API, paiement en ligne, intégrations IA, dashboard et 3 mois de support technique. Les fonctionnalités et leur périmètre sont définis selon le projet et le devis accepté. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Que comprend la Maintenance Sérénité ?",
-    a: `Pour 59 €/mois : ${MAINTENANCE_HOSTING}, mises à jour de sécurité mensuelles, une heure de modifications mineures par mois, support prioritaire avec réponse sous 48 heures ouvrées et rapport mensuel d'activité.`,
+    a: `Pour 59 €/mois, sans engagement : ${MAINTENANCE_HOSTING}, mises à jour de sécurité mensuelles, une heure de modifications mineures par mois, support prioritaire avec réponse sous 48 heures ouvrées et rapport mensuel d'activité. Les interventions supplémentaires font l'objet d'un devis complémentaire.`,
 
   },
   {
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Est-ce que je garde la propriété de mon site ?",
-    a: "Absolument. Le code, le domaine et l'hébergement vous appartiennent entièrement. Vous n'êtes jamais dépendant de moi pour accéder à votre site.",
+    a: `Les modalités de remise du code et de gestion du domaine et de l'hébergement sont précisées dans le devis. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Quelle différence avec une agence web ?",

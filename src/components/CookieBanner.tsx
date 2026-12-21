@@ -44,15 +44,6 @@ export default function CookieBanner() {
 
   return (
     <>
-      {consent !== null && !settingsOpen && (
-        <button
-          type="button"
-          onClick={() => setSettingsOpen(true)}
-          className="fixed bottom-4 right-4 z-40 rounded-full border border-black/15 dark:border-white/20 bg-background px-4 py-2 text-sm font-medium text-foreground shadow-lg transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          Préférences cookies
-        </button>
-      )}
       <AnimatePresence>
         {visible && (
           <motion.section

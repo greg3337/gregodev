@@ -23,21 +23,21 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto border-t border-black/[0.06] dark:border-white/[0.06] py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
           <p className="text-muted text-sm">© 2026 GregoDev. Tous droits réservés.</p>
-          <div className="flex items-center gap-4 text-xs text-muted">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted">
             <Link href="/about" className="hover:text-foreground transition-colors">
               À propos
             </Link>
-            <span className="text-muted/40">·</span>
+            <span className="hidden text-muted/40 sm:inline">·</span>
             <Link href="/mentions-legales" className="hover:text-foreground transition-colors">
               Mentions légales
             </Link>
-            <span className="text-muted/40">·</span>
+            <span className="hidden text-muted/40 sm:inline">·</span>
             <Link href="/confidentialite" className="hover:text-foreground transition-colors">
               Politique de confidentialité
             </Link>
-            <span className="text-muted/40">·</span>
+            <span className="hidden text-muted/40 sm:inline">·</span>
             <CookieSettingsButton />
-            <span className="text-muted/40">·</span>
+            <span className="hidden text-muted/40 sm:inline">·</span>
             <Link href="/cgv" className="hover:text-foreground transition-colors">
               CGV
             </Link>

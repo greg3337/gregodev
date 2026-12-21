@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -17,28 +17,28 @@ const packOptions = [
     icon: Globe,
     label: "Pack Starter",
     sublabel: "Site vitrine 1 à 3 pages",
-    price: "490€",
+    price: "490 €",
   },
   {
     id: "vitrine-pro",
     icon: Monitor,
     label: "Pack Vitrine Pro",
     sublabel: "Site vitrine 5 à 8 pages",
-    price: "1 500€",
+    price: "1 500 €",
   },
   {
     id: "sur-mesure",
     icon: Server,
     label: "Sur-mesure",
     sublabel: "Application web, SaaS ou outil interne",
-    price: "À partir de 2 000€",
+    price: "À partir de 2 000 €",
   },
   {
     id: "maintenance",
     icon: Shield,
     label: 'Maintenance "Sérénité"',
     sublabel: "Hébergement, sécurité et modifications mensuelles",
-    price: "59€/mois",
+    price: "59 €/mois",
   },
 ];
 
@@ -81,7 +81,7 @@ const packFeatures = {
     "Fonctionnalités définies selon le projet et le devis accepté",
   ],
   maintenance: [
-    "Hébergement et déploiement selon le périmètre convenu",
+    MAINTENANCE_HOSTING,
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
@@ -93,19 +93,19 @@ const packFeatures = {
 type Plan = keyof typeof packFeatures;
 
 function getQuote(plan: string): { plan: Plan; price: string; planLabel: string } {
-  if (plan === "starter") return { plan: "starter", price: "490€", planLabel: "Starter" };
-  if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500€", planLabel: "Vitrine Pro" };
-  if (plan === "maintenance") return { plan: "maintenance", price: "59€/mois", planLabel: 'Maintenance "Sérénité"' };
-  return { plan: "sur-mesure", price: "À partir de 2 000€", planLabel: "Sur-mesure" };
+  if (plan === "starter") return { plan: "starter", price: "490 €", planLabel: "Starter" };
+  if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500 €", planLabel: "Vitrine Pro" };
+  if (plan === "maintenance") return { plan: "maintenance", price: "59 €/mois", planLabel: 'Maintenance "Sérénité"' };
+  return { plan: "sur-mesure", price: "À partir de 2 000 €", planLabel: "Sur-mesure" };
 }
 
 function getInitialMessage(plan: string, withMaintenance: boolean | null, timeline: string) {
   if (plan === "maintenance") {
-    return `Pack : Maintenance "Sérénité" (59€/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`;
+    return `Pack : Maintenance "Sérénité" (59 €/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`;
   }
   const q = getQuote(plan);
   const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
-  const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59€/mois" : "";
+  const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59 €/mois" : "";
   return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nPréférence de planning : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
 }
 
@@ -340,7 +340,7 @@ export default function DevisSimulator() {
                 <div className="space-y-5">
                   <div className="mb-6">
                     <h2 className="text-xl font-semibold text-foreground">Souhaitez-vous ajouter la Maintenance Sérénité ?</h2>
-                    <p className="text-muted text-sm mt-2">Hébergement et déploiement selon le périmètre convenu · mises à jour de sécurité · 59€/mois</p>
+                    <p className="text-muted text-sm mt-2">{MAINTENANCE_HOSTING} · mises à jour de sécurité · 59 €/mois</p>
                     <p className="text-muted text-sm mt-2">{MAINTENANCE_INCLUDED}. {MAINTENANCE_ADDITIONAL}</p>
                   </div>
 
@@ -359,7 +359,7 @@ export default function DevisSimulator() {
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-foreground">Oui, l&apos;ajouter</p>
-                        <p className="text-muted text-sm">+ 59€/mois · résiliable à tout moment</p>
+                        <p className="text-muted text-sm">+ 59 €/mois · résiliable à tout moment</p>
                       </div>
                       <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
                         withMaintenance === true ? "bg-accent border-accent" : "border-black/20 dark:border-white/20"
@@ -460,7 +460,7 @@ export default function DevisSimulator() {
                 {withMaintenance && quote.plan !== "maintenance" && (
                   <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
                     <Shield size={12} className="text-accent" />
-                    <span className="text-accent text-xs font-medium">+ Maintenance Sérénité 59€/mois</span>
+                    <span className="text-accent text-xs font-medium">+ Maintenance Sérénité 59 €/mois</span>
                   </div>
                 )}
                 {quote.plan !== "maintenance" && (
@@ -487,7 +487,7 @@ export default function DevisSimulator() {
                     <>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium pt-1 border-t border-accent/10 mt-1">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Hébergement et déploiement selon le périmètre convenu
+                        {MAINTENANCE_HOSTING}
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
@@ -530,7 +530,7 @@ export default function DevisSimulator() {
                 {withMaintenance && quote.plan !== "maintenance" && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted">+ Maintenance Sérénité</span>
-                    <span className="text-accent font-medium">59€/mois</span>
+                    <span className="text-accent font-medium">59 €/mois</span>
                   </div>
                 )}
                 {quote.plan !== "maintenance" && (
@@ -586,6 +586,10 @@ export default function DevisSimulator() {
                 )}
               </div>
 
+              <p className="text-center text-xs text-muted">
+                TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.
+              </p>
+
               {/* Investissement total */}
               {withMaintenance && quote.plan !== "maintenance" && (
                 <div className="rounded-2xl border border-accent/50 bg-accent/[0.06] shadow-glow p-6">
@@ -595,7 +599,7 @@ export default function DevisSimulator() {
                       <p className={`font-bold text-foreground ${quote.plan === "sur-mesure" ? "text-lg" : "text-2xl"}`}>
                         {quote.price}
                       </p>
-                      <p className="text-xs text-muted mt-1.5">À la livraison<br />(paiement unique)</p>
+                      <p className="text-xs text-muted mt-1.5">Prix du projet</p>
                     </div>
                     <div className="rounded-xl bg-accent/10 p-4 text-center">
                       <p className="text-2xl font-bold text-accent">

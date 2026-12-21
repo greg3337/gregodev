@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { MAINTENANCE_HOSTING } from "@/lib/maintenance";
 
 const faqs = [
   {
@@ -28,7 +29,8 @@ const faqs = [
   },
   {
     q: "Que comprend la Maintenance Sérénité ?",
-    a: "Pour 59 €/mois : hébergement et déploiement selon le périmètre convenu, mises à jour de sécurité mensuelles, une heure de modifications mineures par mois, support prioritaire avec réponse sous 48 heures ouvrées et rapport mensuel d'activité.",
+    a: `Pour 59 €/mois : ${MAINTENANCE_HOSTING}, mises à jour de sécurité mensuelles, une heure de modifications mineures par mois, support prioritaire avec réponse sous 48 heures ouvrées et rapport mensuel d'activité.`,
+
   },
   {
     q: "Vous travaillez hors Bordeaux ?",

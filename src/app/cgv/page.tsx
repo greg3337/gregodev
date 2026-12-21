@@ -101,8 +101,9 @@ export default function CGV() {
             </a>
           </address>
           <P>
-            Le régime de TVA applicable est indiqué sur les devis et factures conformément à la
-            situation du Prestataire et à la réglementation en vigueur.
+            Sous réserve de l’éligibilité effective de l’activité, la TVA n’est pas applicable
+            conformément à l’article 293 B du Code général des impôts. Cette mention est reprise sur
+            les devis et factures tant que les conditions légales demeurent réunies.
           </P>
 
           <H2>3. Prestations, tarifs et frais externes</H2>
@@ -113,10 +114,11 @@ export default function CGV() {
             <Li><strong>Maintenance Sérénité — 59 €/mois :</strong> prestations et limites décrites à l’article 11.</Li>
           </ul>
           <P>
-            Ces montants sont les montants annoncés au Client et effectivement dus au titre des
-            offres décrites, sous réserve du périmètre définitif indiqué dans le devis. Le régime de
-            TVA applicable est précisé sur le devis et la facture conformément à la réglementation
-            en vigueur.
+            Ces montants sont les montants annoncés au Client au titre des offres décrites, sous
+            réserve du périmètre définitif indiqué dans le devis. Sous réserve de l’éligibilité
+            effective de l’activité, la TVA n’est pas applicable conformément à l’article 293 B du
+            Code général des impôts; cette mention figure sur le devis et la facture tant que les
+            conditions légales demeurent réunies.
           </P>
           <P>
             L’hébergement, le nom de domaine, les licences et les services de tiers ne sont pas
@@ -166,7 +168,10 @@ export default function CGV() {
           <P>
             Lorsqu’aucune demande expresse de commencement anticipé n’a été recueillie ou que les
             informations légalement requises n’ont pas été fournies, les conséquences prévues par la
-            loi s’appliquent; aucune somme non légalement due n’est réclamée.             Les règles ci-dessus s’appliquent également aux professionnels uniquement dans les cas
+            loi s’appliquent; aucune somme non légalement due n’est réclamée.
+          </P>
+          <P>
+            Les règles ci-dessus s’appliquent également aux professionnels uniquement dans les cas
             où la loi leur ouvre ce droit. L’exception de l’article L.221-3 du Code de la consommation
             vise notamment, sous ses conditions cumulatives, certains contrats conclus hors
             établissement, dont l’objet n’entre pas dans l’activité principale du professionnel et

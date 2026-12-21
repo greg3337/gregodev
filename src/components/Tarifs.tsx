@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 const MotionLink = motion(Link);
 
@@ -13,7 +13,7 @@ const plans = [
   {
     id: "starter",
     name: "Starter",
-    price: "490€",
+    price: "490 €",
     period: null,
     description: "Idéal pour lancer votre présence en ligne",
     subtitle: null,
@@ -33,7 +33,7 @@ const plans = [
   {
     id: "vitrine-pro",
     name: "Vitrine Pro",
-    price: "1 500€",
+    price: "1 500 €",
     period: null,
     description: "Le site qui convertit vos visiteurs en clients",
     subtitle: null,
@@ -55,7 +55,7 @@ const plans = [
   {
     id: "sur-mesure",
     name: "Sur-mesure",
-    price: "À partir de 2 000€",
+    price: "À partir de 2 000 €",
     period: null,
     description: "Applications web, SaaS et outils internes",
     subtitle:
@@ -78,13 +78,13 @@ const plans = [
   {
     id: "maintenance",
     name: 'Maintenance "Sérénité"',
-    price: "59€",
+    price: "59 €",
     period: "/mois",
     description: "Votre site entre de bonnes mains, en continu.",
     subtitle: null,
     badge: "Sans engagement",
     features: [
-      "Hébergement et déploiement selon le périmètre convenu",
+      MAINTENANCE_HOSTING,
       "Mises à jour de sécurité mensuelles",
       MAINTENANCE_INCLUDED,
       MAINTENANCE_ADDITIONAL,
@@ -193,6 +193,9 @@ export default function Tarifs() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 text-center text-sm text-muted">
+            TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.
+          </p>
         </motion.div>
       </div>
     </section>

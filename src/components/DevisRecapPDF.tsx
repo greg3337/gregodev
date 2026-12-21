@@ -1,7 +1,7 @@
 // Imported ONLY via dynamic import() inside event handlers — never at module level.
 
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { MAINTENANCE_ADDITIONAL, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -53,7 +53,7 @@ const PACK_DATA: Record<string, {
     price: 490,
     display: "490,00",
     unit: "€",
-    delay: "Délai indicatif : 7 jours ouvrés. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
+    delay: "Délai indicatif : 7 jours ouvrés.",
   },
   "vitrine-pro": {
     title: "Développement site vitrine — Pack Vitrine Pro",
@@ -69,7 +69,7 @@ const PACK_DATA: Record<string, {
     price: 1500,
     display: "1 500,00",
     unit: "€",
-    delay: "Délai indicatif : 2 à 3 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
+    delay: "Délai indicatif : 2 à 3 semaines.",
   },
   "sur-mesure": {
     title: "Développement sur mesure — Application web",
@@ -86,12 +86,12 @@ const PACK_DATA: Record<string, {
     price: null,
     display: "À partir de 2 000,00",
     unit: "€",
-    delay: "Délai indicatif : généralement 4 à 8 semaines. Délai définitif confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
+    delay: "Délai indicatif : généralement 4 à 8 semaines.",
   },
   maintenance: {
     title: 'Abonnement maintenance "Sérénité"',
     features: [
-      "Hébergement et déploiement selon le périmètre convenu",
+      MAINTENANCE_HOSTING,
       "Mises à jour de sécurité mensuelles",
       MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
@@ -108,7 +108,7 @@ const PACK_DATA: Record<string, {
 const MAINTENANCE_ADDON = {
   title: 'Abonnement maintenance "Sérénité" (mensuel)',
   features: [
-      "Hébergement et déploiement selon le périmètre convenu",
+      MAINTENANCE_HOSTING,
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
@@ -344,7 +344,7 @@ export function DevisRecapPDF({
 
   const paymentConditions = isMaintenance
     ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
-    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies convenues, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
+    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document
@@ -460,7 +460,7 @@ export function DevisRecapPDF({
               </View>
             )}
             <View style={s.tvaRow}>
-              <Text style={s.tvaKey}>Le régime de TVA applicable sera précisé dans le devis contractuel.</Text>
+              <Text style={s.tvaKey}>TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.</Text>
             </View>
           </View>
 
@@ -473,9 +473,11 @@ export function DevisRecapPDF({
             <View style={s.conditionBox}>
               <Text style={s.conditionTitle}>DÉLAI DE RÉALISATION ESTIMÉ</Text>
               <Text style={s.conditionText}>{pack.delay}</Text>
-              <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
-                Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.
-              </Text>
+              {!isMaintenance ? (
+                <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
+                  Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.
+                </Text>
+              ) : null}
             </View>
           </View>
 

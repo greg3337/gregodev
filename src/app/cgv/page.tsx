@@ -131,12 +131,12 @@ export default function CGV() {
           <P>
             Le simulateur du site fournit uniquement une estimation indicative et non contractuelle.
             Une demande transmise par son intermédiaire ne constitue ni une commande ni une
-            acceptation de prestations.
+            acceptation de prestations. L’établissement d’un devis est gratuit et sans engagement.
           </P>
           <P>
             Après échange et cadrage, le Prestataire adresse un devis personnalisé décrivant le
             périmètre, les livrables, le prix, le calendrier, les modalités de paiement et, le cas
-            échéant, les frais externes. Le devis est valable 30 jours à compter de sa date
+            échéant, les frais externes. Le devis est valable 30 jours calendaires à compter de sa date
             d’émission, sauf durée différente indiquée sur le devis.
           </P>
           <P>
@@ -253,10 +253,12 @@ export default function CGV() {
 
           <H2>8. Préproduction, vérification et livraison finale</H2>
           <P>
-            Le Prestataire présente le projet en préproduction afin que le Client puisse vérifier les
-            livrables au regard du périmètre convenu. Cette présentation constitue une étape de
+            Le Prestataire présente, lorsque la nature de la prestation le permet, le projet en
+            préproduction ou dans un environnement de démonstration afin que le Client puisse vérifier
+            les livrables au regard du périmètre convenu. Cette présentation constitue une étape de
             vérification et non la livraison finale. Le Client dispose d’un délai indicatif de 7 jours
-            ouvrés à compter de cette présentation pour signaler par écrit les anomalies constatées.
+            ouvrés à compter de cette présentation pour signaler par écrit les anomalies ou
+            non-conformités constatées.
             Le Prestataire corrige, avant l’appel du solde, les anomalies signalées qui relèvent du
             périmètre convenu.
           </P>
@@ -293,8 +295,9 @@ export default function CGV() {
             Le Client les signale par e-mail en décrivant le comportement observé et, si possible, les
             étapes permettant de le reproduire. Cette garantie ne couvre pas les nouvelles
             fonctionnalités, évolutions ou modifications hors périmètre, les interventions ou
-            modifications de tiers ou du Client, les défaillances de services tiers ni les incidents
-            dus à un environnement non conforme au périmètre convenu.
+            modifications de tiers ou du Client, la mauvaise utilisation du projet ou le non-respect
+            des consignes communiquées, les défaillances de services tiers ni les incidents dus à un
+            environnement non conforme au périmètre convenu.
           </P>
           <P>
             Pour le Sur-mesure, un support technique de trois mois commence à la même date de
@@ -316,9 +319,10 @@ export default function CGV() {
             sur les créations spécifiques réalisées pour le Client au titre du projet concerné sont
             transférés après paiement intégral des sommes dues pour ce projet. Le devis ou un écrit
             qui y est annexé identifie les livrables concernés et décrit séparément les droits
-            transférés, leur destination, leur territoire, leur durée et les modes d’exploitation
-            autorisés, conformément au Code de la propriété intellectuelle. Les droits moraux restent
-            régis par la loi.
+              transférés, leur destination, leur territoire, leur durée et les modes d’exploitation
+              autorisés, conformément au Code de la propriété intellectuelle. Les modalités de cette
+              cession ainsi que sa rémunération sont précisées dans le devis ou dans une annexe écrite
+              acceptée par les deux parties. Les droits moraux restent régis par la loi.
           </P>
           <P>
             GregoDev conserve la propriété de ses outils, méthodes, savoir-faire, bibliothèques et
@@ -362,15 +366,60 @@ export default function CGV() {
             l’article 12.
           </P>
 
-          <H2>12. Réversibilité</H2>
+          <H2>12. Réversibilité et restitution des éléments</H2>
           <P>
-            À la fin de la prestation ou de l’abonnement, le Prestataire remet au Client, sur demande,
-            les fichiers, sources, accès et documentation technique existants qui appartiennent au
-            Client ou sont nécessaires à la continuité de son projet, sous réserve des droits de
-            tiers, des licences applicables et du paiement des sommes non contestées dues. Une
-            migration, une adaptation à un nouvel hébergeur ou une assistance supplémentaire n’est
-            pas comprise et fait l’objet d’un devis accepté. Les identifiants sont transmis par un
-            moyen adapté et ne sont pas reproduits dans des documents publics.
+            À la fin de la prestation, quelle qu’en soit la cause, le Client peut demander au
+            Prestataire la restitution des éléments lui appartenant ou nécessaires à la continuité
+            d’exploitation du projet, dans la mesure où ils sont détenus par le Prestataire et peuvent
+            être transmis légalement et techniquement.
+          </P>
+          <P>Cette restitution peut notamment comprendre, selon la nature du projet et les éléments prévus dans le devis :</P>
+          <ul className="mb-4 ml-1 space-y-2">
+            <Li>
+              Les fichiers et livrables réalisés spécifiquement pour le Client et dont les droits lui
+              ont été cédés ou dont l’utilisation lui a été accordée;
+            </Li>
+            <Li>
+              Les codes sources et fichiers techniques nécessaires à l’exploitation du projet, dans
+              la limite des droits détenus par le Prestataire;
+            </Li>
+            <Li>Les documents techniques et informations utiles à la compréhension et à la reprise du projet;</Li>
+            <Li>
+              Les accès et identifiants relatifs aux services appartenant au Client ou souscrits en
+              son nom, dans la mesure où leur transmission est autorisée.
+            </Li>
+          </ul>
+          <P>
+            Le Prestataire ne restitue pas ses outils internes, méthodes, bibliothèques, composants
+            génériques ou éléments préexistants, qui demeurent sa propriété conformément à l’article
+            10 des présentes CGV.
+          </P>
+          <P>
+            Les composants et services appartenant à des tiers restent soumis à leurs licences et
+            conditions d’utilisation. Leur transfert ou leur réutilisation dépend des droits et
+            autorisations accordés par leurs titulaires.
+          </P>
+          <P>
+            La restitution des éléments détenus par le Prestataire est effectuée sur demande du
+            Client, dans un délai raisonnable et selon des modalités convenues entre les parties. Les
+            identifiants sont transmis par un moyen adapté et ne sont pas reproduits dans des documents
+            publics.
+          </P>
+          <P>
+            Les prestations supplémentaires de migration, de transfert vers un autre hébergeur,
+            d’adaptation technique ou d’accompagnement à la reprise peuvent faire l’objet d’un devis
+            complémentaire accepté préalablement par le Client.
+          </P>
+          <P>
+            La restitution ne peut être refusée pour les seuls éléments appartenant au Client en raison
+            d’un différend portant sur des sommes contestées. Les sommes certaines, liquides et
+            exigibles éventuellement dues demeurent recouvrables conformément à la réglementation
+            applicable.
+          </P>
+          <P>
+            Les données personnelles sont traitées et, le cas échéant, restituées ou supprimées
+            conformément aux obligations légales et aux dispositions relatives à la protection des
+            données personnelles.
           </P>
 
           <H2>13. Données personnelles</H2>

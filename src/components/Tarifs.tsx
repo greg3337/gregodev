@@ -7,7 +7,7 @@ import { Check, Shield } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 const plans = [
   {

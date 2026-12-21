@@ -157,9 +157,6 @@ export default function Tarifs() {
                       <span className="text-muted text-sm">{plan.period}</span>
                     )}
                   </div>
-                  {!plan.period && (
-                    <p className="text-xs text-muted/60 mt-1">Paiement en 2 ou 3 fois sans frais disponible</p>
-                  )}
                   <p className="text-muted text-sm mt-2 leading-snug">{plan.description}</p>
                   {plan.subtitle && (
                     <p className="text-muted/70 text-xs mt-2 leading-relaxed italic">

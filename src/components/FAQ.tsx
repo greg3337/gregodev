@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Comment se passe le paiement ?",
-    a: "30% d'acompte à la signature du devis, 70% solde à la livraison. Paiement en 2 ou 3 fois sans frais disponible sur demande.",
+    a: "30 % d'acompte à la commande. Le solde de 70 % est dû après la vérification en préproduction et la correction des anomalies convenues, avant la remise des livrables finaux et la mise en ligne.",
   },
   {
     q: "Que comprend le sur-mesure ?",

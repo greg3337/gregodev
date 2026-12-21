@@ -6,7 +6,7 @@ import ShareButtons from "@/components/ShareButtons";
 export const metadata: Metadata = {
   title: "Pourquoi votre site vitrine vous fait perdre des clients",
   description:
-    "5 erreurs fréquentes sur les sites de freelances et TPE à Bordeaux, et comment les corriger pour convertir vos visiteurs en clients. Audit gratuit disponible.",
+    "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
   keywords: [
     "site vitrine Bordeaux",
     "erreurs site web",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pourquoi votre site vitrine vous fait perdre des clients",
     description:
-      "5 erreurs fréquentes sur les sites de freelances et TPE à Bordeaux, et comment les corriger pour convertir vos visiteurs en clients.",
+      "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
     url: "https://www.gregodev.com/blog/pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients",
     type: "article",
     siteName: "GregoDev",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pourquoi votre site vitrine vous fait perdre des clients",
     description:
-      "5 erreurs fréquentes sur les sites de freelances et TPE à Bordeaux, et comment les corriger pour convertir vos visiteurs en clients.",
+      "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
     images: ["https://www.gregodev.com/og-image.png"],
   },
 };
@@ -222,17 +222,16 @@ export default function Article1() {
         {/* CTA */}
         <div className="mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 text-center">
           <h2 className="text-xl font-bold text-foreground mb-3">
-            Vous voulez savoir ce qui cloche sur votre site ?
+            Vous souhaitez faire évoluer votre site ?
           </h2>
           <p className="text-muted mb-6 max-w-md mx-auto">
-            Je propose un audit gratuit de 30 minutes. On regarde votre site ensemble et je vous
-            donne 3 actions concrètes à faire cette semaine.
+            Décrivez votre besoin pour obtenir une proposition adaptée au périmètre de votre projet.
           </p>
           <a
-            href="mailto:contact@gregodev.com"
+            href="/devis"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Demander un audit gratuit
+            Demander un devis
           </a>
         </div>
       </div>

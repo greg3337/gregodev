@@ -11,7 +11,7 @@ const services = [
     title: "Création et refonte de sites internet",
     tagline: "Un site qui convertit, pas juste qui informe",
     description:
-      "Design sur-mesure, SEO optimisé, performances maximales. Un site qui reflète votre image et transforme les visiteurs en clients.",
+      "Design sur-mesure, référencement travaillé et attention portée aux performances. Un site qui reflète votre image et facilite la prise de contact."
   },
   {
     icon: Layers,

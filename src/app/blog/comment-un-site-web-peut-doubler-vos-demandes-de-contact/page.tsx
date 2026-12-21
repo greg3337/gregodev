@@ -189,8 +189,8 @@ export default function ArticleDoublerDemandes() {
           </P>
           <Tip>
             <strong>La règle d&apos;or :</strong> un CTA principal par page, formulé avec un verbe
-            d&apos;action et un bénéfice clair. Un libellé précis comme &ldquo;Obtenir un devis
-            gratuit en 48h&rdquo; peut être plus explicite que &ldquo;Nous contacter&rdquo;. Testez
+            d&apos;action et un bénéfice clair. Un libellé précis comme &ldquo;Demander un devis
+            personnalisé&rdquo; peut être plus explicite que &ldquo;Nous contacter&rdquo;. Testez
             les formulations adaptées à votre public.
           </Tip>
         </NumberedPoint>
@@ -266,8 +266,9 @@ export default function ArticleDoublerDemandes() {
             Votre site est prêt à générer plus de contacts ?
           </h2>
           <p className="text-muted mb-6 max-w-md mx-auto">
-            Je conçois des sites vitrine optimisés pour la conversion, avec SEO local, design
-            professionnel et formulaire sans friction. Devis gratuit en 48h.
+            Je conçois des sites vitrine adaptés à vos objectifs, avec un référencement travaillé,
+            un design professionnel et un formulaire de contact. Décrivez votre besoin pour obtenir
+            une proposition selon le périmètre du projet.
           </p>
           <a
             href="/devis"

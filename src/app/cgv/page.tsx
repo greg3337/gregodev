@@ -212,22 +212,43 @@ export default function CGV() {
 
           <H2>7. Délais, coopération et changements de périmètre</H2>
           <P>
-            À titre indicatif, les délais habituels sont de 7 jours ouvrés pour Starter, 2 à 3
-            semaines pour Vitrine Pro et 4 à 8 semaines pour le Sur-mesure. Ils ne constituent pas
-            une date ferme. Le calendrier définitif est inscrit au devis accepté après cadrage et
-            réception des contenus, accès, validations et autres éléments nécessaires.
+            Les délais de réalisation communiqués par le Prestataire sont donnés à titre indicatif :
+          </P>
+          <ul className="mb-4 ml-1 space-y-2">
+            <Li>Starter : environ 7 jours ouvrés;</Li>
+            <Li>Vitrine Pro : environ 2 à 3 semaines;</Li>
+            <Li>Sur-mesure : environ 4 à 8 semaines.</Li>
+          </ul>
+          <P>
+            Le calendrier applicable à chaque projet est précisé dans le devis accepté par le Client,
+            après définition du périmètre de la prestation et réception des contenus, informations,
+            accès et éléments nécessaires à sa réalisation.
+          </P>
+          <P>
+            Le délai de réalisation commence à courir à compter de la réunion de ces conditions,
+            notamment après acceptation du devis, réception de l’acompte prévu et transmission des
+            éléments nécessaires au démarrage du projet.
           </P>
           <P>
             Le Client s’engage à transmettre des éléments dont il détient les droits, à fournir les
-            accès convenus et à répondre aux demandes de validation. Tout retard du Client
-            susceptible de décaler le projet lui est signalé; le calendrier est alors ajusté en
-            conséquence, sans que le silence du Client vaille renonciation à ses droits.
+            accès convenus et à répondre aux demandes de validation.
           </P>
           <P>
-            Les corrections correspondant au périmètre initial sont incluses. Toute nouvelle
-            fonctionnalité ou modification importante fait l’objet d’un devis complémentaire
-            accepté avant réalisation. Aucune évolution hors périmètre n’est engagée sans accord du
-            Client sur son prix et son calendrier.
+            Tout retard imputable au Client, notamment en cas de transmission tardive des contenus,
+            d’informations ou d’accès nécessaires, ou de retard dans ses validations, peut entraîner
+            un décalage du calendrier initial. Le Prestataire en informe le Client et lui précise,
+            dans la mesure du possible, les conséquences sur le délai de livraison.
+          </P>
+          <P>Les corrections correspondant au périmètre initial sont incluses.</P>
+          <P>
+            Toute demande de modification ou d’ajout de fonctionnalités dépassant le périmètre initial
+            du devis peut entraîner une révision du calendrier et faire l’objet d’un devis
+            complémentaire ou d’un avenant accepté par les deux parties. Aucune évolution hors
+            périmètre n’est engagée sans accord du Client sur son prix et son calendrier.
+          </P>
+          <P>
+            Le Prestataire informe le Client de toute difficulté susceptible d’affecter sensiblement
+            le calendrier convenu.
           </P>
 
           <H2>8. Préproduction, vérification et livraison finale</H2>

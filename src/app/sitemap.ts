@@ -1,4 +1,26 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { posts } from "@/lib/blog";
+
+const frenchMonths = [
+  "janvier",
+  "février",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "août",
+  "septembre",
+  "octobre",
+  "novembre",
+  "décembre",
+];
+
+function postDate(date: string) {
+  const [day, month, year] = date.split(" ");
+  const monthIndex = frenchMonths.indexOf(month);
+  return new Date(Date.UTC(Number(year), monthIndex, Number(day)));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.gregodev.com";
@@ -6,40 +28,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: base,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${base}/blog`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${base}/blog/de-lidee-au-deploiement-en-48h`,
-      lastModified: new Date("2026-06-02"),
-      changeFrequency: "monthly",
+    ...posts.map((post) => ({
+      url: `${base}/blog/${post.slug}`,
+      lastModified: postDate(post.date),
+      changeFrequency: "monthly" as const,
       priority: 0.6,
-    },
-    {
-      url: `${base}/blog/pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients`,
-      lastModified: new Date("2026-05-20"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${base}/blog/comment-j-ai-lance-mon-frigo-malin`,
-      lastModified: new Date("2026-05-15"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${base}/blog/claude-code-cursor-v0-quel-outil-choisir`,
-      lastModified: new Date("2026-05-10"),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    })),
     {
       url: `${base}/about`,
       lastModified: new Date("2026-05-26"),
@@ -48,7 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/devis`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -60,13 +61,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/confidentialite`,
-      lastModified: new Date("2026-05-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${base}/cgv`,
-      lastModified: new Date("2026-05-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

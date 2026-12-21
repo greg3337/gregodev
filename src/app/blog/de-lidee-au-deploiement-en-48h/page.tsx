@@ -4,24 +4,24 @@ import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 
 export const metadata: Metadata = {
-  title: "De l'idée au déploiement en 48h — mon process de travail",
+  title: "De l'idée au déploiement — mon process de travail",
   description:
-    "Comment je livre un site vitrine en 48h : de la compréhension du besoin au déploiement sur Vercel. Mon process détaillé, étape par étape.",
+    "Du cadrage à la mise en ligne d'un site vitrine : découvrez les étapes du projet et les délais indicatifs des offres GregoDev.",
   keywords: [
     "développeur freelance Bordeaux",
     "process de travail développeur",
-    "site vitrine rapide",
+    "création site vitrine",
     "déploiement Vercel",
     "Next.js freelance",
-    "création site web 48h",
+    "process création site web",
   ],
   alternates: {
     canonical: "https://www.gregodev.com/blog/de-lidee-au-deploiement-en-48h",
   },
   openGraph: {
-    title: "De l'idée au déploiement en 48h — mon process de travail",
+    title: "De l'idée au déploiement — mon process de travail",
     description:
-      "Comment je livre un site vitrine en 48h : de la compréhension du besoin au déploiement sur Vercel. Mon process détaillé, étape par étape.",
+      "Du cadrage à la mise en ligne d'un site vitrine : découvrez les étapes du projet et les délais indicatifs des offres GregoDev.",
     url: "https://www.gregodev.com/blog/de-lidee-au-deploiement-en-48h",
     type: "article",
     siteName: "GregoDev",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "De l'idée au déploiement en 48h — mon process de travail",
+    title: "De l'idée au déploiement — mon process de travail",
     description:
-      "Comment je livre un site vitrine en 48h : de la compréhension du besoin au déploiement sur Vercel. Mon process détaillé, étape par étape.",
+      "Du cadrage à la mise en ligne d'un site vitrine : découvrez les étapes du projet et les délais indicatifs des offres GregoDev.",
     images: ["https://www.gregodev.com/og-image.png"],
   },
 };
@@ -77,7 +77,7 @@ export default function ArticleProcess48h() {
 
         {/* Title */}
         <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
-          De l&apos;idée au déploiement en 48h — mon process de travail
+          De l&apos;idée au déploiement — mon process de travail
         </h1>
 
         {/* Meta */}
@@ -95,11 +95,13 @@ export default function ArticleProcess48h() {
         {/* Body */}
         <P>
           Quand un client me contacte pour un site vitrine, la première question qu&apos;il pose
-          c&apos;est souvent : &quot;Combien de temps ça prend ?&quot; Ma réponse les surprend
-          toujours : pour un site vitrine propre et fonctionnel, je vise 48h.
+          c&apos;est souvent : &quot;Combien de temps ça prend ?&quot; Le délai dépend du
+          périmètre : il est indicatif dans les offres et confirmé dans le devis après cadrage et
+          réception des éléments nécessaires.
         </P>
         <P>
-          Pas 48h de travail non-stop. 48h entre le brief et la mise en ligne. Voici comment.
+          À titre indicatif, Starter prévoit 7 jours ouvrés et Vitrine Pro 2 à 3 semaines. Voici les
+          principales étapes, du brief à la mise en ligne.
         </P>
 
         <H2>1. L&apos;idée — comprendre avant de coder</H2>
@@ -123,13 +125,14 @@ export default function ArticleProcess48h() {
           vite sans sacrifier la qualité.
         </P>
         <P>
-          Next.js pour les performances et le SEO natif. Tailwind pour aller vite sur le design
-          sans écrire du CSS from scratch. Framer Motion pour les animations qui donnent vie au
-          site sans alourdir le code.
+          Next.js offre des outils pour travailler les performances et le référencement technique,
+          selon la configuration du projet. Tailwind facilite la création des interfaces, et
+          Framer Motion permet d&apos;ajouter des animations en veillant à leur impact sur les performances.
         </P>
         <P>
-          Le déploiement se fait sur Vercel — quelques clics et le site est en ligne, avec HTTPS
-          et CDN mondial inclus. Pas de serveur à configurer, pas de surprise.
+          Le déploiement peut se faire sur Vercel, qui fournit notamment HTTPS et un CDN. La
+          solution d&apos;hébergement, le domaine et les éventuels frais associés sont définis dans
+          le devis selon le périmètre du projet.
         </P>
 
         <H2>3. Le développement — une section à la fois</H2>
@@ -144,10 +147,11 @@ export default function ArticleProcess48h() {
           et les ajustements coûtent moins cher en temps.
         </P>
 
-        <H2>4. Le déploiement — Vercel en 5 minutes</H2>
+        <H2>4. La mise en ligne — déploiement sur Vercel</H2>
         <P>
-          Une fois le développement terminé, le déploiement sur Vercel prend littéralement 5
-          minutes. Je connecte le repo GitHub, je configure le domaine, et c&apos;est en ligne.
+          Une fois le développement terminé et les vérifications effectuées, la mise en ligne suit
+          les modalités prévues au devis. Le délai de déploiement dépend notamment de la
+          configuration du domaine et des services retenus.
         </P>
         <P>
           Ce qui prend plus de temps c&apos;est les vérifications : test sur mobile, test sur
@@ -155,31 +159,31 @@ export default function ArticleProcess48h() {
           des balises meta pour le SEO.
         </P>
 
-        <H2>5. Et après — le suivi</H2>
+        <H2>5. Après la livraison — corrections et support</H2>
         <P>
-          Livrer le site c&apos;est pas la fin. Je reste disponible pour les retouches dans les
-          jours qui suivent — un texte à modifier, une photo à remplacer, un bug qui apparaît sur
-          un appareil spécifique.
+          Les corrections relevant du périmètre initial sont incluses. Pour le sur-mesure, l&apos;offre
+          prévoit 3 mois de support technique ; un accompagnement de maintenance peut également
+          être souscrit séparément selon les modalités de l&apos;offre Sérénité.
         </P>
         <P>
-          C&apos;est cette disponibilité après livraison qui fait qu&apos;un client recommande à
-          ses contacts. Le site c&apos;est le produit, mais la relation c&apos;est ce qui dure.
+          Toute évolution ou fonctionnalité supplémentaire est cadrée et fait l&apos;objet d&apos;un devis
+          complémentaire accepté avant sa réalisation.
         </P>
 
-        <ShareButtons title="De l'idée au déploiement en 48h — mon process de travail" />
+        <ShareButtons title="De l'idée au déploiement — mon process de travail" />
 
         {/* CTA */}
         <div className="mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 text-center">
           <h2 className="text-xl font-bold text-foreground mb-3">Vous avez un projet ?</h2>
           <p className="text-muted mb-6 max-w-md mx-auto">
-            De l&apos;idée à la mise en ligne en 48h. Je suis disponible pour discuter de votre
-            projet sans engagement.
+            Je vous accompagne du cadrage à la mise en ligne, selon le périmètre et le calendrier
+            précisés dans le devis.
           </p>
           <a
             href="/devis"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Demander un devis
+            Devis gratuit et sans engagement
           </a>
         </div>
       </div>

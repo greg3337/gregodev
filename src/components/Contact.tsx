@@ -5,7 +5,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Phone, Send, Check, ChevronDown } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading" | "success" | "partial" | "error" | "unknown";
 
 type FormData = {
   name: string;
@@ -14,7 +14,8 @@ type FormData = {
   message: string;
   budget: string;
   projectType: string;
-  consent: boolean;
+  privacyAcknowledged: boolean;
+  companyWebsite: string;
 };
 
 type FieldErrors = Partial<Record<keyof FormData, string>>;
@@ -157,6 +158,22 @@ export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    budget: "",
+    projectType: "",
+    privacyAcknowledged: false,
+    companyWebsite: "",
+  });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<FieldTouched>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const submission = useRef<{ payload: string; id: string } | null>(null);
+  const submitting = useRef(false);
+
   const handlePrefill = useCallback((e: Event) => {
     const message = (e as CustomEvent<{ message: string }>).detail.message;
     setForm((f) => ({ ...f, message }));
@@ -168,19 +185,6 @@ export default function Contact() {
     window.addEventListener("prefill-contact", handlePrefill);
     return () => window.removeEventListener("prefill-contact", handlePrefill);
   }, [handlePrefill]);
-
-  const [form, setForm] = useState<FormData>({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-    budget: "",
-    projectType: "",
-    consent: false,
-  });
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [touched, setTouched] = useState<FieldTouched>({});
-  const [status, setStatus] = useState<Status>("idle");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -233,23 +237,33 @@ export default function Contact() {
     setErrors(newErrors);
     if (Object.values(newErrors).some((e) => e)) return;
 
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus("loading");
+    const payload = JSON.stringify(form);
+    if (submission.current?.payload !== payload) submission.current = { payload, id: crypto.randomUUID() };
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, requestId: submission.current.id }),
       });
-      if (!res.ok) throw new Error();
-      setStatus("success");
+      const result = await res.json();
+      if (res.ok && result.status === "sent") setStatus("success");
+      else if (res.ok && result.status === "partial") setStatus("partial");
+      else if (result.status === "rejected" || res.status === 400) setStatus("error");
+      else setStatus("unknown");
     } catch {
-      setStatus("error");
+      setStatus("unknown");
+    } finally {
+      submitting.current = false;
     }
   };
 
   const resetForm = () => {
+    submission.current = null;
     setStatus("idle");
-    setForm({ name: "", email: "", subject: "", message: "", budget: "", projectType: "", consent: false });
+    setForm({ name: "", email: "", subject: "", message: "", budget: "", projectType: "", privacyAcknowledged: false, companyWebsite: "" });
     setErrors({});
     setTouched({});
   };
@@ -330,7 +344,7 @@ export default function Contact() {
             {/* Right: form or success */}
             <motion.div variants={fadeInUp}>
               <AnimatePresence mode="wait">
-                {status === "success" ? (
+                {status === "success" || status === "partial" || status === "unknown" ? (
                   <motion.div
                     key="success"
                     initial={{ opacity: 0, scale: 0.92 }}
@@ -350,7 +364,7 @@ export default function Contact() {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.35, type: "spring", stiffness: 260, damping: 20 }}
                       >
-                        <Check size={36} className="text-green-400" />
+                        {status === "unknown" ? <Mail size={36} className="text-green-400" /> : <Check size={36} className="text-green-400" />}
                       </motion.div>
                     </motion.div>
 
@@ -359,10 +373,16 @@ export default function Contact() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5, duration: 0.4 }}
                     >
-                      <h3 className="text-foreground font-bold text-2xl mb-2">
-                        Message envoyé !
-                      </h3>
-                      <p className="text-muted">Je vous répondrai dans les 48h.</p>
+                      <div role="status" aria-live="polite">
+                        <h3 className="text-foreground font-bold text-2xl mb-2">
+                          {status === "unknown" ? "Envoi non confirmé" : "Message envoyé !"}
+                        </h3>
+                        {status === "unknown" ? (
+                          <p className="text-muted">Nous ne savons pas si votre message a été transmis. Pour éviter un doublon, contactez directement <a href="mailto:contact@gregodev.com" className="text-accent underline">contact@gregodev.com</a>.</p>
+                        ) : status === "partial" ? (
+                          <p className="text-muted">Votre demande a été acceptée pour envoi à GregoDev, mais la confirmation par email n&apos;a pas pu être confirmée. Il est inutile de renvoyer votre demande.</p>
+                        ) : <p className="text-muted">Je vous répondrai dans les 48h.</p>}
+                      </div>
                     </motion.div>
 
                     <motion.button
@@ -469,17 +489,30 @@ export default function Contact() {
                       )}
                     </div>
 
-                    {/* Consentement */}
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="contact-company-website">Ne pas remplir ce champ</label>
+                      <input
+                        id="contact-company-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.companyWebsite}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    {/* Prise de connaissance */}
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={form.consent}
-                        onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))}
+                        checked={form.privacyAcknowledged}
+                        onChange={(e) => setForm((f) => ({ ...f, privacyAcknowledged: e.target.checked }))}
                         required
                         className="mt-0.5 w-4 h-4 shrink-0 accent-accent cursor-pointer"
                       />
                       <span className="text-xs text-muted leading-relaxed">
-                        J&apos;accepte la{" "}
+                        Je confirme avoir pris connaissance de la{" "}
                         <a
                           href="/confidentialite"
                           target="_blank"
@@ -495,7 +528,7 @@ export default function Contact() {
                     {/* Submit */}
                     <button
                       type="submit"
-                      disabled={status === "loading" || !form.consent}
+                      disabled={status === "loading" || !form.privacyAcknowledged}
                       className={`flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-semibold text-sm transition-all duration-200 ${
                         status === "error"
                           ? "bg-red-600/20 border border-red-500/30 text-red-400"

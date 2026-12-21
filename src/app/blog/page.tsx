@@ -4,9 +4,9 @@ import { ArrowRight, Clock } from "lucide-react";
 import { posts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog & conseils — Développeur Freelance Bordeaux",
+  title: "Blog & ressources sur le web, le SaaS et l’IA",
   description:
-    "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    "Conseils, retours d’expérience et veille sur les sites internet, le SaaS, les outils numériques et l’IA, par Grégoire Pelizzardi à Bordeaux.",
   keywords: [
     "blog développeur Bordeaux",
     "conseils création site web",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.gregodev.com/blog" },
   openGraph: {
-    title: "Blog & conseils — Développeur Freelance Bordeaux",
-    description: "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    title: "Blog & ressources sur le web, le SaaS et l’IA",
+    description: "Conseils, retours d’expérience et veille sur les sites internet, le SaaS, les outils numériques et l’IA, par Grégoire Pelizzardi à Bordeaux.",
     url: "https://www.gregodev.com/blog",
     siteName: "GregoDev",
     locale: "fr_FR",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog & conseils — Développeur Freelance Bordeaux",
-    description: "Conseils sur les sites internet, retours d'expérience SaaS et veille tech par Grégoire Pelizzardi, développeur freelance à Bordeaux.",
+    title: "Blog & ressources sur le web, le SaaS et l’IA",
+    description: "Conseils, retours d’expérience et veille sur les sites internet, le SaaS, les outils numériques et l’IA, par Grégoire Pelizzardi à Bordeaux.",
     images: ["/og-image.png"],
   },
 };

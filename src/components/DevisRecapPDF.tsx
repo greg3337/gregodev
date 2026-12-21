@@ -1,13 +1,13 @@
 // Imported ONLY via dynamic import() inside event handlers — never at module level.
 
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface DevisRecapProps {
   quoteNumber: string;
   emissionDate: string;
-  validityDate: string;
   name: string;
   email: string;
   address: string;
@@ -27,7 +27,6 @@ const PROVIDER = {
   address: "108 B Cours Saint Louis, Bâtiment G1",
   city: "33000 Bordeaux",
   siret: "989 527 809 00010",
-  tva: "Non applicable, art. 293 B du CGI",
   email: "contact@gregodev.com",
   web: "gregodev.com",
 };
@@ -45,60 +44,63 @@ const PACK_DATA: Record<string, {
   starter: {
     title: "Développement site vitrine — Pack Starter",
     features: [
-      "Conception et intégration d'un site vitrine (1 à 3 pages)",
-      "Design responsive mobile-first",
-      "Optimisation SEO de base (balises, métadonnées)",
+      "Site vitrine de 1 à 3 pages (landing page possible dans cette limite)",
+      "Design responsive",
+      "SEO de base",
       "Formulaire de contact",
-      "Déploiement et mise en ligne inclus (Vercel)",
+      "Mise en ligne",
     ],
     price: 490,
     display: "490,00",
-    unit: "€ HT",
-    delay: "7 jours ouvrés à compter de la signature du devis",
+    unit: "€",
+    delay: "Délai indicatif : 7 jours ouvrés.",
   },
   "vitrine-pro": {
     title: "Développement site vitrine — Pack Vitrine Pro",
     features: [
-      "Conception et intégration d'un site vitrine (5 à 8 pages)",
-      "Design responsive avec animations (Framer Motion)",
-      "Optimisation SEO avancée (sitemap XML, Core Web Vitals)",
+      "Site vitrine de 5 à 8 pages",
+      "Design responsive et animations",
+      "SEO avancé",
       "Formulaire de contact avancé",
-      "Intégration Google Analytics",
-      "Déploiement et mise en ligne inclus (Vercel)",
+      "Google Analytics",
+      "Blog et articles (nombre, rédaction et intégration définis dans le périmètre du projet)",
+      "Mise en ligne",
     ],
     price: 1500,
     display: "1 500,00",
-    unit: "€ HT",
-    delay: "2 à 3 semaines à compter de la signature du devis",
+    unit: "€",
+    delay: "Délai indicatif : 2 à 3 semaines.",
   },
   "sur-mesure": {
     title: "Développement sur mesure — Application web",
     features: [
-      "Développement d'une application web (périmètre à cadrer ensemble)",
-      "Authentification et gestion des utilisateurs",
-      "Base de données et API back-end",
-      "Intégrations IA selon cahier des charges",
-      "Dashboard d'administration",
-      "Support technique 3 mois post-livraison inclus",
+      "Application web, SaaS ou outil interne",
+      "Authentification",
+      "Base de données et API",
+      "Paiement en ligne",
+      "Intégrations IA",
+      "Dashboard",
+      "Support technique de 3 mois",
+      "Fonctionnalités définies selon le projet et le devis accepté",
     ],
     price: null,
     display: "À partir de 2 000,00",
-    unit: "€ HT",
-    delay: "4 à 8 semaines à compter de la signature du devis (selon périmètre)",
+    unit: "€",
+    delay: "Délai indicatif : généralement 4 à 8 semaines.",
   },
   maintenance: {
     title: 'Abonnement maintenance "Sérénité"',
     features: [
-      "Hébergement haute disponibilité (Vercel Pro)",
+      MAINTENANCE_HOSTING,
       "Mises à jour de sécurité mensuelles",
-      "Sauvegardes automatiques quotidiennes",
-      "1 heure de modifications par mois incluse",
-      "Support prioritaire — réponse sous 48h ouvrées",
+      MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
+      "Support prioritaire avec réponse sous 48 heures ouvrées",
       "Rapport mensuel d'activité",
     ],
     price: 59,
-    display: "59,00",
-    unit: "€ HT / mois",
+    display: "59",
+    unit: "€/mois",
     delay: "Abonnement mensuel — sans délai de livraison, sans engagement",
   },
 };
@@ -106,23 +108,24 @@ const PACK_DATA: Record<string, {
 const MAINTENANCE_ADDON = {
   title: 'Abonnement maintenance "Sérénité" (mensuel)',
   features: [
-    "Hébergement haute disponibilité (Vercel Pro)",
+      MAINTENANCE_HOSTING,
     "Mises à jour de sécurité mensuelles",
-    "Sauvegardes automatiques quotidiennes",
-    "1 heure de modifications par mois incluse",
+    MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
     "Support prioritaire — réponse sous 48h ouvrées",
+    "Rapport mensuel d'activité",
   ],
   price: 59,
-  display: "59,00",
-  unit: "€ HT / mois",
+  display: "59",
+  unit: "€/mois",
 };
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
 
 const C = {
-  // Brand accent — used ONLY in the "Dev" wordmark and the TOTAL TTC block
+  // Brand accent — used in the "Dev" wordmark and estimated amount
   accent: "#00D2FF",
-  // Dark background — used ONLY in the TOTAL TTC row
+  // Dark background used for the estimated amount row
   totalBg: "#0F0F1A",
   // Black/white document palette
   ink: "#111111",
@@ -263,7 +266,6 @@ const s = StyleSheet.create({
     borderBottomColor: C.border,
   },
   tvaKey: { fontSize: 8, color: C.inkMid, fontFamily: "Helvetica-Oblique" },
-  tvaVal: { fontSize: 8, color: C.inkMid, fontFamily: "Helvetica-Oblique" },
   grandTotalRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -296,26 +298,6 @@ const s = StyleSheet.create({
   },
   conditionText: { fontSize: 8, color: C.ink, lineHeight: 1.5 },
 
-  // ── Bon pour accord
-  bonPourAccord: {
-    marginTop: 14,
-    borderWidth: 1,
-    borderColor: C.border,
-    padding: 14,
-  },
-  bpaTitle: {
-    fontSize: 7,
-    fontFamily: "Helvetica-Bold",
-    color: C.ink,
-    letterSpacing: 1.5,
-    marginBottom: 10,
-  },
-  bpaCols: { flexDirection: "row", gap: 20 },
-  bpaCol: { flex: 1 },
-  bpaLabel: { fontSize: 7.5, color: C.inkMid, marginBottom: 16 },
-  bpaLine: { borderBottomWidth: 1, borderBottomColor: C.border, marginBottom: 4 },
-  bpaLineSub: { fontSize: 7, color: C.inkLight },
-
   // ── Footer
   footer: {
     position: "absolute",
@@ -340,7 +322,6 @@ const s = StyleSheet.create({
 export function DevisRecapPDF({
   quoteNumber,
   emissionDate,
-  validityDate,
   name,
   email,
   address,
@@ -352,36 +333,24 @@ export function DevisRecapPDF({
   const isMaintenance = packId === "maintenance";
   const hasAddon = withMaintenance && !isMaintenance;
 
-  // Total HT computation
-  let totalHT = "";
-  let totalTTC = "";
-  if (isMaintenance) {
-    totalHT = "59,00 € HT / mois";
-    totalTTC = "59,00 € TTC / mois";
-  } else if (packId === "sur-mesure") {
-    totalHT = hasAddon ? "À partir de 2 000,00 € HT + 59,00 € HT/mois" : "À partir de 2 000,00 € HT";
-    totalTTC = totalHT.replace("HT", "TTC");
-  } else {
+  let totalAmount = "";
+  if (packId === "sur-mesure") {
+    totalAmount = "À partir de 2 000,00 €";
+  } else if (!isMaintenance) {
     const base = pack.price ?? 0;
     const baseDisplay = base.toLocaleString("fr-FR", { minimumFractionDigits: 2 });
-    if (hasAddon) {
-      totalHT = `${baseDisplay} € HT + 59,00 € HT/mois`;
-      totalTTC = `${baseDisplay} € TTC + 59,00 € TTC/mois`;
-    } else {
-      totalHT = `${baseDisplay} € HT`;
-      totalTTC = `${baseDisplay} € TTC`;
-    }
+    totalAmount = `${baseDisplay} €`;
   }
 
   const paymentConditions = isMaintenance
-    ? "Facturation mensuelle à terme échu.\nRésiliation possible à tout moment sans frais."
-    : "Acompte de 30 % à la signature du devis.\nSolde de 70 % à la livraison du projet.\nPaiement par virement bancaire ou chèque.";
+    ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
+    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document
-      title={`${quoteNumber} — Devis GregoDev pour ${name}`}
+      title={`${quoteNumber} — Estimation GregoDev pour ${name}`}
       author={PROVIDER.name}
-      subject="Devis de prestation de services informatiques"
+      subject="Estimation indicative non contractuelle de prestations informatiques"
     >
       <Page size="A4" style={s.page}>
 
@@ -399,13 +368,12 @@ export function DevisRecapPDF({
             <Text style={s.providerLine}>{PROVIDER.address}</Text>
             <Text style={s.providerLine}>{PROVIDER.city}</Text>
             <Text style={[s.providerLine, { marginTop: 5 }]}>SIRET : <Text style={s.providerBold}>{PROVIDER.siret}</Text></Text>
-            <Text style={s.providerLine}>TVA : {PROVIDER.tva}</Text>
             <Text style={[s.providerLine, { marginTop: 5 }]}>{PROVIDER.email} · {PROVIDER.web}</Text>
           </View>
 
           {/* Client */}
           <View style={s.headerHalf}>
-            <Text style={s.clientLabel}>DEVIS ADRESSÉ À</Text>
+            <Text style={s.clientLabel}>ESTIMATION PRÉPARÉE POUR</Text>
             <Text style={s.clientName}>{name}</Text>
             <Text style={s.clientLine}>{email}</Text>
             {address ? (
@@ -417,20 +385,20 @@ export function DevisRecapPDF({
         {/* ── Metadata bar */}
         <View style={s.metaBar}>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>N° DEVIS</Text>
+            <Text style={s.metaKey}>RÉFÉRENCE ESTIMATION</Text>
             <Text style={s.metaVal}>{quoteNumber}</Text>
           </View>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>DATE D'ÉMISSION</Text>
+            <Text style={s.metaKey}>DATE D&apos;ÉMISSION</Text>
             <Text style={s.metaVal}>{emissionDate}</Text>
           </View>
           <View style={s.metaItem}>
-            <Text style={s.metaKey}>VALABLE JUSQU'AU</Text>
-            <Text style={s.metaVal}>{validityDate}</Text>
+            <Text style={s.metaKey}>ESTIMATION</Text>
+            <Text style={s.metaVal}>Non contractuelle</Text>
           </View>
           {timeline ? (
             <View style={s.metaItem}>
-              <Text style={s.metaKey}>DÉLAI SOUHAITÉ</Text>
+              <Text style={s.metaKey}>PRÉFÉRENCE DE PLANNING</Text>
               <Text style={s.metaVal}>{timeline}</Text>
             </View>
           ) : null}
@@ -442,7 +410,7 @@ export function DevisRecapPDF({
           {/* Table */}
           <View style={s.tableHeader}>
             <Text style={s.tableHeaderDesig}>DÉSIGNATION DE LA PRESTATION</Text>
-            <Text style={s.tableHeaderPrice}>MONTANT HT</Text>
+            <Text style={s.tableHeaderPrice}>MONTANT</Text>
           </View>
 
           {/* Main pack row */}
@@ -480,17 +448,19 @@ export function DevisRecapPDF({
 
           {/* Totals */}
           <View style={s.totals}>
-            <View style={s.totalRow}>
-              <Text style={s.totalKey}>Total HT</Text>
-              <Text style={s.totalVal}>{totalHT}</Text>
-            </View>
+            {isMaintenance ? (
+              <View style={s.totalRow}>
+                <Text style={s.totalKey}>Tarif mensuel</Text>
+                <Text style={s.totalVal}>59 €/mois</Text>
+              </View>
+            ) : (
+              <View style={s.grandTotalRow}>
+                <Text style={s.grandTotalKey}>{hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
+                <Text style={s.grandTotalVal}>{totalAmount}</Text>
+              </View>
+            )}
             <View style={s.tvaRow}>
-              <Text style={s.tvaKey}>TVA non applicable — art. 293 B du CGI</Text>
-              <Text style={s.tvaVal}>0,00 €</Text>
-            </View>
-            <View style={s.grandTotalRow}>
-              <Text style={s.grandTotalKey}>TOTAL TTC</Text>
-              <Text style={s.grandTotalVal}>{totalTTC}</Text>
+              <Text style={s.tvaKey}>TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.</Text>
             </View>
           </View>
 
@@ -503,32 +473,18 @@ export function DevisRecapPDF({
             <View style={s.conditionBox}>
               <Text style={s.conditionTitle}>DÉLAI DE RÉALISATION ESTIMÉ</Text>
               <Text style={s.conditionText}>{pack.delay}</Text>
-              {packId === "sur-mesure" && (
+              {!isMaintenance ? (
                 <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
-                  Le délai définitif sera fixé lors du cadrage du projet.
+                  Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.
                 </Text>
-              )}
+              ) : null}
             </View>
           </View>
 
-          {/* Bon pour accord */}
-          <View style={s.bonPourAccord}>
-            <Text style={s.bpaTitle}>BON POUR ACCORD — ACCEPTATION DU DEVIS</Text>
-            <View style={s.bpaCols}>
-              <View style={s.bpaCol}>
-                <Text style={s.bpaLabel}>Le client soussigné accepte le présent devis :</Text>
-                <View style={s.bpaLine} />
-                <Text style={s.bpaLineSub}>Date</Text>
-                <View style={[s.bpaLine, { marginTop: 14 }]} />
-                <Text style={s.bpaLineSub}>Signature précédée de la mention « Bon pour accord »</Text>
-              </View>
-              <View style={s.bpaCol}>
-                <Text style={s.bpaLabel}>Pour le prestataire :</Text>
-                <Text style={[s.conditionText, { marginBottom: 6 }]}>{PROVIDER.name} ({PROVIDER.brand})</Text>
-                <View style={s.bpaLine} />
-                <Text style={s.bpaLineSub}>Date : {emissionDate}</Text>
-              </View>
-            </View>
+          <View style={{ marginTop: 12, padding: 10, borderWidth: 1, borderColor: C.border }}>
+            <Text style={[s.conditionText, { fontFamily: "Helvetica-Bold" }]}>ESTIMATION INDICATIVE NON CONTRACTUELLE</Text>
+            <Text style={[s.conditionText, { marginTop: 4 }]}>Le devis personnalisé précisant le périmètre du projet est gratuit et sans engagement.</Text>
+            <Text style={[s.conditionText, { marginTop: 4 }]}>{EXTERNAL_COSTS_NOTE}</Text>
           </View>
 
         </View>
@@ -536,7 +492,7 @@ export function DevisRecapPDF({
         {/* ── Footer */}
         <View style={s.footer} fixed>
           <Text style={s.footerLeft}>
-            {PROVIDER.name} — {PROVIDER.status} — SIRET {PROVIDER.siret} — Devis indicatif valable 30 jours
+            {PROVIDER.name} — {PROVIDER.status} — SIRET {PROVIDER.siret} — Estimation indicative non contractuelle
           </Text>
           <Text style={s.footerRight}>{PROVIDER.web}</Text>
         </View>

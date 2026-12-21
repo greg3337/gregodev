@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import DevisSimulator from "@/components/DevisSimulator";
 
 export const metadata: Metadata = {
-  title: "Simulateur de devis — Développeur Freelance Bordeaux",
+  title: "Simulateur de devis web et IA à Bordeaux",
   description:
-    "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
+    "Présentez votre projet de site internet, application SaaS ou outil interne. GregoDev accompagne les organisations de toutes tailles et de tous secteurs, à Bordeaux, partout en France et à l’international.",
   keywords: [
     "simulateur devis site web",
     "devis site vitrine Bordeaux",
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.gregodev.com/devis" },
   openGraph: {
-    title: "Simulateur de devis — Développeur Freelance Bordeaux",
-    description: "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
+    title: "Simulateur de devis web et IA à Bordeaux · GregoDev",
+    description: "Présentez votre projet de site internet, application SaaS ou outil interne. GregoDev accompagne les organisations de toutes tailles et de tous secteurs, à Bordeaux, partout en France et à l’international.",
     url: "https://www.gregodev.com/devis",
     siteName: "GregoDev",
     locale: "fr_FR",
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Simulateur de devis — Développeur Freelance Bordeaux",
-    description: "Estimez votre projet web en 2 questions : site internet, application SaaS ou outil interne. Devis gratuit sous 48h à Bordeaux, en France et ailleurs.",
+    title: "Simulateur de devis web et IA à Bordeaux · GregoDev",
+    description: "Présentez votre projet de site internet, application SaaS ou outil interne. GregoDev accompagne les organisations de toutes tailles et de tous secteurs, à Bordeaux, partout en France et à l’international.",
     images: ["/og-image.png"],
   },
 };

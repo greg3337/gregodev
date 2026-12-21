@@ -11,7 +11,7 @@ const services = [
     title: "Création et refonte de sites internet",
     tagline: "Un site qui convertit, pas juste qui informe",
     description:
-      "Design sur-mesure, SEO optimisé, performances maximales. Un site qui reflète votre image et transforme les visiteurs en clients.",
+      "Design sur-mesure, référencement travaillé et attention portée aux performances. Un site qui reflète votre image et facilite la prise de contact."
   },
   {
     icon: Layers,
@@ -105,7 +105,7 @@ export default function Services() {
                   Next.js vs WordPress
                 </h3>
                 <p className="text-muted text-sm mt-2 leading-relaxed">
-                  Contrairement à WordPress, vos sites sont développés en Next.js : 3x plus rapides, zéro plugin vulnérable, SEO technique natif et score Lighthouse 95+. Un avantage concret sur Google.
+                  Next.js permet de construire des sites sur mesure avec des outils pour travailler les performances et le référencement technique. WordPress peut aussi convenir selon vos besoins. Les résultats dépendent du projet et de sa configuration : les mesures Lighthouse permettent de guider les améliorations, sans garantir un score ou un classement sur Google.
                 </p>
               </div>
             </div>

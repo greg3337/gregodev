@@ -21,9 +21,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "de-lidee-au-deploiement-en-48h",
-    title: "De l'idée au déploiement en 48h — mon process de travail",
+    title: "De l'idée au déploiement — mon process de travail",
     excerpt:
-      "Comment je livre un site vitrine en 48h : de la compréhension du besoin au déploiement sur Vercel. Mon process détaillé, étape par étape.",
+      "Du cadrage à la mise en ligne d'un site vitrine : découvrez les étapes du projet et les délais indicatifs des offres GregoDev.",
     tags: ["Process", "Dev", "Freelance"],
     date: "2 juin 2026",
     readTime: "6 min",
@@ -31,7 +31,7 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "comment-un-site-web-peut-doubler-vos-demandes-de-contact",
-    title: "Comment un site web peut doubler vos demandes de contact",
+    title: "Comment un site web peut augmenter vos demandes de contact",
     excerpt:
       "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. Voici 5 leviers concrets pour transformer vos visiteurs en prospects qualifiés.",
     tags: ["Conseil", "Web", "Conversion"],

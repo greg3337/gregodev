@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -16,35 +17,35 @@ const packOptions = [
     icon: Globe,
     label: "Pack Starter",
     sublabel: "Site vitrine 1 à 3 pages",
-    price: "490€",
+    price: "490 €",
   },
   {
     id: "vitrine-pro",
     icon: Monitor,
     label: "Pack Vitrine Pro",
     sublabel: "Site vitrine 5 à 8 pages",
-    price: "1 500€",
+    price: "1 500 €",
   },
   {
     id: "sur-mesure",
     icon: Server,
     label: "Sur-mesure",
     sublabel: "Application web, SaaS ou outil interne",
-    price: "À partir de 2 000€",
+    price: "À partir de 2 000 €",
   },
   {
     id: "maintenance",
     icon: Shield,
     label: 'Maintenance "Sérénité"',
-    sublabel: "Hébergement, sécurité et modifications mensuelles",
-    price: "59€/mois",
+    sublabel: "Hébergement défini au devis, sécurité et modifications mensuelles",
+    price: "59 €/mois",
   },
 ];
 
 const timelines = [
-  { id: "urgent", icon: Zap, label: "Urgent", desc: "Livraison en moins de 2 semaines" },
-  { id: "standard", icon: Clock, label: "Standard", desc: "2 à 4 semaines" },
-  { id: "flexible", icon: Calendar, label: "Flexible", desc: "Plus d'un mois" },
+  { id: "urgent", icon: Zap, label: "Démarrage rapide", desc: "À discuter selon le périmètre et les disponibilités" },
+  { id: "standard", icon: Clock, label: "Rythme standard", desc: "Délai indicatif communiqué après cadrage" },
+  { id: "flexible", icon: Calendar, label: "Planning flexible", desc: "Un calendrier adapté à votre projet" },
 ];
 
 // Step indices for non-maintenance packs: 0=Pack, 1=Options, 2=Délai, 3=Result
@@ -55,45 +56,58 @@ const STEPS = ["Pack", "Options", "Délai"];
 
 const packFeatures = {
   starter: [
-    "Site 1 – 3 pages",
-    "Design responsive mobile-first",
+    "Site vitrine de 1 à 3 pages (landing page possible dans cette limite)",
+    "Design responsive",
     "SEO de base",
     "Formulaire de contact",
-    "Déploiement inclus",
+    "Mise en ligne",
   ],
   "vitrine-pro": [
-    "Site 5 – 8 pages",
-    "Animations Framer Motion",
+    "Site vitrine de 5 à 8 pages",
+    "Design responsive et animations",
     "SEO avancé",
-    "Blog / Articles",
     "Formulaire de contact avancé",
-    "Déploiement inclus",
+    "Google Analytics",
+    "Blog et articles (nombre, rédaction et intégration définis dans le périmètre du projet)",
+    "Mise en ligne",
   ],
   "sur-mesure": [
-    "Application web sur mesure",
-    "Authentification utilisateurs",
+    "Application web, SaaS ou outil interne",
+    "Authentification",
+    "Base de données et API",
     "Paiement en ligne",
     "Intégrations IA",
-    "Dashboard admin",
-    "Support 3 mois",
+    "Dashboard",
+    "Support technique de 3 mois",
+    "Fonctionnalités définies selon le projet et le devis accepté",
   ],
   maintenance: [
-    "Hébergement haute disponibilité",
-    "Mises à jour de sécurité",
-    "Sauvegardes automatiques quotidiennes",
-    "2h de modifications par mois",
-    "Support prioritaire",
-    "Rapport mensuel",
+    MAINTENANCE_HOSTING,
+    "Mises à jour de sécurité mensuelles",
+    MAINTENANCE_INCLUDED,
+    MAINTENANCE_ADDITIONAL,
+    "Support prioritaire avec réponse sous 48 heures ouvrées",
+    "Rapport mensuel d'activité",
   ],
 } as const;
 
 type Plan = keyof typeof packFeatures;
 
 function getQuote(plan: string): { plan: Plan; price: string; planLabel: string } {
-  if (plan === "starter") return { plan: "starter", price: "490€", planLabel: "Starter" };
-  if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500€", planLabel: "Vitrine Pro" };
-  if (plan === "maintenance") return { plan: "maintenance", price: "59€/mois", planLabel: 'Maintenance "Sérénité"' };
-  return { plan: "sur-mesure", price: "À partir de 2 000€", planLabel: "Sur-mesure" };
+  if (plan === "starter") return { plan: "starter", price: "490 €", planLabel: "Starter" };
+  if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500 €", planLabel: "Vitrine Pro" };
+  if (plan === "maintenance") return { plan: "maintenance", price: "59 €/mois", planLabel: 'Maintenance "Sérénité"' };
+  return { plan: "sur-mesure", price: "À partir de 2 000 €", planLabel: "Sur-mesure" };
+}
+
+function getInitialMessage(plan: string, withMaintenance: boolean | null, timeline: string) {
+  if (plan === "maintenance") {
+    return `Pack : Maintenance "Sérénité" (59 €/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`;
+  }
+  const q = getQuote(plan);
+  const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
+  const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59 €/mois" : "";
+  return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nPréférence de planning : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
 }
 
 // ─── Animation ───────────────────────────────────────────────────────────────
@@ -142,51 +156,57 @@ export default function DevisSimulator() {
   });
   const [withMaintenance, setWithMaintenance] = useState<boolean | null>(null);
   const [timeline, setTimeline] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", address: "", message: "", consent: false });
-  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [formData, setFormData] = useState(() => ({
+    name: "", email: "", address: "",
+    message: packParam === "maintenance" ? getInitialMessage("maintenance", null, "") : "",
+    privacyAcknowledged: false,
+    companyWebsite: "",
+  }));
+  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
   const [pdfLoading, setPdfLoading] = useState(false);
+  const requestId = useRef<string | null>(null);
+  const submitting = useRef(false);
 
   const canContinue = [selectedPack !== "", withMaintenance !== null, timeline !== ""];
   const isDone = step === 3;
 
-  useEffect(() => {
-    if (!isDone) return;
-    if (selectedPack === "maintenance") {
-      setFormData((f) => ({
-        ...f,
-        message: `Pack : Maintenance "Sérénité" (59€/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`,
-      }));
-    } else {
-      const q = getQuote(selectedPack);
-      const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
-      const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59€/mois" : "";
-      setFormData((f) => ({
-        ...f,
-        message: `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nDélai souhaité : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`,
-      }));
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDone]);
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setFormStatus("loading");
+    requestId.current ??= crypto.randomUUID();
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          privacyAcknowledged: formData.privacyAcknowledged,
+          companyWebsite: formData.companyWebsite,
+          requestId: requestId.current,
+        }),
       });
-      setFormStatus(res.ok ? "success" : "error");
+      const result = await res.json();
+      if (res.ok && result.status === "sent") setFormStatus("success");
+      else if (res.ok && result.status === "partial") setFormStatus("partial");
+      else if (result.status === "rejected" || res.status === 400) setFormStatus("error");
+      else setFormStatus("unknown");
     } catch {
-      setFormStatus("error");
+      setFormStatus("unknown");
+    } finally {
+      submitting.current = false;
     }
   }
 
   function next() {
     setDir(1);
-    if (step === 0 && selectedPack === "maintenance") setStep(3);
-    else setStep((s) => s + 1);
+    if ((step === 0 && selectedPack === "maintenance") || step === 2) {
+      setFormData((f) => ({ ...f, message: getInitialMessage(selectedPack, withMaintenance, timeline) }));
+      setStep(3);
+    } else setStep((s) => s + 1);
   }
   function prev() { setDir(-1); setStep((s) => s - 1); }
 
@@ -208,15 +228,12 @@ export default function DevisSimulator() {
       const now = new Date();
       const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
       const emissionDate = fmt(now);
-      const validityDate = fmt(new Date(now.getTime() + 30 * 24 * 3600 * 1000));
-      const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 1).getTime()) / 86400000) + 1;
-      const quoteNumber = `DEV-${now.getFullYear()}-${String(dayOfYear).padStart(3, "0")}`;
+      const quoteNumber = `EST-${crypto.randomUUID()}`;
       const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
       const blob = await pdf(
         <DevisRecapPDF
           quoteNumber={quoteNumber}
           emissionDate={emissionDate}
-          validityDate={validityDate}
           name={formData.name}
           email={formData.email}
           address={formData.address}
@@ -237,11 +254,11 @@ export default function DevisSimulator() {
         .replace(/[^a-z0-9-]/g, "");
       const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `devis-gregodev-${safeName}-${dateStr}.pdf`;
+      a.download = `estimation-gregodev-${safeName}-${dateStr}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } finally {
       setPdfLoading(false);
     }
@@ -250,8 +267,9 @@ export default function DevisSimulator() {
   function restart() {
     setDir(-1); setStep(0);
     setSelectedPack(""); setWithMaintenance(null); setTimeline("");
-    setFormData({ name: "", email: "", address: "", message: "", consent: false });
+    setFormData({ name: "", email: "", address: "", message: "", privacyAcknowledged: false, companyWebsite: "" });
     setFormStatus("idle");
+    requestId.current = null;
   }
 
   const quote = isDone ? getQuote(selectedPack) : null;
@@ -264,7 +282,7 @@ export default function DevisSimulator() {
         <div className="text-center mb-12">
           <span className="text-accent text-sm font-semibold uppercase tracking-widest">Simulateur</span>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mt-2">Estimez votre projet</h1>
-          <p className="text-muted mt-3 text-base">Quelques questions pour une estimation personnalisée.</p>
+          <p className="text-muted mt-3 text-base">Quelques questions pour une estimation personnalisée. Le devis détaillé est gratuit et sans engagement.</p>
         </div>
 
         {/* Progress bar */}
@@ -323,7 +341,8 @@ export default function DevisSimulator() {
                 <div className="space-y-5">
                   <div className="mb-6">
                     <h2 className="text-xl font-semibold text-foreground">Souhaitez-vous ajouter la Maintenance Sérénité ?</h2>
-                    <p className="text-muted text-sm mt-2">Hébergement, sécurité et 1h de modifications · 59€/mois · Sans engagement</p>
+                    <p className="text-muted text-sm mt-2">{MAINTENANCE_HOSTING} · mises à jour de sécurité · 59 €/mois</p>
+                    <p className="text-muted text-sm mt-2">{MAINTENANCE_INCLUDED}. {MAINTENANCE_ADDITIONAL}</p>
                   </div>
 
                   {/* Oui */}
@@ -341,7 +360,7 @@ export default function DevisSimulator() {
                       </div>
                       <div className="flex-1">
                         <p className="font-semibold text-foreground">Oui, l&apos;ajouter</p>
-                        <p className="text-muted text-sm">+ 59€/mois · résiliable à tout moment</p>
+                        <p className="text-muted text-sm">+ 59 €/mois · résiliable à tout moment</p>
                       </div>
                       <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
                         withMaintenance === true ? "bg-accent border-accent" : "border-black/20 dark:border-white/20"
@@ -381,7 +400,9 @@ export default function DevisSimulator() {
               {/* Step 2 — Délai */}
               {step === 2 && (
                 <div className="space-y-4">
-                  <h2 className="text-xl font-semibold text-foreground mb-6">Délai souhaité ?</h2>
+                  <h2 className="text-xl font-semibold text-foreground mb-2">Quelle est votre préférence de planning ?</h2>
+                  <p className="text-muted text-sm mb-3">À titre indicatif : Starter, 7 jours ouvrés ; Vitrine Pro, 2 à 3 semaines ; sur-mesure, généralement 4 à 8 semaines.</p>
+                  <p className="text-muted text-sm mb-6">Votre choix est une préférence, pas une garantie de livraison. Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.</p>
                   {timelines.map(({ id, icon: Icon, label, desc }) => (
                     <OptionCard key={id} selected={timeline === id} onClick={() => setTimeline(id)}>
                       <div className="flex items-center gap-4">
@@ -420,7 +441,7 @@ export default function DevisSimulator() {
                   <Sparkles size={30} className="text-accent" />
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">Votre estimation</h2>
-                <p className="text-muted text-sm mt-2">Indicatif — un devis précis sera établi après échange.</p>
+                <p className="text-muted text-sm mt-2">Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement.</p>
               </div>
 
               {/* Price */}
@@ -440,12 +461,12 @@ export default function DevisSimulator() {
                 {withMaintenance && quote.plan !== "maintenance" && (
                   <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
                     <Shield size={12} className="text-accent" />
-                    <span className="text-accent text-xs font-medium">+ Maintenance Sérénité 59€/mois</span>
+                    <span className="text-accent text-xs font-medium">+ Maintenance Sérénité 59 €/mois</span>
                   </div>
                 )}
                 {quote.plan !== "maintenance" && (
                   <div className="text-muted text-xs mt-2">
-                    Délai : {timelines.find((t) => t.id === timeline)?.label}
+                    Préférence de planning : {timelines.find((t) => t.id === timeline)?.label}
                   </div>
                 )}
                 {quote.plan === "maintenance" && (
@@ -467,15 +488,27 @@ export default function DevisSimulator() {
                     <>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium pt-1 border-t border-accent/10 mt-1">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Hébergement haute disponibilité
+                        {MAINTENANCE_HOSTING}
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Sécurité &amp; sauvegardes automatiques
+                        Mises à jour de sécurité mensuelles et suivi de maintenance
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        1h de modifications par mois
+                        {MAINTENANCE_INCLUDED}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        {MAINTENANCE_ADDITIONAL}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        Support prioritaire avec réponse sous 48 heures ouvrées
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        Rapport mensuel d&apos;activité
                       </li>
                     </>
                   )}
@@ -498,12 +531,12 @@ export default function DevisSimulator() {
                 {withMaintenance && quote.plan !== "maintenance" && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted">+ Maintenance Sérénité</span>
-                    <span className="text-accent font-medium">59€/mois</span>
+                    <span className="text-accent font-medium">59 €/mois</span>
                   </div>
                 )}
                 {quote.plan !== "maintenance" && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted">Délai</span>
+                    <span className="text-muted">Préférence de planning</span>
                     <span className="text-foreground font-medium">
                       {timelines.find((t) => t.id === timeline)?.label}
                     </span>
@@ -534,13 +567,16 @@ export default function DevisSimulator() {
                 ) : (
                   <>
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted">À la signature du devis</span>
-                      <span className="text-foreground font-medium">30% d&apos;acompte</span>
+                      <span className="text-muted">À la commande</span>
+                      <span className="text-foreground font-medium">30 % d&apos;acompte</span>
                     </div>
                     <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">À la livraison</span>
-                      <span className="text-foreground font-medium">70% solde</span>
+                      <span className="text-muted">Après vérification en préproduction</span>
+                      <span className="text-foreground font-medium">70 % de solde</span>
                     </div>
+                    <p className="text-xs text-muted leading-relaxed">
+                      Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
+                    </p>
                     {withMaintenance && (
                       <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
                         <span className="text-muted">Maintenance — facturation</span>
@@ -551,6 +587,13 @@ export default function DevisSimulator() {
                 )}
               </div>
 
+              <p className="text-center text-xs text-muted leading-relaxed">
+                {EXTERNAL_COSTS_NOTE}
+              </p>
+              <p className="text-center text-xs text-muted">
+                TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.
+              </p>
+
               {/* Investissement total */}
               {withMaintenance && quote.plan !== "maintenance" && (
                 <div className="rounded-2xl border border-accent/50 bg-accent/[0.06] shadow-glow p-6">
@@ -560,7 +603,7 @@ export default function DevisSimulator() {
                       <p className={`font-bold text-foreground ${quote.plan === "sur-mesure" ? "text-lg" : "text-2xl"}`}>
                         {quote.price}
                       </p>
-                      <p className="text-xs text-muted mt-1.5">À la livraison<br />(paiement unique)</p>
+                      <p className="text-xs text-muted mt-1.5">Prix du projet</p>
                     </div>
                     <div className="rounded-xl bg-accent/10 p-4 text-center">
                       <p className="text-2xl font-bold text-accent">
@@ -586,39 +629,59 @@ export default function DevisSimulator() {
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-6">Démarrer ce projet</p>
 
-                {formStatus === "success" || formStatus === "error" ? (
-                  <div className="text-center py-6">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${formStatus === "success" ? "bg-accent/10" : "bg-orange-400/10"}`}>
-                      <Check size={22} className={formStatus === "success" ? "text-accent" : "text-orange-400"} />
+                {formStatus === "success" || formStatus === "partial" || formStatus === "error" || formStatus === "unknown" ? (
+                  <div className="text-center py-6" role="status" aria-live="polite">
+                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${formStatus === "success" || formStatus === "partial" ? "bg-accent/10" : "bg-orange-400/10"}`}>
+                      {formStatus === "success" || formStatus === "partial" ? <Check size={22} className="text-accent" /> : <X size={22} className="text-orange-400" />}
                     </div>
                     {formStatus === "success" ? (
                       <>
                         <p className="text-foreground font-semibold">Message envoyé !</p>
                         <p className="text-muted text-sm mt-1">Je vous réponds sous 48h.</p>
                       </>
+                    ) : formStatus === "partial" ? (
+                      <>
+                        <p className="text-foreground font-semibold">Demande transmise</p>
+                        <p className="text-muted text-sm mt-1">Votre demande a été acceptée pour envoi à GregoDev, mais la confirmation par email n&apos;a pas pu être confirmée. Il est inutile de renvoyer votre demande.</p>
+                      </>
                     ) : (
                       <>
-                        <p className="text-foreground font-semibold">Demande enregistrée</p>
+                        <p className="text-foreground font-semibold">{formStatus === "error" ? "Demande non transmise" : "Envoi non confirmé"}</p>
                         <p className="text-muted text-sm mt-1">
-                          L&apos;envoi email a échoué — écrivez directement à{" "}
+                          {formStatus === "error" ? "L’envoi a été refusé. Vous pouvez réessayer ou écrire directement à " : "Nous ne savons pas si votre demande a été transmise. Pour éviter un doublon, contactez directement "}
                           <a href="mailto:contact@gregodev.com" className="text-accent underline underline-offset-2">contact@gregodev.com</a>.
                         </p>
                       </>
                     )}
-                    <button
-                      onClick={downloadPDF}
-                      disabled={pdfLoading}
-                      className="mt-5 inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <Download size={15} />
-                      {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
-                    </button>
+                    <div className="mt-5 flex flex-col items-center gap-4">
+                      {formStatus === "error" && (
+                        <>
+                          <button onClick={handleSubmit} className="text-accent text-sm font-semibold underline underline-offset-2">Réessayer l&apos;envoi</button>
+                          <button
+                            onClick={() => setFormStatus("idle")}
+                            className="text-accent text-sm font-semibold underline underline-offset-2"
+                          >
+                            Modifier ma demande
+                          </button>
+                        </>
+                      )}
+                      <button
+                        onClick={downloadPDF}
+                        disabled={pdfLoading}
+                        className="inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        <Download size={15} />
+                        {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <input
                       type="text"
                       placeholder="Votre nom"
+                      aria-label="Votre nom"
+                      disabled={formStatus === "loading"}
                       value={formData.name}
                       onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
                       required
@@ -627,6 +690,8 @@ export default function DevisSimulator() {
                     <input
                       type="email"
                       placeholder="Votre email"
+                      aria-label="Votre email"
+                      disabled={formStatus === "loading"}
                       value={formData.email}
                       onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
                       required
@@ -635,27 +700,44 @@ export default function DevisSimulator() {
                     <input
                       type="text"
                       placeholder="Votre adresse (rue, code postal, ville)"
+                      aria-label="Votre adresse (rue, code postal, ville)"
+                      disabled={formStatus === "loading"}
                       value={formData.address}
                       onChange={(e) => setFormData((f) => ({ ...f, address: e.target.value }))}
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
                     />
                     <textarea
                       rows={5}
+                      aria-label="Votre message"
+                      disabled={formStatus === "loading"}
                       value={formData.message}
                       onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))}
                       required
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
                     />
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="quote-company-website">Ne pas remplir ce champ</label>
+                      <input
+                        id="quote-company-website"
+                        name="companyWebsite"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.companyWebsite}
+                        onChange={(e) => setFormData((f) => ({ ...f, companyWebsite: e.target.value }))}
+                      />
+                    </div>
                     <label className="flex items-start gap-3 cursor-pointer group">
                       <input
                         type="checkbox"
-                        checked={formData.consent}
-                        onChange={(e) => setFormData((f) => ({ ...f, consent: e.target.checked }))}
+                        checked={formData.privacyAcknowledged}
+                        disabled={formStatus === "loading"}
+                        onChange={(e) => setFormData((f) => ({ ...f, privacyAcknowledged: e.target.checked }))}
                         required
                         className="mt-0.5 w-4 h-4 shrink-0 accent-accent cursor-pointer"
                       />
                       <span className="text-xs text-muted leading-relaxed">
-                        J&apos;accepte la{" "}
+                        Je confirme avoir pris connaissance de la{" "}
                         <a
                           href="/confidentialite"
                           target="_blank"
@@ -669,7 +751,7 @@ export default function DevisSimulator() {
                     </label>
                     <button
                       type="submit"
-                      disabled={formStatus === "loading" || !formData.consent}
+                      disabled={formStatus === "loading" || !formData.privacyAcknowledged}
                       className="flex items-center justify-center gap-2 w-full bg-accent text-white font-semibold py-3.5 px-6 rounded-xl shadow-glow hover:bg-accent/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
                     >
                       {formStatus === "loading" ? "Envoi en cours…" : (
@@ -682,7 +764,8 @@ export default function DevisSimulator() {
 
               <button
                 onClick={restart}
-                className="flex items-center justify-center gap-2 w-full text-muted hover:text-foreground text-sm transition-colors py-2"
+                disabled={formStatus === "loading"}
+                className="flex items-center justify-center gap-2 w-full text-muted hover:text-foreground text-sm transition-colors py-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RefreshCw size={15} />
                 Recommencer la simulation

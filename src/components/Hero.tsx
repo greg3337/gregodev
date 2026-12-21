@@ -79,7 +79,7 @@ export default function Hero() {
             whileTap={{ scale: 0.97 }}
             className="bg-accent text-white px-8 py-4 rounded-xl font-semibold shadow-glow hover:bg-accent/90 transition-all duration-200 text-base"
           >
-            Demander un devis gratuit
+            Devis gratuit et sans engagement
           </motion.a>
           <motion.a
             href="#projets"

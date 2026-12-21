@@ -5,26 +5,27 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 const plans = [
   {
     id: "starter",
     name: "Starter",
-    price: "490€",
+    price: "490 €",
     period: null,
     description: "Idéal pour lancer votre présence en ligne",
     subtitle: null,
     badge: null,
     features: [
-      "Landing page ou site 3 pages",
-      "Design responsive mobile-first",
+      "Site vitrine de 1 à 3 pages (landing page possible dans cette limite)",
+      "Design responsive",
       "SEO de base",
       "Formulaire de contact",
-      "Déploiement inclus",
+      "Mise en ligne incluse",
     ],
-    featuresNote: "Livraison en 7 jours",
+    featuresNote: "Délai indicatif : 7 jours ouvrés. Délai définitif confirmé dans le devis après cadrage et réception des éléments nécessaires.",
     cta: "Choisir Starter",
     href: "/devis?pack=starter",
     highlighted: false,
@@ -32,20 +33,21 @@ const plans = [
   {
     id: "vitrine-pro",
     name: "Vitrine Pro",
-    price: "1 500€",
+    price: "1 500 €",
     period: null,
     description: "Le site qui convertit vos visiteurs en clients",
     subtitle: null,
     badge: "Le plus populaire",
     features: [
-      "Site 5 à 8 pages",
-      "Animations modernes Framer Motion",
-      "SEO optimisé",
+      "Site vitrine de 5 à 8 pages",
+      "Design responsive et animations",
+      "SEO avancé",
       "Formulaire de contact avancé",
-      "Google Analytics inclus",
-      "Déploiement inclus",
+      "Google Analytics",
+      "Blog et articles",
+      "Mise en ligne",
     ],
-    featuresNote: null,
+    featuresNote: "Délai indicatif : 2 à 3 semaines. Nombre d'articles, rédaction et intégration définis dans le périmètre du projet. Le délai définitif est confirmé dans le devis après cadrage et réception des éléments nécessaires.",
     cta: "Choisir Vitrine Pro",
     href: "/devis?pack=vitrine-pro",
     highlighted: true,
@@ -53,37 +55,41 @@ const plans = [
   {
     id: "sur-mesure",
     name: "Sur-mesure",
-    price: "À partir de 2 000€",
+    price: "À partir de 2 000 €",
     period: null,
     description: "Applications web, SaaS et outils internes",
     subtitle:
       "Tarif de départ pour un MVP fonctionnel ou un outil interne ciblé. Devis personnalisé selon le périmètre.",
     badge: null,
     features: [
-      "Application web complète",
-      "Authentification utilisateurs",
-      "Base de données",
+      "Application web, SaaS ou outil interne",
+      "Authentification",
+      "Base de données et API",
+      "Paiement en ligne",
       "Intégrations IA",
-      "Support 3 mois",
+      "Dashboard",
+      "Support technique de 3 mois",
     ],
-    featuresNote: null,
-    cta: "Demander un devis",
+    featuresNote: "Fonctionnalités définies selon le projet et le devis accepté. Délai indicatif : généralement 4 à 8 semaines ; délai définitif confirmé dans le devis après cadrage et réception des éléments nécessaires.",
+    cta: "Devis gratuit et sans engagement",
     href: "/devis?pack=sur-mesure",
     highlighted: false,
   },
   {
     id: "maintenance",
     name: 'Maintenance "Sérénité"',
-    price: "59€",
+    price: "59 €",
     period: "/mois",
     description: "Votre site entre de bonnes mains, en continu.",
     subtitle: null,
     badge: "Sans engagement",
     features: [
-      "Hébergement & déploiement Vercel",
-      "Mises à jour de sécurité",
-      "Sauvegardes mensuelles",
-      "1h de modifications incluse",
+      MAINTENANCE_HOSTING,
+      "Mises à jour de sécurité mensuelles",
+      MAINTENANCE_INCLUDED,
+      MAINTENANCE_ADDITIONAL,
+      "Support prioritaire avec réponse sous 48 heures ouvrées",
+      "Rapport mensuel d'activité",
     ],
     featuresNote: "Résiliation à tout moment · Facturation mensuelle",
     cta: "Souscrire à la maintenance",
@@ -151,9 +157,6 @@ export default function Tarifs() {
                       <span className="text-muted text-sm">{plan.period}</span>
                     )}
                   </div>
-                  {!plan.period && (
-                    <p className="text-xs text-muted/60 mt-1">Paiement en 2 ou 3 fois sans frais disponible</p>
-                  )}
                   <p className="text-muted text-sm mt-2 leading-snug">{plan.description}</p>
                   {plan.subtitle && (
                     <p className="text-muted/70 text-xs mt-2 leading-relaxed italic">
@@ -173,6 +176,7 @@ export default function Tarifs() {
                 {plan.featuresNote && (
                   <p className="text-xs text-muted/60 italic mb-5">{plan.featuresNote}</p>
                 )}
+                <p className="text-xs text-muted/70 mb-5">{EXTERNAL_COSTS_NOTE}</p>
 
                 <MotionLink
                   href={plan.href}
@@ -190,6 +194,9 @@ export default function Tarifs() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 text-center text-sm text-muted">
+            TVA non applicable, article 293 B du CGI, sous réserve de l’éligibilité effective de l’activité.
+          </p>
         </motion.div>
       </div>
     </section>

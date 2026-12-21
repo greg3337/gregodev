@@ -251,8 +251,9 @@ export default function ArticleIADevs() {
             proposés
           </Li>
           <Li>
-            <strong>Performance moindre</strong> : ces plateformes génèrent souvent du code lourd,
-            ce qui pénalise votre référencement Google
+            <strong>Performance à vérifier</strong> : selon la configuration et les contenus,
+            certains sites peuvent être plus lents. La performance contribue à l&apos;expérience
+            de page, mais ne détermine pas à elle seule le classement Google.
           </Li>
           <Li>
             <strong>Dépendance à la plateforme</strong> : si Wix change ses tarifs ou ferme, votre
@@ -294,7 +295,7 @@ export default function ArticleIADevs() {
             Une <strong>disponibilité</strong> et un <strong>suivi</strong> personnalisés
           </Li>
           <Li>
-            La <strong>garantie</strong> d&apos;un résultat testé, optimisé et livré dans les délais
+            Des tests et vérifications adaptés au périmètre convenu, avec un calendrier précisé dans le devis
           </Li>
         </Ul>
 
@@ -321,14 +322,14 @@ export default function ArticleIADevs() {
         </P>
 
         <p className="text-foreground/60 text-sm italic mt-8 pb-8 border-b border-black/10 dark:border-white/10">
-          Vous avez un projet de site web à Bordeaux ?{" "}
-          <a
+          Vous avez un projet web ?{" "}
+          <Link
             href="/#contact"
             className="text-accent hover:text-accent/80 underline underline-offset-2 transition-colors"
           >
             Contactez GregoDev
-          </a>{" "}
-          pour en discuter — première consultation gratuite.
+          </Link>{" "}
+          pour en discuter et définir le périmètre adapté.
         </p>
 
         <ShareButtons title="L'IA va-t-elle remplacer les développeurs web ?" />
@@ -346,7 +347,7 @@ export default function ArticleIADevs() {
             href="/devis"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
-            Demander un devis gratuit
+            Devis gratuit et sans engagement
           </a>
         </div>
       </div>

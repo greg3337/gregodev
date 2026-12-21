@@ -566,13 +566,16 @@ export default function DevisSimulator() {
                 ) : (
                   <>
                     <div className="flex justify-between text-sm">
-                      <span className="text-muted">À la signature du devis</span>
-                      <span className="text-foreground font-medium">30% d&apos;acompte</span>
+                      <span className="text-muted">À la commande</span>
+                      <span className="text-foreground font-medium">30 % d&apos;acompte</span>
                     </div>
                     <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">À la livraison</span>
-                      <span className="text-foreground font-medium">70% solde</span>
+                      <span className="text-muted">Après vérification en préproduction</span>
+                      <span className="text-foreground font-medium">70 % de solde</span>
                     </div>
+                    <p className="text-xs text-muted leading-relaxed">
+                      Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
+                    </p>
                     {withMaintenance && (
                       <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
                         <span className="text-muted">Maintenance — facturation</span>

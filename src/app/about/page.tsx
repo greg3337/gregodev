@@ -4,9 +4,9 @@ import Footer from "@/components/Footer";
 import { ExternalLink, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "À propos — Grégoire, développeur freelance Bordeaux",
+  title: "À propos — Grégoire Pelizzardi",
   description:
-    "Grégoire Pelizzardi, développeur freelance à Bordeaux : des outils digitaux sur mesure pour les organisations de toutes tailles, en France et ailleurs.",
+    "Grégoire Pelizzardi conçoit à Bordeaux des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
   keywords: [
     "développeur freelance Bordeaux",
     "Grégoire Pelizzardi",
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.gregodev.com/about" },
   openGraph: {
-    title: "À propos — Grégoire, développeur freelance Bordeaux",
+    title: "À propos — Grégoire Pelizzardi | GregoDev à Bordeaux",
     description:
-      "Développeur freelance basé à Bordeaux, je construis des outils digitaux pour les organisations de toutes tailles, en France et ailleurs.",
+      "Basé à Bordeaux, je conçois des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
     url: "https://www.gregodev.com/about",
     type: "profile",
     siteName: "GregoDev",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "À propos — Grégoire, développeur freelance Bordeaux",
-    description: "Développeur freelance basé à Bordeaux, je construis des outils digitaux pour les organisations de toutes tailles, en France et ailleurs.",
+    title: "À propos — Grégoire Pelizzardi | GregoDev à Bordeaux",
+    description: "Basé à Bordeaux, je conçois des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
     images: ["/og-image.png"],
   },
 };

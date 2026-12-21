@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Comment se passe le paiement ?",
-    a: "30 % d'acompte à la commande. Le solde de 70 % est dû après la vérification en préproduction et la correction des anomalies convenues, avant la remise des livrables finaux et la mise en ligne.",
+    a: "30 % d'acompte à la commande. Le solde de 70 % est dû après la vérification en préproduction et la correction des anomalies signalées qui relèvent du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.",
   },
   {
     q: "Que comprend le sur-mesure ?",

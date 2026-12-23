@@ -6,39 +6,37 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
-  Globe, Monitor, Server, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
+  Globe, Monitor, Server, Layers, Cpu, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
 } from "lucide-react";
 
 // ─── Data ───────────────────────────────────────────────────────────────────
 
-const packOptions = [
+const projectGroups = [
   {
-    id: "starter",
-    icon: Globe,
-    label: "Pack Starter",
-    sublabel: "Site vitrine 1 à 3 pages",
-    price: "490 €",
+    title: "Site web",
+    options: [
+      { id: "starter", icon: Globe, label: "Pack Starter", sublabel: "Site vitrine de 1 à 3 pages", price: "490 €" },
+      { id: "vitrine-pro", icon: Monitor, label: "Pack Vitrine Pro", sublabel: "Site vitrine de 5 à 8 pages", price: "1 500 €" },
+      { id: "sur-mesure", icon: Server, label: "Site web sur-mesure", sublabel: "Création ou refonte selon le périmètre du projet", price: "À partir de 2 000 €" },
+    ],
   },
   {
-    id: "vitrine-pro",
-    icon: Monitor,
-    label: "Pack Vitrine Pro",
-    sublabel: "Site vitrine 5 à 8 pages",
-    price: "1 500 €",
+    title: "Application web / SaaS",
+    options: [
+      { id: "application-web", icon: Layers, label: "Application web ou SaaS", sublabel: "Plateforme, comptes utilisateurs, espace client ou outil de gestion", price: "Devis personnalisé" },
+    ],
   },
   {
-    id: "sur-mesure",
-    icon: Server,
-    label: "Sur-mesure",
-    sublabel: "Application web, SaaS ou outil interne",
-    price: "À partir de 2 000 €",
+    title: "Automatisation / intégration IA",
+    options: [
+      { id: "automation", icon: Cpu, label: "Automatisation et intégration IA", sublabel: "Automatisation de processus, intégrations ou fonctionnalités IA", price: "Devis personnalisé" },
+    ],
   },
   {
-    id: "maintenance",
-    icon: Shield,
-    label: 'Maintenance "Sérénité"',
-    sublabel: "Hébergement défini au devis, sécurité et modifications mensuelles",
-    price: "59 €/mois",
+    title: "Autre prestation",
+    options: [
+      { id: "maintenance", icon: Shield, label: 'Maintenance "Sérénité"', sublabel: "Hébergement défini au devis, sécurité et modifications mensuelles", price: "59 €/mois" },
+    ],
   },
 ];
 
@@ -72,14 +70,20 @@ const packFeatures = {
     "Mise en ligne",
   ],
   "sur-mesure": [
-    "Application web, SaaS ou outil interne",
-    "Authentification",
-    "Base de données et API",
-    "Paiement en ligne",
-    "Intégrations IA",
-    "Dashboard",
-    "Support technique de 3 mois",
-    "Fonctionnalités définies selon le projet et le devis accepté",
+    "Création ou refonte d’un site web avec un périmètre défini ensemble",
+    "Design responsive",
+    "Optimisation technique et référencement adaptés au projet",
+    "Fonctionnalités précisées dans le devis accepté",
+  ],
+  "application-web": [
+    "Application web ou SaaS développée sur mesure",
+    "Périmètre et fonctionnalités définis après étude du projet",
+    "Devis personnalisé, sans forfait prédéfini",
+  ],
+  automation: [
+    "Automatisation de processus et intégration entre outils selon le besoin",
+    "Intégration IA ou fonctionnalités intelligentes adaptées au projet",
+    "Périmètre défini après étude et devis personnalisé",
   ],
   maintenance: [
     MAINTENANCE_HOSTING,
@@ -96,8 +100,10 @@ type Plan = keyof typeof packFeatures;
 function getQuote(plan: string): { plan: Plan; price: string; planLabel: string } {
   if (plan === "starter") return { plan: "starter", price: "490 €", planLabel: "Starter" };
   if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500 €", planLabel: "Vitrine Pro" };
+  if (plan === "application-web") return { plan: "application-web", price: "Devis personnalisé", planLabel: "Application web / SaaS" };
+  if (plan === "automation") return { plan: "automation", price: "Devis personnalisé", planLabel: "Automatisation / intégration IA" };
   if (plan === "maintenance") return { plan: "maintenance", price: "59 €/mois", planLabel: 'Maintenance "Sérénité"' };
-  return { plan: "sur-mesure", price: "À partir de 2 000 €", planLabel: "Sur-mesure" };
+  return { plan: "sur-mesure", price: "À partir de 2 000 €", planLabel: "Site web sur-mesure" };
 }
 
 function getInitialMessage(plan: string, withMaintenance: boolean | null, timeline: string) {
@@ -105,6 +111,9 @@ function getInitialMessage(plan: string, withMaintenance: boolean | null, timeli
     return `Pack : Maintenance "Sérénité" (59 €/mois)\n\nBonjour, je souhaite souscrire à l'offre de maintenance mensuelle.`;
   }
   const q = getQuote(plan);
+  if (plan === "application-web" || plan === "automation") {
+    return `Projet : ${q.planLabel}\n\nBonjour, je souhaite échanger au sujet de ce projet et recevoir un devis personnalisé.`;
+  }
   const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
   const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59 €/mois" : "";
   return `Pack : ${q.planLabel} (${q.price})${maintenanceLine}\nPréférence de planning : ${timelineLabel}\n\nBonjour, je souhaite recevoir un devis détaillé pour ce projet.`;
@@ -123,7 +132,9 @@ const slide: Variants = {
 function OptionCard({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={selected}
       className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 ${
         selected
           ? "border-accent bg-accent/10 shadow-glow"
@@ -140,6 +151,12 @@ function OptionCard({ selected, onClick, children }: { selected: boolean; onClic
 export default function DevisSimulator() {
   const searchParams = useSearchParams();
   const packParam = searchParams.get("pack");
+  const typeParam = searchParams.get("type");
+  const initialProject = typeParam === "application"
+    ? "application-web"
+    : typeParam === "automation"
+      ? "automation"
+      : "";
 
   const [step, setStep] = useState(() => {
     if (packParam === "maintenance") return 3;
@@ -152,13 +169,17 @@ export default function DevisSimulator() {
     if (packParam === "vitrine-pro") return "vitrine-pro";
     if (packParam === "sur-mesure") return "sur-mesure";
     if (packParam === "maintenance") return "maintenance";
-    return "";
+    return initialProject;
   });
   const [withMaintenance, setWithMaintenance] = useState<boolean | null>(null);
   const [timeline, setTimeline] = useState("");
   const [formData, setFormData] = useState(() => ({
     name: "", email: "", address: "",
-    message: packParam === "maintenance" ? getInitialMessage("maintenance", null, "") : "",
+    message: packParam === "maintenance"
+      ? getInitialMessage("maintenance", null, "")
+      : initialProject
+        ? getInitialMessage(initialProject, null, "")
+        : "",
     privacyAcknowledged: false,
     companyWebsite: "",
   }));
@@ -207,7 +228,8 @@ export default function DevisSimulator() {
 
   function next() {
     setDir(1);
-    if ((step === 0 && selectedPack === "maintenance") || step === 2) {
+    const customProject = selectedPack === "application-web" || selectedPack === "automation";
+    if ((step === 0 && (selectedPack === "maintenance" || customProject)) || step === 2) {
       setFormData((f) => ({ ...f, message: getInitialMessage(selectedPack, withMaintenance, timeline) }));
       setStep(3);
     } else setStep((s) => s + 1);
@@ -285,6 +307,10 @@ export default function DevisSimulator() {
   }
 
   const quote = isDone ? getQuote(selectedPack) : null;
+  const isCustomQuote = quote?.plan === "application-web" || quote?.plan === "automation";
+  const hasWebsiteOffer = quote !== null && (
+    quote.plan === "starter" || quote.plan === "vitrine-pro" || quote.plan === "sur-mesure"
+  );
 
   return (
     <div className="min-h-screen pt-24 pb-20 px-6">
@@ -325,25 +351,30 @@ export default function DevisSimulator() {
           {!isDone && (
             <motion.div key={step} custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
 
-              {/* Step 0 — Choix du pack */}
+              {/* Step 0 — Choix du type de projet */}
               {step === 0 && (
-                <div className="space-y-4">
-                  <h2 className="text-xl font-semibold text-foreground mb-6">Quel pack vous correspond ?</h2>
-                  {packOptions.map(({ id, icon: Icon, label, sublabel, price }) => (
-                    <OptionCard key={id} selected={selectedPack === id} onClick={() => setSelectedPack(id)}>
-                      <div className="flex items-center gap-4">
-                        <div className={`p-3 rounded-xl shrink-0 ${selectedPack === id ? "bg-accent/20" : "bg-black/5 dark:bg-white/5"}`}>
-                          <Icon size={22} className={selectedPack === id ? "text-accent" : "text-muted"} />
-                        </div>
-                        <div className="flex-1">
-                          <p className="font-semibold text-foreground">{label}</p>
-                          <p className="text-muted text-sm">{sublabel}</p>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <p className={`text-sm font-bold ${selectedPack === id ? "text-accent" : "text-muted"}`}>{price}</p>
-                        </div>
-                      </div>
-                    </OptionCard>
+                <div className="space-y-7">
+                  <h2 className="text-xl font-semibold text-foreground">Quel type de projet souhaitez-vous réaliser ?</h2>
+                  {projectGroups.map((group) => (
+                    <section key={group.title} aria-label={group.title} className="space-y-3">
+                      <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{group.title}</h3>
+                      {group.options.map(({ id, icon: Icon, label, sublabel, price }) => (
+                        <OptionCard key={id} selected={selectedPack === id} onClick={() => setSelectedPack(id)}>
+                          <div className="flex items-center gap-4">
+                            <div className={`p-3 rounded-xl shrink-0 ${selectedPack === id ? "bg-accent/20" : "bg-black/5 dark:bg-white/5"}`}>
+                              <Icon size={22} className={selectedPack === id ? "text-accent" : "text-muted"} aria-hidden="true" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="font-semibold text-foreground">{label}</p>
+                              <p className="text-muted text-sm">{sublabel}</p>
+                            </div>
+                            <div className="text-right shrink-0">
+                              <p className={`text-sm font-bold ${selectedPack === id ? "text-accent" : "text-muted"}`}>{price}</p>
+                            </div>
+                          </div>
+                        </OptionCard>
+                      ))}
+                    </section>
                   ))}
                 </div>
               )}
@@ -413,7 +444,7 @@ export default function DevisSimulator() {
               {step === 2 && (
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold text-foreground mb-2">Quelle est votre préférence de planning ?</h2>
-                  <p className="text-muted text-sm mb-3">À titre indicatif : Starter, 7 jours ouvrés ; Vitrine Pro, 2 à 3 semaines ; sur-mesure, généralement 4 à 8 semaines.</p>
+                  <p className="text-muted text-sm mb-3">À titre indicatif : Starter, 7 jours ouvrés ; Vitrine Pro, 2 à 3 semaines ; site web sur-mesure, généralement 4 à 8 semaines.</p>
                   <p className="text-muted text-sm mb-6">Votre choix est une préférence, pas une garantie de livraison. Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.</p>
                   {timelines.map(({ id, icon: Icon, label, desc }) => (
                     <OptionCard key={id} selected={timeline === id} onClick={() => setTimeline(id)}>
@@ -452,8 +483,8 @@ export default function DevisSimulator() {
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-4">
                   <Sparkles size={30} className="text-accent" />
                 </div>
-                <h2 className="text-2xl font-bold text-foreground">Votre estimation</h2>
-                <p className="text-muted text-sm mt-2">Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement.</p>
+                <h2 className="text-2xl font-bold text-foreground">{isCustomQuote ? "Votre demande de devis personnalisé" : "Votre estimation"}</h2>
+                <p className="text-muted text-sm mt-2">{isCustomQuote ? "Décrivez votre besoin pour recevoir une étude et un devis personnalisé, gratuits et sans engagement." : "Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement."}</p>
               </div>
 
               {/* Price */}
@@ -463,7 +494,7 @@ export default function DevisSimulator() {
                   : "border-accent/50 bg-accent/[0.06] shadow-glow"
               }`}>
                 <div className={`font-bold text-foreground mb-2 ${
-                  quote.plan === "sur-mesure"
+                  isCustomQuote || quote.plan === "sur-mesure"
                     ? "text-4xl"
                     : quote.plan === "maintenance"
                       ? "text-4xl sm:text-6xl"
@@ -472,7 +503,7 @@ export default function DevisSimulator() {
                   {quote.price}
                 </div>
                 <div className="text-accent font-semibold text-sm mt-2">
-                  {quote.plan === "maintenance" ? quote.planLabel : `Pack ${quote.planLabel}`}
+                  {quote.plan === "maintenance" ? quote.planLabel : isCustomQuote ? quote.planLabel : `Pack ${quote.planLabel}`}
                 </div>
                 {withMaintenance && quote.plan !== "maintenance" && (
                   <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
@@ -480,7 +511,7 @@ export default function DevisSimulator() {
                     <span className="text-accent text-xs font-medium">+ Maintenance Sérénité 59 €/mois</span>
                   </div>
                 )}
-                {quote.plan !== "maintenance" && (
+                {hasWebsiteOffer && (
                   <div className="text-muted text-xs mt-2">
                     Préférence de planning : {timelines.find((t) => t.id === timeline)?.label}
                   </div>
@@ -492,7 +523,7 @@ export default function DevisSimulator() {
 
               {/* Included features */}
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
-                <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-4">Ce qui est inclus</p>
+                <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-4">{isCustomQuote ? "Périmètre à étudier" : "Ce qui est inclus"}</p>
                 <ul className="space-y-2.5">
                   {packFeatures[quote.plan].map((feature) => (
                     <li key={feature} className="flex items-center gap-3 text-sm text-foreground">
@@ -537,7 +568,7 @@ export default function DevisSimulator() {
                 <div className="flex justify-between text-sm">
                   <span className="text-muted">Pack</span>
                   <span className="text-foreground font-medium">
-                    {quote.plan === "maintenance" ? quote.planLabel : `Pack ${quote.planLabel}`}
+                    {quote.plan === "maintenance" ? quote.planLabel : isCustomQuote ? quote.planLabel : `Pack ${quote.planLabel}`}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
@@ -550,7 +581,7 @@ export default function DevisSimulator() {
                     <span className="text-accent font-medium">59 €/mois</span>
                   </div>
                 )}
-                {quote.plan !== "maintenance" && (
+                {hasWebsiteOffer && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted">Préférence de planning</span>
                     <span className="text-foreground font-medium">
@@ -580,6 +611,10 @@ export default function DevisSimulator() {
                       <span className="text-foreground font-medium">À tout moment</span>
                     </div>
                   </>
+                ) : isCustomQuote ? (
+                  <p className="text-sm text-muted leading-relaxed">
+                    Les modalités de paiement seront précisées dans le devis personnalisé.
+                  </p>
                 ) : (
                   <>
                     <div className="flex justify-between text-sm">
@@ -806,7 +841,11 @@ export default function DevisSimulator() {
               disabled={!canContinue[step]}
               className="flex items-center gap-1.5 bg-accent text-white px-6 py-3 rounded-xl font-semibold text-sm shadow-glow hover:bg-accent/90 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200"
             >
-              {step === 2 || (step === 0 && selectedPack === "maintenance") ? "Voir l'estimation" : "Continuer"}
+              {step === 2 || (step === 0 && (selectedPack === "maintenance" || selectedPack === "application-web" || selectedPack === "automation"))
+                ? selectedPack === "application-web" || selectedPack === "automation"
+                  ? "Demander un devis personnalisé"
+                  : "Voir l'estimation"
+                : "Continuer"}
               <ChevronRight size={17} />
             </button>
           </div>

@@ -72,21 +72,39 @@ const PACK_DATA: Record<string, {
     delay: "Délai indicatif : 2 à 3 semaines.",
   },
   "sur-mesure": {
-    title: "Développement sur mesure — Application web",
+    title: "Création ou refonte de site web sur mesure",
     features: [
-      "Application web, SaaS ou outil interne",
-      "Authentification",
-      "Base de données et API",
-      "Paiement en ligne",
-      "Intégrations IA",
-      "Dashboard",
-      "Support technique de 3 mois",
-      "Fonctionnalités définies selon le projet et le devis accepté",
+      "Périmètre du site défini selon le projet",
+      "Design responsive",
+      "Optimisation technique et référencement adaptés au projet",
+      "Fonctionnalités précisées dans le devis accepté",
     ],
     price: null,
     display: "À partir de 2 000,00",
     unit: "€",
     delay: "Délai indicatif : généralement 4 à 8 semaines.",
+  },
+  "application-web": {
+    title: "Projet d’application web ou SaaS",
+    features: [
+      "Développement sur mesure après étude du projet",
+      "Périmètre et fonctionnalités définis dans le devis personnalisé",
+    ],
+    price: null,
+    display: "Devis personnalisé",
+    unit: "",
+    delay: "",
+  },
+  automation: {
+    title: "Projet d’automatisation ou d’intégration IA",
+    features: [
+      "Périmètre défini après étude du besoin et des processus concernés",
+      "Fonctionnalités précisées dans le devis personnalisé",
+    ],
+    price: null,
+    display: "Devis personnalisé",
+    unit: "",
+    delay: "",
   },
   maintenance: {
     title: 'Abonnement maintenance "Sérénité"',
@@ -331,10 +349,13 @@ export function DevisRecapPDF({
 }: DevisRecapProps) {
   const pack = PACK_DATA[packId] ?? PACK_DATA["sur-mesure"];
   const isMaintenance = packId === "maintenance";
+  const isCustomProject = packId === "application-web" || packId === "automation";
   const hasAddon = withMaintenance && !isMaintenance;
 
   let totalAmount = "";
-  if (packId === "sur-mesure") {
+  if (isCustomProject) {
+    totalAmount = "Devis personnalisé";
+  } else if (packId === "sur-mesure") {
     totalAmount = "À partir de 2 000,00 €";
   } else if (!isMaintenance) {
     const base = pack.price ?? 0;
@@ -344,7 +365,9 @@ export function DevisRecapPDF({
 
   const paymentConditions = isMaintenance
     ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
-    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
+    : isCustomProject
+      ? "Les modalités de paiement seront précisées dans le devis personnalisé."
+      : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document
@@ -423,7 +446,7 @@ export function DevisRecapPDF({
             </View>
             <View>
               <Text style={s.tablePrice}>{pack.display}</Text>
-              <Text style={s.tablePriceUnit}>{pack.unit}</Text>
+              {pack.unit ? <Text style={s.tablePriceUnit}>{pack.unit}</Text> : null}
             </View>
           </View>
 
@@ -455,7 +478,7 @@ export function DevisRecapPDF({
               </View>
             ) : (
               <View style={s.grandTotalRow}>
-                <Text style={s.grandTotalKey}>{hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
+                <Text style={s.grandTotalKey}>{isCustomProject ? "DEVIS PERSONNALISÉ" : hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
                 <Text style={s.grandTotalVal}>{totalAmount}</Text>
               </View>
             )}
@@ -472,7 +495,7 @@ export function DevisRecapPDF({
             </View>
             <View style={s.conditionBox}>
               <Text style={s.conditionTitle}>DÉLAI DE RÉALISATION ESTIMÉ</Text>
-              <Text style={s.conditionText}>{pack.delay}</Text>
+              <Text style={s.conditionText}>{pack.delay || "Calendrier défini après étude du projet."}</Text>
               {!isMaintenance ? (
                 <Text style={[s.conditionText, { marginTop: 4, fontFamily: "Helvetica-Oblique", color: C.inkLight }]}>
                   Le délai définitif sera confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.

@@ -6,7 +6,7 @@ import { ExternalLink, MapPin } from "lucide-react";
 export const metadata: Metadata = {
   title: "À propos — Grégoire Pelizzardi",
   description:
-    "Grégoire Pelizzardi conçoit à Bordeaux des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
+    "Grégoire Pelizzardi conçoit à Bordeaux des sites web professionnels, des applications web et SaaS sur mesure et des solutions d’automatisation et d’intégration IA.",
   keywords: [
     "développeur freelance Bordeaux",
     "Grégoire Pelizzardi",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "À propos — Grégoire Pelizzardi | GregoDev à Bordeaux",
     description:
-      "Basé à Bordeaux, je conçois des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
+      "Basé à Bordeaux, je conçois des sites web professionnels, des applications web et SaaS sur mesure et des solutions d’automatisation et d’intégration IA.",
     url: "https://www.gregodev.com/about",
     type: "profile",
     siteName: "GregoDev",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "À propos — Grégoire Pelizzardi | GregoDev à Bordeaux",
-    description: "Basé à Bordeaux, je conçois des outils digitaux sur mesure pour les organisations de toutes tailles et de tous secteurs, en France et à l’international.",
+    description: "Basé à Bordeaux, je conçois des sites web professionnels, des applications web et SaaS sur mesure et des solutions d’automatisation et d’intégration IA.",
     images: ["/og-image.png"],
   },
 };
@@ -79,8 +79,9 @@ export default function AboutPage() {
             <p>
               J&apos;ai créé GREGODEV pour accompagner les organisations de toutes tailles et de
               tous secteurs : indépendants et entrepreneurs, TPE, PME, ETI, grandes entreprises,
-              associations, institutions et organismes publics. Depuis Bordeaux, je conçois des
-              outils digitaux qui travaillent pour eux, en France comme à l&apos;international.
+              associations, institutions et organismes publics. Je réalise des sites web
+              professionnels, des applications web et SaaS sur mesure, et des projets
+              d&apos;automatisation ou d&apos;intégration IA, en France comme à l&apos;international.
             </p>
           </div>
 
@@ -121,8 +122,8 @@ export default function AboutPage() {
                   />
                 </div>
                 <p className="text-muted text-sm leading-relaxed">
-                  PWA anti-gaspi alimentaire propulsée par l&apos;IA. Scannez votre frigo,
-                  obtenez des recettes personnalisées, réduisez le gaspillage.
+                  Projet applicatif personnel consacré à la gestion des ingrédients et aux
+                  suggestions de recettes, conçu pour un usage mobile.
                 </p>
                 <span className="inline-block mt-3 text-xs text-accent font-medium">
                   monfrigomalin.fr →

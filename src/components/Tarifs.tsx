@@ -225,35 +225,6 @@ export default function Tarifs() {
             </div>
           </motion.section>
 
-          <motion.section variants={fadeInUp} className="mt-16" aria-labelledby="accompaniment-title">
-            <div className="card-border rounded-2xl p-6 md:p-8 bg-black/[0.03] dark:bg-white/[0.02]">
-              <div className="max-w-3xl">
-                <h3 id="accompaniment-title" className="text-2xl font-bold text-foreground">Créer soi-même ou se faire accompagner ?</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Des outils comme Lovable permettent de créer soi-même une application assistée par l&apos;IA. GregoDev propose une prestation professionnelle qui prend en charge les étapes du projet, en lien avec vos besoins.
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Vous déléguez les étapes techniques et bénéficiez d&apos;un accompagnement, sans avoir à maîtriser vous-même les outils. Cela vous permet de consacrer votre temps à votre activité.
-                </p>
-              </div>
-              <ul className="mt-6 grid grid-cols-1 gap-3 text-sm leading-relaxed text-muted md:grid-cols-2">
-                {[
-                  "Analyse et cadrage du besoin",
-                  "Conception de la solution",
-                  "Développement et personnalisation",
-                  "Intégration des services et API nécessaires",
-                  "Tests et corrections",
-                  "Livraison d’une solution adaptée au projet",
-                ].map((step) => (
-                  <li key={step} className="flex items-start gap-3">
-                    <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.section>
-
           <motion.section variants={fadeInUp} className="mt-16" aria-labelledby="maintenance-title">
             <div className="card-border rounded-2xl p-8 bg-black/[0.03] dark:bg-white/[0.02] md:flex md:items-start md:justify-between md:gap-8">
               <div className="max-w-2xl">

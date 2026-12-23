@@ -32,8 +32,20 @@ const faqs = [
     a: "Un site web présente principalement une activité, une offre ou des informations. Une application web propose des usages interactifs, par exemple des comptes utilisateurs, un espace client ou des outils de gestion. Un SaaS est une application accessible en ligne comme un service ; son périmètre est défini projet par projet.",
   },
   {
+    q: "Quel est le tarif d’une application web ou SaaS ?",
+    a: "Les projets d’application web et SaaS démarrent à partir de 2 500 €. Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé après étude.",
+  },
+  {
+    q: "Quel est le tarif d’une automatisation ou d’une intégration IA ?",
+    a: "Les projets d’automatisation et d’intégration IA démarrent à partir de 900 €. Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé après étude.",
+  },
+  {
     q: "Comment demander un devis pour une application ou une automatisation ?",
-    a: "Présentez votre besoin, vos utilisateurs et les outils ou processus concernés dans le simulateur. Les projets d’application web/SaaS et d’automatisation ou d’intégration IA sont étudiés individuellement et font l’objet d’un devis personnalisé, sans forfait ni délai prédéfini.",
+    a: "Présentez votre besoin, vos utilisateurs et les outils ou processus concernés dans le simulateur. Chaque projet est étudié selon son périmètre ; le devis personnalisé est gratuit et sans engagement.",
+  },
+  {
+    q: "Quelle différence entre utiliser Lovable soi-même et confier son projet à GregoDev ?",
+    a: "Des outils comme Lovable permettent de créer soi-même une application assistée par IA. Avec GregoDev, vous êtes accompagné pour l’analyse et le cadrage du besoin, la conception, le développement et la personnalisation, les intégrations nécessaires, les tests et corrections, puis la livraison d’une solution adaptée au projet. Vous déléguez les étapes techniques sans avoir à maîtriser vous-même les outils, et pouvez consacrer votre temps à votre activité.",
   },
   {
     q: "Quels projets d’automatisation et d’intégration IA sont possibles ?",

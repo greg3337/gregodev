@@ -72,6 +72,8 @@ const customServices = [
     icon: Layers,
     title: "Applications web et SaaS",
     description: "Développement sur mesure selon le besoin et le périmètre de votre projet.",
+    price: "À partir de 2 500 €",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
     examples: [
       "Plateformes web et applications avec comptes utilisateurs",
       "Espaces clients et tableaux de bord",
@@ -83,6 +85,8 @@ const customServices = [
     icon: Cpu,
     title: "Automatisation et intégration IA",
     description: "Des prestations définies à partir de vos processus et des outils que vous utilisez.",
+    price: "À partir de 900 €",
+    priceDetails: "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé.",
     examples: [
       "Automatisation de processus métier",
       "Intégrations entre applications",
@@ -127,7 +131,7 @@ export default function Tarifs() {
               Tarifs et prestations
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Les sites web ont des offres définies. Les applications et automatisations font l&apos;objet d&apos;une étude et d&apos;un devis personnalisé.
+              Les offres de sites web sont affichées ci-dessous. Les applications et les automatisations ont un tarif de départ ; leur prix définitif est établi selon le périmètre du projet.
             </p>
           </motion.div>
 
@@ -200,6 +204,8 @@ export default function Tarifs() {
                       <div>
                         <h4 className="text-foreground font-bold text-xl">{service.title}</h4>
                         <p className="text-muted text-sm mt-2 leading-relaxed">{service.description}</p>
+                        <p className="mt-4 text-xl font-bold text-foreground">{service.price}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">{service.priceDetails}</p>
                       </div>
                     </div>
                     <ul className="mt-5 flex flex-col gap-2 text-sm text-muted leading-relaxed">
@@ -216,6 +222,35 @@ export default function Tarifs() {
                   </motion.article>
                 );
               })}
+            </div>
+          </motion.section>
+
+          <motion.section variants={fadeInUp} className="mt-16" aria-labelledby="accompaniment-title">
+            <div className="card-border rounded-2xl p-6 md:p-8 bg-black/[0.03] dark:bg-white/[0.02]">
+              <div className="max-w-3xl">
+                <h3 id="accompaniment-title" className="text-2xl font-bold text-foreground">Créer soi-même ou se faire accompagner ?</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  Des outils comme Lovable permettent de créer soi-même une application assistée par l&apos;IA. GregoDev propose une prestation professionnelle qui prend en charge les étapes du projet, en lien avec vos besoins.
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  Vous déléguez les étapes techniques et bénéficiez d&apos;un accompagnement, sans avoir à maîtriser vous-même les outils. Cela vous permet de consacrer votre temps à votre activité.
+                </p>
+              </div>
+              <ul className="mt-6 grid grid-cols-1 gap-3 text-sm leading-relaxed text-muted md:grid-cols-2">
+                {[
+                  "Analyse et cadrage du besoin",
+                  "Conception de la solution",
+                  "Développement et personnalisation",
+                  "Intégration des services et API nécessaires",
+                  "Tests et corrections",
+                  "Livraison d’une solution adaptée au projet",
+                ].map((step) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <Check size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </motion.section>
 

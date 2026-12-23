@@ -110,12 +110,15 @@ export default function CGV() {
           <ul className="mb-4 ml-1 space-y-2">
             <Li><strong>Starter — 490 € :</strong> site vitrine de 1 à 3 pages, design responsive, SEO de base, formulaire de contact et mise en ligne.</Li>
             <Li><strong>Vitrine Pro — 1 500 € :</strong> site vitrine de 5 à 8 pages, design responsive et animations, SEO avancé, formulaire de contact avancé, Google Analytics, blog et articles dont le nombre, la rédaction et l’intégration sont fixés au devis, et mise en ligne.</Li>
-            <Li><strong>Sur-mesure — à partir de 2 000 € :</strong> application web, SaaS ou outil interne. Les fonctionnalités, dont celles éventuellement relatives à l’authentification, aux données, aux API, au paiement, aux intégrations ou à un tableau de bord, sont définies au devis accepté.</Li>
+            <Li><strong>Site web sur mesure — à partir de 2 000 € :</strong> création ou refonte d’un site web selon le périmètre défini au devis accepté.</Li>
+            <Li><strong>Application web et SaaS — à partir de 2 500 € :</strong> le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre du projet. Les projets plus importants sont précisés dans un devis personnalisé.</Li>
+            <Li><strong>Automatisation et intégration IA — à partir de 900 € :</strong> le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants sont précisés dans un devis personnalisé.</Li>
             <Li><strong>Maintenance Sérénité — 59 €/mois :</strong> prestations et limites décrites à l’article 11.</Li>
           </ul>
           <P>
-            Ces montants sont les montants annoncés au Client au titre des offres décrites, sous
-            réserve du périmètre définitif indiqué dans le devis. Sous réserve de l’éligibilité
+            Les montants présentés comme des prix de départ sont indicatifs : le prix définitif est
+            établi selon le périmètre de la prestation et précisé dans le devis accepté. Les tarifs
+            des offres de sites web sont ceux indiqués ci-dessus. Sous réserve de l’éligibilité
             effective de l’activité, la TVA n’est pas applicable conformément à l’article 293 B du
             Code général des impôts; cette mention figure sur le devis et la facture tant que les
             conditions légales demeurent réunies.

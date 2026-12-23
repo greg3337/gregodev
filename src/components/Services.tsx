@@ -11,6 +11,8 @@ const services = [
     icon: Monitor,
     title: "Création et refonte de sites web",
     description: "Des sites professionnels conçus pour présenter votre activité, avec une interface adaptée aux mobiles et aux ordinateurs.",
+    price: "Offres à partir de 490 €",
+    priceDetails: "Starter : 490 € · Vitrine Pro : 1 500 € · site web sur mesure : à partir de 2 000 €.",
     features: [
       "Sites vitrines professionnels",
       "Refonte de sites existants",
@@ -24,6 +26,8 @@ const services = [
     icon: Layers,
     title: "Applications web et SaaS",
     description: "Des applications et outils numériques développés sur mesure, selon le périmètre défini avec vous.",
+    price: "À partir de 2 500 €",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
     features: [
       "Applications personnalisées et espaces clients",
       "Tableaux de bord et outils de gestion",
@@ -38,6 +42,8 @@ const services = [
     icon: Cpu,
     title: "Automatisation et intégration IA",
     description: "Des intégrations et automatisations définies à partir de vos outils et de vos processus métier.",
+    price: "À partir de 900 €",
+    priceDetails: "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé.",
     features: [
       "Automatisation de tâches répétitives et de processus métier",
       "Connexion entre différents outils et services",
@@ -95,6 +101,8 @@ export default function Services() {
                       <p className="text-muted text-sm mt-2 leading-relaxed">
                         {service.description}
                       </p>
+                      <p className="text-foreground text-sm font-semibold mt-4">{service.price}</p>
+                      <p className="text-muted text-xs mt-1 leading-relaxed">{service.priceDetails}</p>
                     </div>
                   </div>
                   <ul className="mt-5 flex flex-col gap-2 text-sm text-muted leading-relaxed">

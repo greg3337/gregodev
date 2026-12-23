@@ -23,13 +23,13 @@ const projectGroups = [
   {
     title: "Application web / SaaS",
     options: [
-      { id: "application-web", icon: Layers, label: "Application web ou SaaS", sublabel: "Plateforme, comptes utilisateurs, espace client ou outil de gestion", price: "Devis personnalisé" },
+      { id: "application-web", icon: Layers, label: "Application web ou SaaS", sublabel: "Tarif définitif selon les fonctionnalités, la complexité, les intégrations et le périmètre", price: "À partir de 2 500 €" },
     ],
   },
   {
     title: "Automatisation / intégration IA",
     options: [
-      { id: "automation", icon: Cpu, label: "Automatisation et intégration IA", sublabel: "Automatisation de processus, intégrations ou fonctionnalités IA", price: "Devis personnalisé" },
+      { id: "automation", icon: Cpu, label: "Automatisation et intégration IA", sublabel: "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin", price: "À partir de 900 €" },
     ],
   },
   {
@@ -76,14 +76,14 @@ const packFeatures = {
     "Fonctionnalités précisées dans le devis accepté",
   ],
   "application-web": [
-    "Application web ou SaaS développée sur mesure",
-    "Périmètre et fonctionnalités définis après étude du projet",
-    "Devis personnalisé, sans forfait prédéfini",
+    "À partir de 2 500 €",
+    "Tarif définitif selon les fonctionnalités, la complexité, les intégrations et le périmètre",
+    "Périmètre défini après étude ; les projets plus importants font l’objet d’un devis personnalisé",
   ],
   automation: [
-    "Automatisation de processus et intégration entre outils selon le besoin",
-    "Intégration IA ou fonctionnalités intelligentes adaptées au projet",
-    "Périmètre défini après étude et devis personnalisé",
+    "À partir de 900 €",
+    "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin",
+    "Périmètre défini après étude ; les projets plus importants font l’objet d’un devis personnalisé",
   ],
   maintenance: [
     MAINTENANCE_HOSTING,
@@ -100,8 +100,8 @@ type Plan = keyof typeof packFeatures;
 function getQuote(plan: string): { plan: Plan; price: string; planLabel: string } {
   if (plan === "starter") return { plan: "starter", price: "490 €", planLabel: "Starter" };
   if (plan === "vitrine-pro") return { plan: "vitrine-pro", price: "1 500 €", planLabel: "Vitrine Pro" };
-  if (plan === "application-web") return { plan: "application-web", price: "Devis personnalisé", planLabel: "Application web / SaaS" };
-  if (plan === "automation") return { plan: "automation", price: "Devis personnalisé", planLabel: "Automatisation / intégration IA" };
+  if (plan === "application-web") return { plan: "application-web", price: "À partir de 2 500 €", planLabel: "Application web / SaaS" };
+  if (plan === "automation") return { plan: "automation", price: "À partir de 900 €", planLabel: "Automatisation / intégration IA" };
   if (plan === "maintenance") return { plan: "maintenance", price: "59 €/mois", planLabel: 'Maintenance "Sérénité"' };
   return { plan: "sur-mesure", price: "À partir de 2 000 €", planLabel: "Site web sur-mesure" };
 }
@@ -112,7 +112,10 @@ function getInitialMessage(plan: string, withMaintenance: boolean | null, timeli
   }
   const q = getQuote(plan);
   if (plan === "application-web" || plan === "automation") {
-    return `Projet : ${q.planLabel}\n\nBonjour, je souhaite échanger au sujet de ce projet et recevoir un devis personnalisé.`;
+    const priceFactors = plan === "application-web"
+      ? "les fonctionnalités, la complexité, les intégrations et le périmètre"
+      : "le nombre d’automatisations, les outils à connecter et la complexité du besoin";
+    return `Projet : ${q.planLabel}\nRepère tarifaire : ${q.price} (prix de départ indicatif). Tarif définitif selon ${priceFactors}; les projets plus importants font l’objet d’un devis personnalisé.\n\nBonjour, je souhaite échanger au sujet de ce projet et recevoir un devis personnalisé.`;
   }
   const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
   const maintenanceLine = withMaintenance ? "\n+ Maintenance Sérénité : 59 €/mois" : "";
@@ -224,6 +227,12 @@ export default function DevisSimulator() {
 
   function scrollToStepStart() {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function selectPack(plan: string) {
+    setSelectedPack(plan);
+    setWithMaintenance(null);
+    setTimeline("");
   }
 
   function next() {
@@ -359,7 +368,7 @@ export default function DevisSimulator() {
                     <section key={group.title} aria-label={group.title} className="space-y-3">
                       <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{group.title}</h3>
                       {group.options.map(({ id, icon: Icon, label, sublabel, price }) => (
-                        <OptionCard key={id} selected={selectedPack === id} onClick={() => setSelectedPack(id)}>
+                        <OptionCard key={id} selected={selectedPack === id} onClick={() => selectPack(id)}>
                           <div className="flex items-center gap-4">
                             <div className={`p-3 rounded-xl shrink-0 ${selectedPack === id ? "bg-accent/20" : "bg-black/5 dark:bg-white/5"}`}>
                               <Icon size={22} className={selectedPack === id ? "text-accent" : "text-muted"} aria-hidden="true" />
@@ -484,7 +493,7 @@ export default function DevisSimulator() {
                   <Sparkles size={30} className="text-accent" />
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">{isCustomQuote ? "Votre demande de devis personnalisé" : "Votre estimation"}</h2>
-                <p className="text-muted text-sm mt-2">{isCustomQuote ? "Décrivez votre besoin pour recevoir une étude et un devis personnalisé, gratuits et sans engagement." : "Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement."}</p>
+                <p className="text-muted text-sm mt-2">{isCustomQuote ? "Le prix affiché est un repère de départ. Le tarif définitif est établi selon le périmètre dans un devis personnalisé, gratuit et sans engagement." : "Cette estimation est indicative. Le devis personnalisé qui précise le périmètre et le prix est gratuit et sans engagement."}</p>
               </div>
 
               {/* Price */}
@@ -520,6 +529,13 @@ export default function DevisSimulator() {
                   <div className="text-muted text-xs mt-1.5">Abonnement mensuel · sans engagement</div>
                 )}
               </div>
+              {isCustomQuote && (
+                <p className="-mt-3 text-center text-xs leading-relaxed text-muted">
+                  {quote.plan === "application-web"
+                    ? "Le tarif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé."
+                    : "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé."}
+                </p>
+              )}
 
               {/* Included features */}
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">

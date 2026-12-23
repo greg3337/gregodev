@@ -87,23 +87,25 @@ const PACK_DATA: Record<string, {
   "application-web": {
     title: "Projet d’application web ou SaaS",
     features: [
-      "Développement sur mesure après étude du projet",
-      "Périmètre et fonctionnalités définis dans le devis personnalisé",
+      "À partir de 2 500 €",
+      "Tarif définitif selon les fonctionnalités, la complexité, les intégrations et le périmètre du projet",
+      "Les projets plus importants font l’objet d’un devis personnalisé",
     ],
     price: null,
-    display: "Devis personnalisé",
-    unit: "",
+    display: "À partir de 2 500,00",
+    unit: "€",
     delay: "",
   },
   automation: {
     title: "Projet d’automatisation ou d’intégration IA",
     features: [
-      "Périmètre défini après étude du besoin et des processus concernés",
-      "Fonctionnalités précisées dans le devis personnalisé",
+      "À partir de 900 €",
+      "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin",
+      "Les projets plus importants font l’objet d’un devis personnalisé",
     ],
     price: null,
-    display: "Devis personnalisé",
-    unit: "",
+    display: "À partir de 900,00",
+    unit: "€",
     delay: "",
   },
   maintenance: {
@@ -354,7 +356,7 @@ export function DevisRecapPDF({
 
   let totalAmount = "";
   if (isCustomProject) {
-    totalAmount = "Devis personnalisé";
+    totalAmount = `${pack.display} ${pack.unit}`.trim();
   } else if (packId === "sur-mesure") {
     totalAmount = "À partir de 2 000,00 €";
   } else if (!isMaintenance) {
@@ -478,7 +480,7 @@ export function DevisRecapPDF({
               </View>
             ) : (
               <View style={s.grandTotalRow}>
-                <Text style={s.grandTotalKey}>{isCustomProject ? "DEVIS PERSONNALISÉ" : hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
+                <Text style={s.grandTotalKey}>{isCustomProject ? "ESTIMATION INDICATIVE" : hasAddon ? "MONTANT ESTIMÉ (HORS MAINTENANCE)" : "MONTANT ESTIMÉ"}</Text>
                 <Text style={s.grandTotalVal}>{totalAmount}</Text>
               </View>
             )}

@@ -67,7 +67,7 @@ export default function FAQ() {
           <motion.div variants={fadeInUp} className="text-center mb-14">
             <span className="text-accent text-sm font-semibold uppercase tracking-widest">FAQ</span>
             <h2 className="text-3xl md:text-5xl font-bold mt-2 text-foreground">Questions fréquentes</h2>
-            <p className="text-muted mt-4 text-lg">Tout ce que vous voulez savoir avant de se lancer.</p>
+            <p className="text-muted mt-4 text-lg">Tout ce que vous voulez savoir avant de vous lancer.</p>
           </motion.div>
 
           <div className="space-y-3">

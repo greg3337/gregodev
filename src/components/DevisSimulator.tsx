@@ -463,7 +463,11 @@ export default function DevisSimulator() {
                   : "border-accent/50 bg-accent/[0.06] shadow-glow"
               }`}>
                 <div className={`font-bold text-foreground mb-2 ${
-                  quote.plan === "sur-mesure" ? "text-4xl" : "text-6xl"
+                  quote.plan === "sur-mesure"
+                    ? "text-4xl"
+                    : quote.plan === "maintenance"
+                      ? "text-4xl sm:text-6xl"
+                      : "text-6xl"
                 }`}>
                   {quote.price}
                 </div>

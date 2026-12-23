@@ -406,11 +406,15 @@ export default function Contact() {
                     noValidate
                   >
                     {/* Name + Email */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="flex flex-col gap-1">
+                        <label htmlFor="contact-name" className="sr-only">Votre nom</label>
                         <input
+                          id="contact-name"
                           type="text"
                           name="name"
+                          aria-invalid={Boolean(touched.name && errors.name)}
+                          aria-describedby={touched.name && errors.name ? "contact-name-error" : undefined}
                           placeholder="Votre nom"
                           required
                           value={form.name}
@@ -419,13 +423,17 @@ export default function Contact() {
                           className={fieldClass("name", form, errors, touched)}
                         />
                         {touched.name && errors.name && (
-                          <p className="text-red-400 text-xs px-1">{errors.name}</p>
+                          <p id="contact-name-error" aria-live="polite" className="text-red-400 text-xs px-1">{errors.name}</p>
                         )}
                       </div>
                       <div className="flex flex-col gap-1">
+                        <label htmlFor="contact-email" className="sr-only">Votre email</label>
                         <input
+                          id="contact-email"
                           type="email"
                           name="email"
+                          aria-invalid={Boolean(touched.email && errors.email)}
+                          aria-describedby={touched.email && errors.email ? "contact-email-error" : undefined}
                           placeholder="Votre email"
                           required
                           value={form.email}
@@ -434,7 +442,7 @@ export default function Contact() {
                           className={fieldClass("email", form, errors, touched)}
                         />
                         {touched.email && errors.email && (
-                          <p className="text-red-400 text-xs px-1">{errors.email}</p>
+                          <p id="contact-email-error" aria-live="polite" className="text-red-400 text-xs px-1">{errors.email}</p>
                         )}
                       </div>
                     </div>
@@ -462,7 +470,9 @@ export default function Contact() {
                     </div>
 
                     {/* Sujet */}
+                    <label htmlFor="contact-subject" className="sr-only">Sujet</label>
                     <input
+                      id="contact-subject"
                       type="text"
                       name="subject"
                       placeholder="Sujet"
@@ -474,8 +484,12 @@ export default function Contact() {
 
                     {/* Message */}
                     <div className="flex flex-col gap-1">
+                      <label htmlFor="contact-message" className="sr-only">Décrivez votre projet</label>
                       <textarea
+                        id="contact-message"
                         name="message"
+                        aria-invalid={Boolean(touched.message && errors.message)}
+                        aria-describedby={touched.message && errors.message ? "contact-message-error" : undefined}
                         placeholder="Décrivez votre projet..."
                         required
                         rows={5}
@@ -485,7 +499,7 @@ export default function Contact() {
                         className={`${fieldClass("message", form, errors, touched)} resize-none`}
                       />
                       {touched.message && errors.message && (
-                        <p className="text-red-400 text-xs px-1">{errors.message}</p>
+                        <p id="contact-message-error" aria-live="polite" className="text-red-400 text-xs px-1">{errors.message}</p>
                       )}
                     </div>
 

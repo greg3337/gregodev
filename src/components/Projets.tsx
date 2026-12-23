@@ -1,58 +1,68 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
+const categories = ["Sites web", "Applications web et SaaS"] as const;
+type ProjectCategory = (typeof categories)[number];
+type ProjectFilter = "Tous les projets" | ProjectCategory;
+
 const projects = [
   {
+    category: "Applications web et SaaS",
     title: "Mon Frigo Malin",
     href: "https://monfrigomalin.fr",
-    tag: "PWA · IA · Anti-gaspi",
+    tag: "Application web · Projet applicatif",
     description:
-      "Application progressive qui utilise l'IA pour suggérer des recettes à partir de vos ingrédients disponibles. Réduit le gaspillage alimentaire et simplifie les courses.",
+      "Projet applicatif personnel consacré à la gestion des ingrédients et aux suggestions de recettes. Mon Frigo Malin illustre le développement d’une expérience numérique pensée pour un usage mobile.",
     tech: ["Next.js", "Gemini AI", "PWA", "Tailwind CSS"],
     flagship: true,
   },
   {
+    category: "Sites web",
     title: "Boulangerie du Quartier",
     href: "https://boulangerie.gregodev.com",
-    tag: "Site Vitrine · HTML/CSS",
+    tag: "Création de site vitrine · HTML/CSS",
     description:
-      "Site vitrine pour une boulangerie locale. Catalogue produits, formulaire de contact, design chaleureux.",
+      "Création d’un site vitrine pour une boulangerie locale, avec présentation de ses produits et formulaire de contact.",
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive"],
     flagship: false,
   },
   {
+    category: "Sites web",
     title: "Nocturne Restaurant",
     href: "https://nocturne-adu6.vercel.app",
-    tag: "Landing Page · Next.js",
+    tag: "Création de site web · Next.js",
     description:
-      "Landing page premium pour un restaurant gastronomique. Design élégant, système de réservation intégré.",
+      "Création d’une page de présentation pour un restaurant gastronomique, avec son système de réservation intégré.",
     tech: ["Next.js", "React", "Tailwind CSS"],
     flagship: false,
   },
   {
+    category: "Sites web",
     title: "Cave & Terroir",
     href: "https://cave-terroir.vercel.app",
-    tag: "E-commerce · Next.js · Épicerie Fine",
+    tag: "Création de site e-commerce · Next.js",
     description:
-      "E-commerce d'épicerie fine bordelaise — vins, fromages et produits du terroir. Design élégant aux tons bordeaux, crème et or.",
+      "Création d’un site e-commerce pour une épicerie fine bordelaise, présentant vins, fromages et produits du terroir.",
     tech: ["Next.js 14", "TypeScript", "Tailwind CSS"],
     flagship: false,
   },
   {
+    category: "Sites web",
     title: "Électricité Moreau",
     href: "https://electricien-chi.vercel.app",
-    tag: "Site Vitrine · Next.js",
-    description: "Site vitrine pour un électricien indépendant certifié RGE à Bordeaux. Services, tarifs, avis clients et formulaire de contact.",
+    tag: "Création de site vitrine · Next.js",
+    description: "Création d’un site vitrine pour un électricien indépendant à Bordeaux, avec présentation de ses services et formulaire de contact.",
     tech: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     flagship: false,
   },
 ];
 
 export default function Projets() {
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Tous les projets");
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.15 });
 
@@ -77,56 +87,102 @@ export default function Projets() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.map((project) => (
-              <motion.div
-                key={project.title}
-                variants={fadeInUp}
-                whileHover={{ y: -4 }}
-                className={`rounded-2xl p-8 flex flex-col ${
-                  project.flagship ? "md:col-span-2" : ""
-                } ${
-                  project.flagship
-                    ? "border border-accent/40 bg-accent/[0.04]"
-                    : "card-border bg-black/[0.03] dark:bg-white/[0.02]"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div>
-                    <h3 className="text-foreground font-bold text-xl">
-                      {project.title}
-                    </h3>
-                    <span className="text-accent text-sm font-medium">
-                      {project.tag}
-                    </span>
-                  </div>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted hover:text-accent-light transition-colors shrink-0 mt-1"
-                    aria-label={`Voir ${project.title}`}
-                  >
-                    <ExternalLink size={18} />
-                  </a>
-                </div>
+          <div
+            className="mb-10 flex flex-wrap justify-center gap-2"
+            role="group"
+            aria-label="Filtrer les réalisations par catégorie"
+          >
+            {(["Tous les projets", ...categories] as const).map((filter) => {
+              const isActive = activeFilter === filter;
 
-                <p className="text-muted text-sm leading-relaxed mb-6 flex-1">
-                  {project.description}
-                </p>
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                    isActive
+                      ? "border-accent bg-accent text-white"
+                      : "border-foreground/15 text-muted hover:border-accent/50 hover:text-foreground"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-muted text-xs px-2.5 py-1 rounded-full"
+          <div className="space-y-12" aria-live="polite">
+            {categories
+              .filter((category) => activeFilter === "Tous les projets" || activeFilter === category)
+              .map((category) => {
+                const categoryProjects = projects.filter(
+                  (project) => project.category === category,
+                );
+
+                return (
+                  <section key={category} aria-labelledby={`projects-${category}`}>
+                    <h3
+                      id={`projects-${category}`}
+                      className="mb-5 text-xl font-semibold text-foreground md:text-2xl"
                     >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+                      {category}
+                    </h3>
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                      {categoryProjects.map((project) => (
+                        <motion.div
+                          key={project.title}
+                          variants={fadeInUp}
+                          whileHover={{ y: -4 }}
+                          className={`flex flex-col rounded-2xl p-6 md:p-8 ${
+                            project.flagship ? "md:col-span-2" : ""
+                          } ${
+                            project.flagship
+                              ? "border border-accent/40 bg-accent/[0.04]"
+                              : "card-border bg-black/[0.03] dark:bg-white/[0.02]"
+                          }`}
+                        >
+                          <div className="mb-4 flex items-start justify-between gap-4">
+                            <div>
+                              <h4 className="text-xl font-bold text-foreground">
+                                {project.title}
+                              </h4>
+                              <span className="text-sm font-medium text-accent">
+                                {project.tag}
+                              </span>
+                            </div>
+                            <a
+                              href={project.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-1 shrink-0 text-muted transition-colors hover:text-accent-light"
+                              aria-label={`Voir ${project.title}`}
+                            >
+                              <ExternalLink size={18} />
+                            </a>
+                          </div>
+
+                          <p className="mb-6 flex-1 text-sm leading-relaxed text-muted">
+                            {project.description}
+                          </p>
+
+                          <div className="flex flex-wrap gap-2">
+                            {project.tech.map((t) => (
+                              <span
+                                key={t}
+                                className="rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-xs text-muted dark:border-white/10 dark:bg-white/5"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
           </div>
         </motion.div>
       </div>

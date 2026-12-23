@@ -57,17 +57,17 @@ export default function Hero() {
 
         <motion.h1
           variants={fadeInUp}
-          className="glow-text text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-foreground mb-6"
+          className="glow-text text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-foreground mb-6 text-balance"
         >
-          Je construis des outils digitaux{" "}
-          <span className="text-accent">qui travaillent pour vous.</span>
+          Sites web, applications et automatisation{"\u00a0"}:{" "}
+          <span className="text-accent">donnons vie à vos projets numériques.</span>
         </motion.h1>
 
         <motion.p
           variants={fadeInUp}
-          className="text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10"
+          className="text-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
         >
-          Sites internet, applications SaaS, outils internes et automatisations IA pour les organisations de toutes tailles et de tous secteurs d’activité.
+          GregoDev conçoit des sites web professionnels, développe des applications web et SaaS sur mesure et automatise vos processus grâce à des solutions adaptées à vos besoins.
         </motion.p>
 
         <motion.div

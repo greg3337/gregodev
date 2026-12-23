@@ -1,38 +1,57 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { Monitor, Layers, Cpu, Sparkles } from "lucide-react";
+import { Monitor, Layers, Cpu } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const services = [
   {
     icon: Monitor,
-    title: "Création et refonte de sites internet",
-    tagline: "Un site qui convertit, pas juste qui informe",
-    description:
-      "Design sur-mesure, référencement travaillé et attention portée aux performances. Un site qui reflète votre image et facilite la prise de contact."
+    title: "Création et refonte de sites web",
+    description: "Des sites professionnels conçus pour présenter votre activité, avec une interface adaptée aux mobiles et aux ordinateurs.",
+    price: "Offres à partir de 490 €",
+    priceDetails: "Starter : 490 € · Vitrine Pro : 1 500 € · site web sur mesure : à partir de 2 000 €.",
+    features: [
+      "Sites vitrines professionnels",
+      "Refonte de sites existants",
+      "Interfaces responsive",
+      "Optimisation technique et référencement",
+    ],
+    href: "/devis?type=website",
+    cta: "Parler de mon site",
   },
   {
     icon: Layers,
     title: "Applications web et SaaS",
-    tagline: "De l'idée au produit en production",
-    description:
-      "Architecture solide, authentification, base de données, tableau de bord — tout ce qu'il faut pour lancer votre produit.",
+    description: "Des applications et outils numériques développés sur mesure, selon le périmètre défini avec vous.",
+    price: "À partir de 2 500 €",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
+    features: [
+      "Applications personnalisées et espaces clients",
+      "Tableaux de bord et outils de gestion",
+      "Authentification, comptes, bases de données et API",
+      "Intégrations de paiements et services externes",
+      "Fonctionnalités métier spécifiques",
+    ],
+    href: "/devis?type=application",
+    cta: "Présenter mon application",
   },
   {
     icon: Cpu,
-    title: "Outils internes et de gestion",
-    tagline: "Automatisez ce qui vous fait perdre du temps",
-    description:
-      "CRM, tableau de bord, outil de gestion spécifique à votre métier. Développé pour s'intégrer à votre flux de travail existant.",
-  },
-  {
-    icon: Sparkles,
     title: "Automatisation et intégration IA",
-    tagline: "Faites travailler l'IA pour votre organisation",
-    description:
-      "Chatbots, traitement de documents, génération de contenu, analyse de données — l'IA au service de votre productivité.",
+    description: "Des intégrations et automatisations définies à partir de vos outils et de vos processus métier.",
+    price: "À partir de 900 €",
+    priceDetails: "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé.",
+    features: [
+      "Automatisation de tâches répétitives et de processus métier",
+      "Connexion entre différents outils et services",
+      "Intégration de solutions d’intelligence artificielle",
+      "Fonctionnalités intelligentes adaptées au projet",
+    ],
+    href: "/devis?type=automation",
+    cta: "Décrire mon besoin",
   },
 ];
 
@@ -57,37 +76,50 @@ export default function Services() {
               Services
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Des solutions numériques sur-mesure pour les organisations de toutes tailles et de tous secteurs.
+              Trois activités complémentaires, adaptées au périmètre de votre projet.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {services.map((service) => {
               const Icon = service.icon;
               return (
-                <motion.div
+                <motion.article
                   key={service.title}
                   variants={fadeInUp}
                   whileHover={{ y: -4 }}
-                  className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]"
+                  className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02] flex flex-col"
                 >
                   <div className="flex items-start gap-4">
                     <div className="rounded-xl bg-accent/10 p-3 shrink-0">
-                      <Icon size={22} className="text-accent" />
+                      <Icon size={22} className="text-accent" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="text-foreground font-semibold text-lg">
                         {service.title}
                       </h3>
-                      <p className="text-muted text-sm mt-0.5 italic">
-                        {service.tagline}
+                      <p className="text-muted text-sm mt-2 leading-relaxed">
+                        {service.description}
                       </p>
+                      <p className="text-foreground text-sm font-semibold mt-4">{service.price}</p>
+                      <p className="text-muted text-xs mt-1 leading-relaxed">{service.priceDetails}</p>
                     </div>
                   </div>
-                  <p className="text-muted text-sm mt-4 leading-relaxed">
-                    {service.description}
-                  </p>
-                </motion.div>
+                  <ul className="mt-5 flex flex-col gap-2 text-sm text-muted leading-relaxed">
+                    {service.features.map((feature) => (
+                      <li key={feature} className="flex gap-2">
+                        <span className="text-accent" aria-hidden="true">·</span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={service.href}
+                    className="mt-6 inline-flex items-center text-sm font-semibold text-accent hover:text-accent-light transition-colors"
+                  >
+                    {service.cta}
+                  </Link>
+                </motion.article>
               );
             })}
           </div>

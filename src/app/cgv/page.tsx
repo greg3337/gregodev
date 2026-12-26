@@ -187,9 +187,7 @@ export default function CGV() {
             solde de 70 % est demandé après la vérification en préproduction et la correction des
             anomalies signalées qui relèvent du périmètre convenu. Le paiement intégral des sommes
             dues au titre du projet est requis avant la mise à disposition des livrables finaux et
-            avant la mise en ligne. Un échéancier spécifique peut être prévu pour un projet
-            Sur-mesure; il doit figurer au devis accepté et être réglé intégralement avant la remise
-            finale des livrables et la mise en ligne.
+            avant la mise en ligne.
           </P>
           <P>
             Le paiement s’effectue par Stripe ou par virement bancaire, selon les modalités figurant

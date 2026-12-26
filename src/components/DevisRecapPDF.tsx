@@ -1,7 +1,7 @@
 // Imported ONLY via dynamic import() inside event handlers — never at module level.
 
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_SUPPORT } from "@/lib/maintenance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -115,7 +115,7 @@ const PACK_DATA: Record<string, {
       "Mises à jour de sécurité mensuelles",
       MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-      "Support prioritaire avec réponse sous 48 heures ouvrées",
+      MAINTENANCE_SUPPORT,
       "Rapport mensuel d'activité",
     ],
     price: 59,
@@ -132,7 +132,7 @@ const MAINTENANCE_ADDON = {
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    "Support prioritaire — réponse sous 48h ouvrées",
+    MAINTENANCE_SUPPORT,
     "Rapport mensuel d'activité",
   ],
   price: 59,

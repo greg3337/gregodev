@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield, Layers, Cpu } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_SUPPORT } from "@/lib/maintenance";
 
 const MotionLink = motion.create(Link);
 
@@ -105,7 +105,7 @@ const maintenancePlan = {
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    "Support prioritaire avec réponse sous 48 heures ouvrées",
+    MAINTENANCE_SUPPORT,
     "Rapport mensuel d'activité",
   ],
 };

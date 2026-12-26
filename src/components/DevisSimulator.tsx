@@ -629,7 +629,7 @@ export default function DevisSimulator() {
                   </>
                 ) : isCustomQuote ? (
                   <p className="text-sm text-muted leading-relaxed">
-                    Les modalités de paiement seront précisées dans le devis personnalisé.
+                    30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
                   </p>
                 ) : (
                   <>

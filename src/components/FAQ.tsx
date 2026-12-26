@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Comment se passe le paiement ?",
-    a: "Pour les offres de sites web, 30 % d'acompte sont dus à la commande. Le solde de 70 % est dû après la vérification en préproduction et la correction des anomalies signalées qui relèvent du périmètre convenu, avant la remise des livrables finaux et la mise en ligne. Les modalités des projets d’application ou d’automatisation sont précisées dans le devis personnalisé.",
+    a: "Pour toute prestation ponctuelle, y compris les projets d’application et d’automatisation, 30 % d'acompte sont dus à la commande. Le solde de 70 % est dû après la vérification en préproduction et la correction des anomalies signalées qui relèvent du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.",
   },
   {
     q: "Que comprend l’offre de site web sur mesure ?",

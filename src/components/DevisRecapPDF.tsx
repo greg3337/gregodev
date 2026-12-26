@@ -367,9 +367,7 @@ export function DevisRecapPDF({
 
   const paymentConditions = isMaintenance
     ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
-    : isCustomProject
-      ? "Les modalités de paiement seront précisées dans le devis personnalisé."
-      : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
+    : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document

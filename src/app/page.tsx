@@ -18,13 +18,17 @@ const structuredData = {
   "@type": "ProfessionalService",
   name: "GregoDev",
   url: "https://www.gregodev.com",
-  description: "Création et refonte de sites internet, applications web et SaaS, outils internes et automatisations IA pour les organisations de toutes tailles.",
+  description: "Basé à Bordeaux, GregoDev crée des sites internet, applications web et SaaS, outils internes et automatisations IA. Interventions en Gironde et accompagnement à distance.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bordeaux",
     addressCountry: "FR",
   },
-  areaServed: "Monde",
+  areaServed: [
+    { "@type": "City", name: "Bordeaux" },
+    { "@type": "AdministrativeArea", name: "Gironde" },
+    { "@type": "Country", name: "France" },
+  ],
   serviceType: [
     "Création et refonte de sites internet",
     "Développement d'applications web et SaaS",

@@ -1,27 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/blog";
 
-const frenchMonths = [
-  "janvier",
-  "février",
-  "mars",
-  "avril",
-  "mai",
-  "juin",
-  "juillet",
-  "août",
-  "septembre",
-  "octobre",
-  "novembre",
-  "décembre",
-];
-
-function postDate(date: string) {
-  const [day, month, year] = date.split(" ");
-  const monthIndex = frenchMonths.indexOf(month);
-  return new Date(Date.UTC(Number(year), monthIndex, Number(day)));
-}
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.gregodev.com";
 
@@ -38,13 +17,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...posts.map((post) => ({
       url: `${base}/blog/${post.slug}`,
-      lastModified: postDate(post.date),
+      ...(post.lastModified
+        ? { lastModified: new Date(`${post.lastModified}T00:00:00.000Z`) }
+        : {}),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     {
       url: `${base}/about`,
-      lastModified: new Date("2026-05-26"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -55,19 +35,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/mentions-legales`,
-      lastModified: new Date("2026-05-20"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${base}/confidentialite`,
-      lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${base}/cgv`,
-      lastModified: new Date("2026-12-21"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

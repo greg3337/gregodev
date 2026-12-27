@@ -6,6 +6,7 @@ export type BlogPost = {
   date: string;
   readTime: string;
   gradient: string;
+  lastModified?: string;
 };
 
 export const posts: BlogPost[] = [
@@ -33,7 +34,8 @@ export const posts: BlogPost[] = [
     slug: "comment-un-site-web-peut-doubler-vos-demandes-de-contact",
     title: "Comment un site web peut augmenter vos demandes de contact",
     excerpt:
-      "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. Voici 5 leviers concrets pour transformer vos visiteurs en prospects qualifiés.",
+      "Visibilité locale, clarté du message, CTA, formulaire et rapidité : 5 leviers à examiner pour faciliter la prise de contact.",
+    lastModified: "2026-12-27",
     tags: ["Conseil", "Web", "Conversion"],
     date: "22 mai 2026",
     readTime: "6 min",
@@ -41,10 +43,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients",
-    title:
-      "Pourquoi votre site vitrine vous fait perdre des clients (et comment y remédier)",
+    title: "Site vitrine : 5 points à vérifier pour guider vos visiteurs",
     excerpt:
-      "Après avoir audité des dizaines de sites de freelances et TPE à Bordeaux, j'ai identifié 5 erreurs qui reviennent systématiquement — et font fuir vos clients potentiels.",
+      "Une checklist de cinq points — message, chargement, action, mobile et preuves de confiance — pour repérer des améliorations possibles sur votre site.",
+    lastModified: "2026-12-27",
     tags: ["Conseil", "Web", "Conversion"],
     date: "20 mai 2026",
     readTime: "5 min",

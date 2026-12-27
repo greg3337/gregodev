@@ -6,7 +6,7 @@ import ShareButtons from "@/components/ShareButtons";
 export const metadata: Metadata = {
   title: "Comment un site web peut augmenter vos demandes de contact",
   description:
-    "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. Découvrez 5 leviers concrets pour transformer vos visiteurs en prospects qualifiés.",
+    "Visibilité locale, clarté du message, CTA, formulaire et rapidité : cinq leviers à examiner pour faciliter la prise de contact.",
   keywords: [
     "augmenter demandes de contact site web",
     "conversion site vitrine TPE",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Comment un site web peut augmenter vos demandes de contact",
     description:
-      "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. 5 leviers concrets pour convertir vos visiteurs en prospects qualifiés.",
+      "Visibilité locale, clarté du message, CTA, formulaire et rapidité : cinq leviers à examiner pour faciliter la prise de contact.",
     url: "https://www.gregodev.com/blog/comment-un-site-web-peut-doubler-vos-demandes-de-contact",
     type: "article",
     siteName: "GregoDev",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Comment un site web peut augmenter vos demandes de contact",
     description:
-      "Un site bien conçu ne se contente pas d'exister — il travaille pour vous 24h/24. 5 leviers concrets pour convertir vos visiteurs en prospects qualifiés.",
+      "Visibilité locale, clarté du message, CTA, formulaire et rapidité : cinq leviers à examiner pour faciliter la prise de contact.",
     images: ["https://www.gregodev.com/og-image.png"],
   },
 };
@@ -128,22 +128,31 @@ export default function ArticleDoublerDemandes() {
 
         {/* Body */}
         <P>
-          La plupart des freelances et TPE ont un site web. Beaucoup moins ont un site web qui
-          <em> génère activement des contacts</em>. La différence, ce n&apos;est pas le budget —
-          c&apos;est la méthode.
+          Avoir un site web ne suffit pas, à lui seul, à générer des demandes de contact. La
+          visibilité, la clarté de l&apos;offre et le parcours proposé au visiteur peuvent tous
+          compter selon l&apos;activité et le public visé.
         </P>
         <P>
-          Un site bien conçu travaille pour vous 24h/24, 7j/7, sans jamais prendre de vacances. Il
-          attire les bons visiteurs, les convainc que vous êtes la bonne personne, et les pousse à
-          agir. Voici les 5 leviers qui font vraiment la différence.
+          Un site accessible en ligne peut présenter une offre à toute heure. Sa capacité à attirer
+          les bons visiteurs, à les renseigner et à les orienter dépend notamment de son contenu et
+          de son contexte. Voici cinq leviers à examiner pour faciliter la prise de contact.
+        </P>
+        <P>
+          Pour commencer par un état des lieux du site, consultez aussi notre checklist des{" "}
+          <Link
+            href="/blog/pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients"
+            className="text-accent hover:text-accent-light underline underline-offset-2 transition-colors"
+          >
+            points à vérifier sur un site vitrine
+          </Link>.
         </P>
 
-        <NumberedPoint number={1} title="Le SEO local : être trouvé avant même d'être lu">
+        <NumberedPoint number={1} title="Le référencement local : faciliter la découverte">
           <P>
-            Peu importe la qualité de votre site : s&apos;il n&apos;apparaît pas sur Google quand un
-            client potentiel tape &ldquo;développeur web Bordeaux&rdquo; ou &ldquo;plombier
-            urgence Lyon&rdquo;, vous n&apos;existez pas. Le référencement local est le premier
-            levier, et souvent le plus négligé par les indépendants.
+            Pour une activité liée à une zone géographique, des informations cohérentes sur le
+            site et les fiches professionnelles peuvent aider les clients à comprendre où vous
+            intervenez et à découvrir votre offre. La visibilité dépend aussi de la concurrence,
+            de la recherche et de nombreux autres facteurs.
           </P>
           <P>
             Les bases sont accessibles à tous : une balise title qui contient votre métier et votre
@@ -177,15 +186,14 @@ export default function ArticleDoublerDemandes() {
 
         <NumberedPoint number={3} title="Les call-to-action : dire exactement quoi faire">
           <P>
-            Un visiteur convaincu mais sans direction ne fait rien. Il repart avec une bonne
-            impression... et ne revient jamais. Le rôle du call-to-action (CTA) est de transformer
-            cette bonne impression en geste concret : appel, email, formulaire.
+            Un visiteur intéressé mais sans indication claire peut hésiter sur la suite. Le rôle
+            du call-to-action (CTA) est de rendre l’étape suivante compréhensible : appel, email,
+            formulaire ou autre action adaptée à votre activité.
           </P>
           <P>
-            L&apos;erreur classique : multiplier les boutons différents sur une même page —
-            &ldquo;En savoir plus&rdquo;, &ldquo;Voir nos tarifs&rdquo;, &ldquo;Nous
-            contacter&rdquo;, &ldquo;Télécharger notre brochure&rdquo;. Résultat : le visiteur ne
-            sait pas quoi choisir et ne choisit rien.
+            Plusieurs appels à l&apos;action concurrents peuvent rendre le parcours moins lisible.
+            Définissez l&apos;action principale attendue et présentez-la clairement, en gardant les
+            autres options utiles sans les faire rivaliser avec elle.
           </P>
           <Tip>
             <strong>La règle d&apos;or :</strong> un CTA principal par page, formulé avec un verbe
@@ -197,17 +205,17 @@ export default function ArticleDoublerDemandes() {
 
         <NumberedPoint number={4} title="Le formulaire de contact : zéro friction">
           <P>
-            Le formulaire de contact est souvent le dernier obstacle entre votre visiteur et vous.
-            Et c&apos;est là que beaucoup de sites échouent : formulaires trop longs, captcha
-            pénibles, page de confirmation vide, absence d&apos;email de confirmation. Chaque
-            friction supplémentaire fait baisser votre taux de conversion.
+            Le formulaire de contact est une étape importante du parcours. Un formulaire long,
+            une confirmation peu claire ou une erreur technique peuvent décourager certains
+            visiteurs ; observez le parcours et les retours reçus pour identifier les points à
+            améliorer.
           </P>
           <P>
             La règle : demandez le minimum nécessaire. Nom, email, message — c&apos;est souvent
             suffisant pour démarrer une conversation. Vous obtiendrez les détails lors de
-            l&apos;échange. Ajoutez un message de confirmation rassurant (&ldquo;Je vous réponds
-            sous 48h&rdquo;) et un email automatique pour que le client sache que sa demande a bien
-            été reçue.
+            l&apos;échange. Ajoutez un message de confirmation indiquant que la demande a bien été
+            reçue. Si vous annoncez un délai de réponse, veillez à ce qu’il corresponde à votre
+            organisation.
           </P>
           <Tip>
             <strong>Bonus :</strong> proposez une alternative au formulaire — un numéro de téléphone
@@ -224,8 +232,8 @@ export default function ArticleDoublerDemandes() {
           </P>
           <P>
             Les gains les plus rapides : compresser vos images (passez au format WebP), choisir un
-            hébergement performant comme Vercel ou Netlify, et éviter les thèmes WordPress surchargés
-            qui chargent des dizaines de scripts inutiles.
+            hébergement adapté, et éviter de charger des scripts ou fonctionnalités dont votre site
+            n&apos;a pas besoin.
           </P>
           <Tip>
             <strong>Mesurez maintenant :</strong> testez votre site sur{" "}
@@ -244,9 +252,9 @@ export default function ArticleDoublerDemandes() {
 
         <H2>Ce que ça change concrètement</H2>
         <P>
-          Ces 5 leviers ne sont pas des astuces de croissance hacker réservées aux grandes
-          entreprises. Ce sont les fondamentaux que tout site professionnel devrait avoir — et que
-          la majorité des sites de freelances et TPE n&apos;a pas encore.
+          Ces cinq leviers sont des pistes de travail, à adapter au site, à l&apos;activité et aux
+          attentes des visiteurs. Ils ne garantissent pas un volume précis de demandes : leur
+          pertinence se vérifie au regard des objectifs et des données disponibles.
         </P>
         <P>
           Le bon côté : vous n&apos;avez pas à tout faire en même temps. Commencez par le SEO local
@@ -271,7 +279,7 @@ export default function ArticleDoublerDemandes() {
             une proposition selon le périmètre du projet.
           </p>
           <a
-            href="/devis"
+            href="/devis?type=website"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
             Devis gratuit et sans engagement

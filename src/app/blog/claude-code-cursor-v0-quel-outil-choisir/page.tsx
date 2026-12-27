@@ -184,9 +184,9 @@ export default function Article3() {
             des questions contextuelles sur votre code.
           </P>
           <P>
-            Je l&apos;utilise pour les tâches répétitives (migration de composants, ajout de tests,
-            documentation), où il me fait gagner un temps considérable. Ma productivité sur les
-            tâches courantes a augmenté d&apos;environ 2x.
+            Je l&apos;utilise pour des tâches répétitives comme la migration de composants, l’ajout
+            de tests ou la documentation. Dans mon expérience, il peut m’aider à avancer plus vite
+            sur certains travaux, avec une relecture et des vérifications qui restent nécessaires.
           </P>
         </ToolCard>
 

@@ -157,13 +157,16 @@ export default function DevisSimulator() {
   const searchParams = useSearchParams();
   const packParam = searchParams.get("pack");
   const typeParam = searchParams.get("type");
-  const initialProject = typeParam === "application"
-    ? "application-web"
-    : typeParam === "automation"
-      ? "automation"
-      : "";
+  const initialProject = typeParam === "website"
+    ? ""
+    : typeParam === "application"
+      ? "application-web"
+      : typeParam === "automation"
+        ? "automation"
+        : "";
 
   const [step, setStep] = useState(() => {
+    if (typeParam === "website" && !packParam) return 0;
     if (packParam === "maintenance") return 3;
     if (packParam === "starter" || packParam === "vitrine-pro" || packParam === "sur-mesure") return 1;
     return 0;
@@ -189,6 +192,8 @@ export default function DevisSimulator() {
     companyWebsite: "",
   }));
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; message?: string }>({});
+  const [touchedFields, setTouchedFields] = useState<{ name?: boolean; message?: boolean }>({});
   const [pdfLoading, setPdfLoading] = useState(false);
   const requestId = useRef<string | null>(null);
   const submitting = useRef(false);
@@ -196,8 +201,22 @@ export default function DevisSimulator() {
   const canContinue = [selectedPack !== "", withMaintenance !== null, timeline !== ""];
   const isDone = step === 3;
 
+  function validateField(field: "name" | "message", value: string) {
+    const trimmedValue = value.trim();
+    if (field === "name" && trimmedValue.length < 2) return "Le nom doit contenir au moins 2 caractères.";
+    if (field === "message" && trimmedValue.length < 10) return "Le message doit contenir au moins 10 caractères.";
+    return "";
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const errors = {
+      name: validateField("name", formData.name),
+      message: validateField("message", formData.message),
+    };
+    setTouchedFields({ name: true, message: true });
+    setFieldErrors(errors);
+    if (errors.name || errors.message) return;
     if (submitting.current) return;
     submitting.current = true;
     setFormStatus("loading");
@@ -313,6 +332,8 @@ export default function DevisSimulator() {
     setSelectedPack(""); setWithMaintenance(null); setTimeline("");
     setFormData({ name: "", email: "", address: "", message: "", privacyAcknowledged: false, companyWebsite: "" });
     setFormStatus("idle");
+    setFieldErrors({});
+    setTouchedFields({});
     requestId.current = null;
     scrollToStepStart();
   }
@@ -746,16 +767,29 @@ export default function DevisSimulator() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <input
-                      type="text"
-                      placeholder="Votre nom"
-                      aria-label="Votre nom"
-                      disabled={formStatus === "loading"}
-                      value={formData.name}
-                      onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
-                    />
+                    <div className="flex flex-col gap-1">
+                      <input
+                        type="text"
+                        placeholder="Votre nom"
+                        aria-label="Votre nom"
+                        aria-invalid={Boolean(touchedFields.name && fieldErrors.name)}
+                        aria-describedby={touchedFields.name && fieldErrors.name ? "quote-name-error" : undefined}
+                        disabled={formStatus === "loading"}
+                        value={formData.name}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((f) => ({ ...f, name: value }));
+                          if (touchedFields.name) setFieldErrors((errors) => ({ ...errors, name: validateField("name", value) }));
+                        }}
+                        onBlur={() => {
+                          setTouchedFields((fields) => ({ ...fields, name: true }));
+                          setFieldErrors((errors) => ({ ...errors, name: validateField("name", formData.name) }));
+                        }}
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
+                      />
+                      {touchedFields.name && fieldErrors.name && <p id="quote-name-error" aria-live="polite" className="text-red-400 text-xs px-1">{fieldErrors.name}</p>}
+                    </div>
                     <input
                       type="email"
                       placeholder="Votre email"
@@ -775,15 +809,28 @@ export default function DevisSimulator() {
                       onChange={(e) => setFormData((f) => ({ ...f, address: e.target.value }))}
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
                     />
-                    <textarea
-                      rows={5}
-                      aria-label="Votre message"
-                      disabled={formStatus === "loading"}
-                      value={formData.message}
-                      onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
-                    />
+                    <div className="flex flex-col gap-1">
+                      <textarea
+                        rows={5}
+                        aria-label="Votre message"
+                        aria-invalid={Boolean(touchedFields.message && fieldErrors.message)}
+                        aria-describedby={touchedFields.message && fieldErrors.message ? "quote-message-error" : undefined}
+                        disabled={formStatus === "loading"}
+                        value={formData.message}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((f) => ({ ...f, message: value }));
+                          if (touchedFields.message) setFieldErrors((errors) => ({ ...errors, message: validateField("message", value) }));
+                        }}
+                        onBlur={() => {
+                          setTouchedFields((fields) => ({ ...fields, message: true }));
+                          setFieldErrors((errors) => ({ ...errors, message: validateField("message", formData.message) }));
+                        }}
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
+                      />
+                      {touchedFields.message && fieldErrors.message && <p id="quote-message-error" aria-live="polite" className="text-red-400 text-xs px-1">{fieldErrors.message}</p>}
+                    </div>
                     <div aria-hidden="true" className="sr-only">
                       <label htmlFor="quote-company-website">Ne pas remplir ce champ</label>
                       <input

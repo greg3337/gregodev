@@ -20,14 +20,14 @@ const services = [
       "Optimisation technique et référencement",
     ],
     href: "/devis?type=website",
-    cta: "Parler de mon site",
+    cta: "Demander un devis pour mon site",
   },
   {
     icon: Layers,
     title: "Applications web et SaaS",
     description: "Des applications et outils numériques développés sur mesure, selon le périmètre défini avec vous.",
     price: "À partir de 2 500 €",
-    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets complexes font l’objet d’un devis personnalisé après étude.",
     features: [
       "Applications personnalisées et espaces clients",
       "Tableaux de bord et outils de gestion",
@@ -36,22 +36,23 @@ const services = [
       "Fonctionnalités métier spécifiques",
     ],
     href: "/devis?type=application",
-    cta: "Présenter mon application",
+    cta: "Demander un devis pour mon application",
   },
   {
     icon: Cpu,
     title: "Automatisation et intégration IA",
-    description: "Des intégrations et automatisations définies à partir de vos outils et de vos processus métier.",
+    description: "J’analyse vos tâches répétitives et vos échanges de données pour concevoir des automatisations adaptées à vos processus. L’objectif : réduire les opérations manuelles, faire gagner du temps aux équipes et fluidifier la circulation des informations entre vos outils.",
     price: "À partir de 900 €",
-    priceDetails: "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé.",
+    priceDetails: "Prix d’appel : 900 €. Le tarif final dépend de la complexité, du nombre d’intégrations et du périmètre du projet.",
     features: [
-      "Automatisation de tâches répétitives et de processus métier",
-      "Connexion entre différents outils et services",
-      "Intégration de solutions d’intelligence artificielle",
-      "Fonctionnalités intelligentes adaptées au projet",
+      "Automatisation des tâches répétitives et du traitement de formulaires ou de données",
+      "Création de workflows entre vos outils professionnels",
+      "Connexion de services et d’API",
+      "Intégration de fonctionnalités IA dans vos processus métier",
+      "Solutions conçues selon les besoins spécifiques de votre entreprise",
     ],
     href: "/devis?type=automation",
-    cta: "Décrire mon besoin",
+    cta: "Demander un devis pour mon automatisation IA",
   },
 ];
 
@@ -76,7 +77,7 @@ export default function Services() {
               Services
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Trois activités complémentaires, adaptées au périmètre de votre projet.
+              Trois prestations distinctes : sites web, applications web et SaaS, et automatisation ou intégration IA.
             </p>
           </motion.div>
 

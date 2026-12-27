@@ -4,9 +4,9 @@ import { Clock, ChevronLeft } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 
 export const metadata: Metadata = {
-  title: "Pourquoi votre site vitrine vous fait perdre des clients",
+  title: "Site vitrine : 5 points à vérifier pour guider vos visiteurs",
   description:
-    "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
+    "Une checklist de cinq points à vérifier sur un site vitrine, du message à la preuve de confiance, pour repérer des améliorations possibles.",
   keywords: [
     "site vitrine Bordeaux",
     "erreurs site web",
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
       "https://www.gregodev.com/blog/pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients",
   },
   openGraph: {
-    title: "Pourquoi votre site vitrine vous fait perdre des clients",
+    title: "Site vitrine : 5 points à vérifier pour guider vos visiteurs",
     description:
-      "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
+      "Une checklist de cinq points à vérifier sur un site vitrine, du message à la preuve de confiance, pour repérer des améliorations possibles.",
     url: "https://www.gregodev.com/blog/pourquoi-votre-site-vitrine-vous-fait-perdre-des-clients",
     type: "article",
     siteName: "GregoDev",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pourquoi votre site vitrine vous fait perdre des clients",
+    title: "Site vitrine : 5 points à vérifier pour guider vos visiteurs",
     description:
-      "5 erreurs fréquentes sur les sites de freelances et TPE, à Bordeaux et ailleurs, et des pistes pour mieux informer vos visiteurs et faciliter la prise de contact.",
+      "Une checklist de cinq points à vérifier sur un site vitrine, du message à la preuve de confiance, pour repérer des améliorations possibles.",
     images: ["https://www.gregodev.com/og-image.png"],
   },
 };
@@ -110,7 +110,7 @@ export default function Article1() {
 
         {/* Title */}
         <h1 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
-          Pourquoi votre site vitrine vous fait perdre des clients (et comment y remédier)
+          Site vitrine : 5 points à vérifier pour guider vos visiteurs
         </h1>
 
         {/* Meta */}
@@ -127,15 +127,17 @@ export default function Article1() {
 
         {/* Body */}
         <P>
-          En 2026, avoir un site ne suffit plus. Vos concurrents en ont un aussi. Pourtant c&apos;est
-          eux qui reçoivent les appels. Pourquoi ?
+          Un site vitrine aide à présenter une activité et à orienter les visiteurs vers une action.
+          Si l&apos;offre ou la prochaine étape manque de clarté, certains éléments du parcours
+          méritent d&apos;être vérifiés.
         </P>
         <P>
-          Après avoir audité des dizaines de sites de freelances et petites entreprises à Bordeaux,
-          j&apos;ai identifié 5 erreurs qui reviennent systématiquement. Voici comment les corriger.
+          Voici cinq points à examiner, du message d&apos;accueil à la consultation sur mobile.
+          Cette checklist sert à repérer des pistes d&apos;amélioration ; elle ne remplace pas
+          l&apos;analyse des données propres à chaque site.
         </P>
 
-        <NumberedPoint number={1} title="Votre site parle de vous, pas de votre client">
+        <NumberedPoint number={1} title="Clarifier le message proposé au visiteur">
           <P>
             &ldquo;Bienvenue sur notre site.&rdquo; &ldquo;Nous sommes spécialisés dans&hellip;&rdquo; Stop.
           </P>
@@ -146,12 +148,13 @@ export default function Article1() {
           </P>
           <Tip>
             <strong>Ce qu&apos;il faut faire :</strong> votre accroche doit parler du bénéfice client.
-            Pas &ldquo;Développeur web à Bordeaux&rdquo; mais &ldquo;Je construis des sites qui
-            transforment vos visiteurs en clients.&rdquo; La nuance est énorme.
+            Par exemple, précisez votre activité et la prochaine étape plutôt que de promettre un
+            résultat : &ldquo;Je conçois des sites web et vous accompagne dans la prise de
+            contact.&rdquo;
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={2} title="Votre site est lent à charger">
+        <NumberedPoint number={2} title="Vérifier le temps de chargement">
           <P>
             Un chargement lent peut décourager les visiteurs. Testez votre site sur{" "}
             <a
@@ -170,10 +173,10 @@ export default function Article1() {
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={3} title="On ne sait pas quoi faire après vous avoir lu">
+        <NumberedPoint number={3} title="Vérifier si l’action attendue est claire">
           <P>
-            Un visiteur qui ne sait pas quoi faire ne fait rien. Il ferme l&apos;onglet. C&apos;est
-            brutal, mais c&apos;est la réalité.
+            Si la prochaine étape n’est pas claire, certains visiteurs peuvent hésiter ou quitter
+            la page. Un appel à l’action visible et explicite peut les aider à poursuivre.
           </P>
           <Tip>
             <strong>Ce qu&apos;il faut faire :</strong> un seul CTA principal, visible, répété à chaque
@@ -182,27 +185,27 @@ export default function Article1() {
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={4} title="Votre site est illisible sur mobile">
+        <NumberedPoint number={4} title="Vérifier l’usage sur mobile">
           <P>
             Une partie de vos visiteurs consulte votre site sur smartphone. Une interface difficile
             à lire ou à utiliser sur mobile peut les décourager avant même qu&apos;ils découvrent votre offre.
           </P>
           <Tip>
-            <strong>Ce qu&apos;il faut faire :</strong> testez sur votre téléphone maintenant. Pas dans
-            les DevTools du navigateur — sur un vrai smartphone. Si vous devez pincher pour lire,
-            c&apos;est déjà un problème.
+            <strong>Ce qu&apos;il faut faire :</strong> vérifiez la page sur plusieurs tailles d’écran
+            et, si possible, sur un smartphone. Le texte doit rester lisible et les actions
+            principales faciles à utiliser.
           </Tip>
         </NumberedPoint>
 
-        <NumberedPoint number={5} title="Vous n'avez pas de preuve sociale">
+        <NumberedPoint number={5} title="Rendre les preuves de confiance visibles">
           <P>
             Pourquoi un inconnu vous ferait confiance ? Vous êtes peut-être excellent dans votre
             domaine, mais il n&apos;a aucun moyen de le savoir sans preuve.
           </P>
           <Tip>
-            <strong>Ce qu&apos;il faut faire :</strong> ajoutez 2-3 témoignages clients avec prénom et
-            photo, montrez des projets réalisés avec des chiffres concrets (temps de développement,
-            résultats obtenus, technologies utilisées). Les chiffres rassurent.
+            <strong>Ce qu&apos;il faut faire :</strong> présentez des témoignages authentiques avec
+            l’accord de leurs auteurs, ainsi que des projets réalisés. N’indiquez des résultats ou
+            des chiffres que s’ils sont vérifiables et peuvent être partagés.
           </Tip>
         </NumberedPoint>
 
@@ -213,11 +216,18 @@ export default function Article1() {
           son problème, et lui dit clairement quoi faire ensuite.
         </P>
         <P>
-          Ces 5 erreurs sont simples à corriger — et la plupart ne coûtent pas cher à régler si vous
-          avez les bonnes bases techniques.
+          Ces cinq points peuvent se traiter par étapes. Commencez par celui qui gêne le plus la
+          compréhension de l’offre ou la prise de contact, puis vérifiez l’effet du changement.
+          Pour travailler plus précisément le parcours de contact, consultez aussi notre guide sur{" "}
+          <Link
+            href="/blog/comment-un-site-web-peut-doubler-vos-demandes-de-contact"
+            className="text-accent hover:text-accent-light underline underline-offset-2 transition-colors"
+          >
+            les leviers de conversion d’un site web
+          </Link>.
         </P>
 
-        <ShareButtons title="Pourquoi votre site vitrine vous fait perdre des clients (et comment y remédier)" />
+        <ShareButtons title="Site vitrine : 5 points à vérifier pour guider vos visiteurs" />
 
         {/* CTA */}
         <div className="mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 text-center">
@@ -228,7 +238,7 @@ export default function Article1() {
             Décrivez votre besoin pour obtenir une proposition adaptée au périmètre de votre projet.
           </p>
           <a
-            href="/devis"
+            href="/devis?type=website"
             className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-6 py-3 rounded-xl shadow-glow hover:bg-accent/90 transition-all duration-200"
           >
             Devis gratuit et sans engagement

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · GregoDev",
   },
   description:
-    "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
+    "Basé à Bordeaux, je crée des sites internet, applications web et SaaS, outils internes et automatisations IA. J’interviens en Gironde et accompagne aussi des projets à distance en France.",
   keywords: [
     "développeur freelance Bordeaux",
     "création site web Bordeaux",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "GregoDev — Développement web et IA à Bordeaux",
     description:
-      "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
+      "Basé à Bordeaux, je crée des sites internet, applications web et SaaS, outils internes et automatisations IA. J’interviens en Gironde et accompagne aussi des projets à distance en France.",
     url: "https://www.gregodev.com",
     siteName: "GregoDev",
     locale: "fr_FR",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GregoDev — Développement web et IA à Bordeaux",
     description:
-      "Développeur web freelance à Bordeaux : sites internet, applications SaaS, outils internes et automatisations IA pour toutes les organisations, en France et ailleurs.",
+      "Basé à Bordeaux, je crée des sites internet, applications web et SaaS, outils internes et automatisations IA. J’interviens en Gironde et accompagne aussi des projets à distance en France.",
     images: ["/og-image.png"],
   },
 };

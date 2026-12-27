@@ -37,7 +37,6 @@ const stack = [
   "TypeScript",
   "Tailwind CSS",
   "Framer Motion",
-  "Firebase",
   "Vercel",
 ];
 
@@ -77,18 +76,23 @@ export default function AboutPage() {
               retrouve aujourd&apos;hui dans mon travail de dev freelance.
             </p>
             <p>
-              J&apos;ai créé GREGODEV pour accompagner les organisations de toutes tailles et de
-              tous secteurs : indépendants et entrepreneurs, TPE, PME, ETI, grandes entreprises,
-              associations, institutions et organismes publics. Je réalise des sites web
-              professionnels, des applications web et SaaS sur mesure, et des projets
-              d&apos;automatisation ou d&apos;intégration IA, en France comme à l&apos;international.
+              GREGODEV est mon activité indépendante : je suis votre interlocuteur direct, du
+              premier échange à la livraison. J&apos;accompagne les indépendants, entreprises,
+              associations et organisations dans trois domaines distincts : création ou refonte
+              de sites web, développement d&apos;applications web et SaaS, et automatisation ou
+              intégration de solutions IA. Chaque prestation est cadrée selon le besoin et le
+              périmètre convenu.
             </p>
           </div>
 
           {/* Stack */}
           <div className="mt-12">
-            <p className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">
-              Stack
+            <p className="text-xs font-semibold text-muted uppercase tracking-widest mb-2">
+              Technologies utilisées selon le projet
+            </p>
+            <p className="text-muted text-sm leading-relaxed mb-4">
+              Ces outils servent à concevoir des interfaces web, développer les fonctionnalités
+              et déployer les projets. Le choix dépend du besoin et du périmètre convenu.
             </p>
             <div className="flex flex-wrap gap-2">
               {stack.map((tech) => (
@@ -101,6 +105,37 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+
+          {/* Accompagnement */}
+          <section className="mt-14 scroll-mt-24" aria-labelledby="project-process">
+            <p className="text-xs font-semibold text-muted uppercase tracking-widest mb-2">
+              Un cadre clair, étape par étape
+            </p>
+            <h2 id="project-process" className="scroll-mt-24 text-2xl font-bold text-foreground mb-3">
+              Comment se déroule un projet ?
+            </h2>
+            <p className="text-muted text-sm leading-relaxed mb-6">
+              Le devis personnalisé est gratuit et sans engagement. Le périmètre, le prix et les
+              modalités sont précisés dans le devis accepté avant le démarrage.
+            </p>
+            <ol className="space-y-4 border-l border-accent/25 pl-5">
+              {[
+                ["Comprendre le besoin", "Échange sur votre activité, vos objectifs et vos utilisateurs."],
+                ["Définir le périmètre", "Clarification des fonctionnalités, contenus et livrables attendus."],
+                ["Proposer un devis", "Présentation du périmètre, du tarif et du délai indicatif pour validation."],
+                ["Concevoir et développer", "Réalisation du projet selon les éléments validés au devis."],
+                ["Présenter en préproduction", "Mise à disposition d’une version à vérifier avant la livraison finale."],
+                ["Vérifier et corriger", "Contrôle du projet et correction des anomalies signalées relevant du périmètre convenu."],
+                ["Livrer le projet", "Remise des livrables prévus au devis ; la mise en ligne est réalisée selon les modalités convenues."],
+              ].map(([title, description], index) => (
+                <li key={title} className="relative">
+                  <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+                  <p className="font-semibold text-foreground">{index + 1}. {title}</p>
+                  <p className="text-muted text-sm leading-relaxed">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           {/* Projet perso */}
           <div className="mt-12">

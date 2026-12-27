@@ -12,6 +12,10 @@ const faqs = [
     a: "À titre indicatif, comptez 7 jours ouvrés pour Starter, 2 à 3 semaines pour Vitrine Pro et généralement 4 à 8 semaines pour un site web sur mesure. Ces délais ne sont pas garantis : le délai définitif est confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   {
+    q: "Quelles sont les étapes d’un projet ?",
+    a: "Nous commençons par comprendre votre besoin, puis définissons le périmètre et vous transmettons un devis personnalisé gratuit et sans engagement. Après validation du devis, le projet est conçu et développé, puis présenté en préproduction pour vérification. Les corrections portent sur les anomalies signalées relevant du périmètre convenu. La livraison finale et la mise en ligne suivent les modalités précisées dans le devis.",
+  },
+  {
     q: "Que comprend l'offre Starter ?",
     a: `Starter à 490 € comprend un site vitrine de 1 à 3 pages (une landing page est possible dans cette limite), un design responsive, le SEO de base, un formulaire de contact et la mise en ligne. ${EXTERNAL_COSTS_NOTE}`,
   },
@@ -25,7 +29,7 @@ const faqs = [
   },
   {
     q: "Que comprend l’offre de site web sur mesure ?",
-    a: `À partir de 2 000 €, elle concerne la création ou la refonte d’un site web avec un périmètre défini selon le projet. Les fonctionnalités, le délai indicatif (généralement 4 à 8 semaines) et les modalités sont précisés dans le devis. ${EXTERNAL_COSTS_NOTE}`,
+    a: `À partir de 2 000 €, ce tarif concerne uniquement la création ou la refonte d’un site web, avec un périmètre défini selon le projet. Les applications web et SaaS sont des prestations distinctes, à partir de 2 500 €. Les fonctionnalités, le délai indicatif (généralement 4 à 8 semaines) et les modalités sont précisés dans le devis. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Quelle différence entre un site web et une application web ou SaaS ?",
@@ -37,7 +41,7 @@ const faqs = [
   },
   {
     q: "Quel est le tarif d’une automatisation ou d’une intégration IA ?",
-    a: "Les projets d’automatisation et d’intégration IA démarrent à partir de 900 €. Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé après étude.",
+    a: "Les projets d’automatisation et d’intégration IA démarrent à partir de 900 €. Le tarif final dépend de la complexité, du nombre d’intégrations et du périmètre du projet. Un devis personnalisé est établi après étude du besoin.",
   },
   {
     q: "Comment demander un devis pour une application ou une automatisation ?",
@@ -49,7 +53,7 @@ const faqs = [
   },
   {
     q: "Quels projets d’automatisation et d’intégration IA sont possibles ?",
-    a: "Selon le besoin, un projet peut porter sur l’automatisation de tâches ou de processus métier, la connexion entre applications, l’intégration de solutions d’intelligence artificielle ou la création de fonctionnalités adaptées. Le périmètre est étudié avant tout engagement.",
+    a: "Selon vos besoins, la prestation peut automatiser des tâches répétitives ou le traitement de formulaires et de données, créer des workflows entre vos outils professionnels, connecter des services et des API, ou intégrer des fonctionnalités IA à vos processus métier. L’objectif est de réduire les opérations manuelles, de faire gagner du temps aux équipes et de faciliter la circulation des informations. Le périmètre est défini après étude.",
   },
   {
     q: "Que comprend la Maintenance Sérénité ?",

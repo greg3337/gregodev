@@ -67,7 +67,7 @@ export default function Hero() {
           variants={fadeInUp}
           className="text-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
         >
-          GregoDev conçoit des sites web professionnels, développe des applications web et SaaS sur mesure et automatise vos processus grâce à des solutions adaptées à vos besoins.
+          Trois prestations distinctes : création ou refonte de sites web, développement d’applications web et SaaS, et automatisation ou intégration de solutions IA. Chaque projet est défini selon votre besoin et son périmètre. Basé à Bordeaux, j’interviens en Gironde et accompagne aussi les projets à distance.
         </motion.p>
 
         <motion.div

@@ -52,7 +52,7 @@ const websitePlans = [
     id: "sur-mesure",
     name: "Site web sur-mesure",
     price: "À partir de 2 000 €",
-    description: "Pour un site web dont le périmètre est défini selon votre projet",
+    description: "Création ou refonte d’un site web uniquement ; les applications web et SaaS relèvent d’une prestation distincte.",
     badge: null,
     features: [
       "Création ou refonte de site web avec un périmètre défini ensemble",
@@ -73,7 +73,7 @@ const customServices = [
     title: "Applications web et SaaS",
     description: "Développement sur mesure selon le besoin et le périmètre de votre projet.",
     price: "À partir de 2 500 €",
-    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets complexes font l’objet d’un devis personnalisé après étude.",
     examples: [
       "Plateformes web et applications avec comptes utilisateurs",
       "Espaces clients et tableaux de bord",
@@ -84,14 +84,14 @@ const customServices = [
   {
     icon: Cpu,
     title: "Automatisation et intégration IA",
-    description: "Des prestations définies à partir de vos processus et des outils que vous utilisez.",
+    description: "Automatisations et intégrations conçues autour de vos processus pour réduire les tâches manuelles, faire gagner du temps aux équipes et faciliter la circulation des informations entre vos outils.",
     price: "À partir de 900 €",
-    priceDetails: "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé.",
+    priceDetails: "Prix d’appel : 900 €. Le tarif final dépend de la complexité, du nombre d’intégrations et du périmètre du projet.",
     examples: [
-      "Automatisation de processus métier",
-      "Intégrations entre applications",
-      "Assistants et fonctionnalités IA",
-      "Optimisation de tâches métier",
+      "Automatisation de tâches répétitives et du traitement de formulaires ou de données",
+      "Workflows entre outils professionnels, avec connexion de services et d’API",
+      "Intégration de fonctionnalités IA dans les processus métier",
+      "Solutions adaptées aux besoins spécifiques de l’entreprise",
     ],
     href: "/devis?type=automation",
   },
@@ -131,7 +131,7 @@ export default function Tarifs() {
               Tarifs et prestations
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Les offres de sites web sont affichées ci-dessous. Les applications et les automatisations ont un tarif de départ ; leur prix définitif est établi selon le périmètre du projet.
+              Les offres de création de sites web sont distinctes des prestations d’applications web et SaaS et d’automatisation IA. Chacune possède son propre tarif de référence ; le devis est établi selon le périmètre du projet.
             </p>
           </motion.div>
 
@@ -189,8 +189,8 @@ export default function Tarifs() {
 
           <motion.section variants={fadeInUp} className="mt-16" aria-labelledby="custom-pricing-title">
             <div className="mb-6">
-              <h3 id="custom-pricing-title" className="text-2xl font-bold text-foreground">Projets sur mesure</h3>
-              <p className="text-muted mt-2">Chaque projet est étudié selon son périmètre et fait l&apos;objet d&apos;un devis personnalisé.</p>
+              <h3 id="custom-pricing-title" className="text-2xl font-bold text-foreground">Applications et automatisations</h3>
+              <p className="text-muted mt-2">Prestations indépendantes des offres de création de sites web. Les projets complexes font l&apos;objet d&apos;un devis personnalisé après étude.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {customServices.map((service) => {

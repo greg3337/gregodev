@@ -180,16 +180,16 @@ export default function Article2() {
           récupération après expiration, et la page de paiement sans friction.
         </P>
         <P>
-          J&apos;ai choisi de ne pas intégrer Stripe dès le début — le premier mois, les
-          conversions Premium se faisaient manuellement via email. Ça m&apos;a évité 2 semaines de
-          dev pour une fonctionnalité qui ne serait utilisée que par une petite partie des utilisateurs au départ.
+          J&apos;ai choisi de ne pas intégrer Stripe au lancement : les conversions Premium se
+          faisaient manuellement par email. Cette étape m&apos;a permis d&apos;observer l&apos;usage
+          avant d&apos;investir dans une intégration de paiement.
         </P>
 
         <H3>3. La gestion des emails avec Brevo</H3>
         <P>
           Confirmation d&apos;inscription, récupération de mot de passe, notification hebdomadaire des
           nouvelles recettes sauvegardées — Brevo couvre tout ça avec une API simple et un plan
-          gratuit généreux. Intégration en moins d&apos;une journée.
+          gratuit. L&apos;intégration répond aux besoins d&apos;email transactionnel du projet.
         </P>
 
         <H2>Ce que j&apos;ai appris</H2>
@@ -198,7 +198,7 @@ export default function Article2() {
           {[
             {
               title: "Lancez tôt, améliorez après",
-              desc: "La version 1 de Mon Frigo Malin était imparfaite. Beaucoup de choses ne fonctionnaient pas comme prévu. Mais elle était en ligne, et les retours d'utilisateurs réels valent 10x plus que toutes les spécifications imaginaires.",
+              desc: "La version 1 de Mon Frigo Malin était imparfaite. Beaucoup de choses ne fonctionnaient pas comme prévu. Mais elle était en ligne, et les retours d'utilisateurs réels m'ont aidé à comprendre les besoins mieux que des spécifications imaginées à l'avance.",
             },
             {
               title: "L'IA n'est pas magique, elle est guidée",
@@ -206,7 +206,7 @@ export default function Article2() {
             },
             {
               title: "Le design compte autant que le code",
-              desc: "J'ai refait l'interface 3 fois. Chaque refonte a augmenté le temps moyen passé sur l'app de façon mesurable. Le code peut être parfait — si l'expérience utilisateur est confuse, les gens partent.",
+              desc: "J'ai retravaillé l'interface pour rendre l'expérience plus claire. Le code peut être solide — si l'expérience utilisateur est confuse, certaines personnes peuvent ne pas trouver ce qu'elles cherchent.",
             },
           ].map((item) => (
             <div
@@ -245,8 +245,8 @@ export default function Article2() {
             Vous avez une idée d&apos;app ?
           </h2>
           <p className="text-muted mb-6 max-w-md mx-auto">
-            De l&apos;idée au MVP en quelques semaines. Je transforme votre concept en produit
-            fonctionnel — avec ou sans IA.
+            Je vous accompagne du cadrage au développement d’un MVP, selon le périmètre défini —
+            avec ou sans IA.
           </p>
           <a
             href="mailto:contact@gregodev.com"

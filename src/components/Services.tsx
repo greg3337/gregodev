@@ -20,14 +20,14 @@ const services = [
       "Optimisation technique et référencement",
     ],
     href: "/devis?type=website",
-    cta: "Parler de mon site",
+    cta: "Demander un devis pour mon site",
   },
   {
     icon: Layers,
     title: "Applications web et SaaS",
     description: "Des applications et outils numériques développés sur mesure, selon le périmètre défini avec vous.",
     price: "À partir de 2 500 €",
-    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé.",
+    priceDetails: "Le tarif définitif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets complexes font l’objet d’un devis personnalisé après étude.",
     features: [
       "Applications personnalisées et espaces clients",
       "Tableaux de bord et outils de gestion",
@@ -36,7 +36,7 @@ const services = [
       "Fonctionnalités métier spécifiques",
     ],
     href: "/devis?type=application",
-    cta: "Présenter mon application",
+    cta: "Demander un devis pour mon application",
   },
   {
     icon: Cpu,
@@ -51,7 +51,7 @@ const services = [
       "Fonctionnalités intelligentes adaptées au projet",
     ],
     href: "/devis?type=automation",
-    cta: "Décrire mon besoin",
+    cta: "Demander un devis pour mon automatisation IA",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function Services() {
               Services
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Trois activités complémentaires, adaptées au périmètre de votre projet.
+              Trois prestations distinctes : sites web, applications web et SaaS, et automatisation ou intégration IA.
             </p>
           </motion.div>
 

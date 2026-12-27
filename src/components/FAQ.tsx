@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Que comprend l’offre de site web sur mesure ?",
-    a: `À partir de 2 000 €, elle concerne la création ou la refonte d’un site web avec un périmètre défini selon le projet. Les fonctionnalités, le délai indicatif (généralement 4 à 8 semaines) et les modalités sont précisés dans le devis. ${EXTERNAL_COSTS_NOTE}`,
+    a: `À partir de 2 000 €, ce tarif concerne uniquement la création ou la refonte d’un site web, avec un périmètre défini selon le projet. Les applications web et SaaS sont des prestations distinctes, à partir de 2 500 €. Les fonctionnalités, le délai indicatif (généralement 4 à 8 semaines) et les modalités sont précisés dans le devis. ${EXTERNAL_COSTS_NOTE}`,
   },
   {
     q: "Quelle différence entre un site web et une application web ou SaaS ?",

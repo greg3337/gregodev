@@ -280,7 +280,7 @@ export default function DevisSimulator() {
     scrollToStepStart();
   }
 
-  async function downloadPDF() {
+  async function downloadPDF(includePersonalDetails = true) {
     if (!quote) return;
     setPdfLoading(true);
     try {
@@ -297,9 +297,9 @@ export default function DevisSimulator() {
         <DevisRecapPDF
           quoteNumber={quoteNumber}
           emissionDate={emissionDate}
-          name={formData.name}
-          email={formData.email}
-          address={formData.address}
+          name={includePersonalDetails ? formData.name : ""}
+          email={includePersonalDetails ? formData.email : ""}
+          address={includePersonalDetails ? formData.address : ""}
           packId={selectedPack}
           packLabel={quote.planLabel}
           packPrice={quote.price}
@@ -309,15 +309,8 @@ export default function DevisSimulator() {
       ).toBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const safeName = formData.name
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
-      const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `estimation-gregodev-${safeName}-${dateStr}.pdf`;
+      a.download = "recapitulatif-devis-gregodev.pdf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -715,6 +708,16 @@ export default function DevisSimulator() {
                 </div>
               )}
 
+              <button
+                type="button"
+                onClick={() => downloadPDF(false)}
+                disabled={pdfLoading}
+                className="inline-flex w-full items-center justify-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-3 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download size={16} />
+                {pdfLoading ? "Génération du PDF…" : "Télécharger mon récapitulatif PDF"}
+              </button>
+
               {/* Contact form */}
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-6">Démarrer ce projet</p>
@@ -756,12 +759,12 @@ export default function DevisSimulator() {
                         </>
                       )}
                       <button
-                        onClick={downloadPDF}
+                        onClick={() => downloadPDF()}
                         disabled={pdfLoading}
                         className="inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Download size={15} />
-                        {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
+                        {pdfLoading ? "Génération…" : "Télécharger mon récapitulatif PDF"}
                       </button>
                     </div>
                   </div>

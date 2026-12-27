@@ -20,6 +20,8 @@ export interface DevisRecapProps {
 
 // ─── Static provider data ─────────────────────────────────────────────────────
 
+const MAINTENANCE_TERMS = "L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance. Il commence à la livraison effective du projet, sans durée minimale. Il peut être résilié à tout moment par e-mail, sans frais. La résiliation prend effet à la fin de la période déjà payée ; aucune nouvelle période n’est facturée après cette date.";
+
 const PROVIDER = {
   name: "Grégoire Pelizzardi",
   brand: "GregoDev",
@@ -74,7 +76,7 @@ const PACK_DATA: Record<string, {
   "sur-mesure": {
     title: "Création ou refonte de site web sur mesure",
     features: [
-      "Périmètre du site défini selon le projet",
+      "Création ou refonte d’un site web avec un périmètre défini ensemble",
       "Design responsive",
       "Optimisation technique et référencement adaptés au projet",
       "Fonctionnalités précisées dans le devis accepté",
@@ -88,8 +90,8 @@ const PACK_DATA: Record<string, {
     title: "Projet d’application web ou SaaS",
     features: [
       "À partir de 2 500 €",
-      "Tarif définitif selon les fonctionnalités, la complexité, les intégrations et le périmètre du projet",
-      "Les projets plus importants font l’objet d’un devis personnalisé",
+      "Tarif définitif selon les fonctionnalités, la complexité, les intégrations et le périmètre",
+      "Périmètre défini après étude ; les projets plus importants font l’objet d’un devis personnalisé",
     ],
     price: null,
     display: "À partir de 2 500,00",
@@ -100,8 +102,10 @@ const PACK_DATA: Record<string, {
     title: "Projet d’automatisation ou d’intégration IA",
     features: [
       "À partir de 900 €",
-      "Tarif final selon la complexité, le nombre d’intégrations et le périmètre du projet",
-      "Périmètre et devis personnalisé définis après étude du besoin",
+      "Automatisation des tâches répétitives et du traitement de formulaires ou de données",
+      "Workflows entre outils professionnels et connexion de services ou d’API",
+      "Intégration de fonctionnalités IA dans les processus métier",
+      "Tarif final selon la complexité, le nombre d’intégrations et le périmètre défini après étude",
     ],
     price: null,
     display: "À partir de 900,00",
@@ -366,12 +370,12 @@ export function DevisRecapPDF({
   }
 
   const paymentConditions = isMaintenance
-    ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
+    ? MAINTENANCE_TERMS
     : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
     <Document
-      title={`${quoteNumber} — Estimation GregoDev pour ${name}`}
+      title={name ? `${quoteNumber} — Estimation GregoDev pour ${name}` : `${quoteNumber} — Récapitulatif de devis GregoDev`}
       author={PROVIDER.name}
       subject="Estimation indicative non contractuelle de prestations informatiques"
     >
@@ -394,14 +398,22 @@ export function DevisRecapPDF({
             <Text style={[s.providerLine, { marginTop: 5 }]}>{PROVIDER.email} · {PROVIDER.web}</Text>
           </View>
 
-          {/* Client */}
+          {/* Recipient details or generic simulation recap */}
           <View style={s.headerHalf}>
-            <Text style={s.clientLabel}>ESTIMATION PRÉPARÉE POUR</Text>
-            <Text style={s.clientName}>{name}</Text>
-            <Text style={s.clientLine}>{email}</Text>
-            {address ? (
-              <Text style={[s.clientLine, { marginTop: 4 }]}>{address}</Text>
-            ) : null}
+            {name || email || address ? (
+              <>
+                <Text style={s.clientLabel}>ESTIMATION PRÉPARÉE POUR</Text>
+                {name ? <Text style={s.clientName}>{name}</Text> : null}
+                {email ? <Text style={s.clientLine}>{email}</Text> : null}
+                {address ? <Text style={[s.clientLine, { marginTop: 4 }]}>{address}</Text> : null}
+              </>
+            ) : (
+              <>
+                <Text style={s.clientLabel}>RÉCAPITULATIF DU PROJET</Text>
+                <Text style={s.clientName}>Simulation GregoDev</Text>
+                <Text style={s.clientLine}>Document sans données personnelles</Text>
+              </>
+            )}
           </View>
         </View>
 
@@ -459,8 +471,9 @@ export function DevisRecapPDF({
                   <Text key={i} style={s.tableFeature}>• {f}</Text>
                 ))}
                 <Text style={[s.tableFeature, { marginTop: 3, fontFamily: "Helvetica-Oblique" }]}>
-                  Abonnement démarrant à la livraison du projet — résiliable à tout moment
+                  {MAINTENANCE_TERMS}
                 </Text>
+
               </View>
               <View>
                 <Text style={s.tablePrice}>{MAINTENANCE_ADDON.display}</Text>

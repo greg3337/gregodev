@@ -49,6 +49,7 @@ const timelines = [
 // Step indices for non-maintenance packs: 0=Pack, 1=Options, 2=Délai, 3=Result
 // Step indices for maintenance pack:       0=Pack, skip to 3=Result
 const STEPS = ["Pack", "Options", "Délai"];
+const MAINTENANCE_TERMS = "L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance. Il commence à la livraison effective du projet, sans durée minimale. Il peut être résilié à tout moment par e-mail, sans frais. La résiliation prend effet à la fin de la période déjà payée ; aucune nouvelle période n’est facturée après cette date.";
 
 // ─── Pack features ───────────────────────────────────────────────────────────
 
@@ -157,13 +158,16 @@ export default function DevisSimulator() {
   const searchParams = useSearchParams();
   const packParam = searchParams.get("pack");
   const typeParam = searchParams.get("type");
-  const initialProject = typeParam === "application"
-    ? "application-web"
-    : typeParam === "automation"
-      ? "automation"
-      : "";
+  const initialProject = typeParam === "website"
+    ? ""
+    : typeParam === "application"
+      ? "application-web"
+      : typeParam === "automation"
+        ? "automation"
+        : "";
 
   const [step, setStep] = useState(() => {
+    if (typeParam === "website" && !packParam) return 0;
     if (packParam === "maintenance") return 3;
     if (packParam === "starter" || packParam === "vitrine-pro" || packParam === "sur-mesure") return 1;
     return 0;
@@ -189,6 +193,8 @@ export default function DevisSimulator() {
     companyWebsite: "",
   }));
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "partial" | "error" | "unknown">("idle");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; message?: string }>({});
+  const [touchedFields, setTouchedFields] = useState<{ name?: boolean; message?: boolean }>({});
   const [pdfLoading, setPdfLoading] = useState(false);
   const requestId = useRef<string | null>(null);
   const submitting = useRef(false);
@@ -196,8 +202,22 @@ export default function DevisSimulator() {
   const canContinue = [selectedPack !== "", withMaintenance !== null, timeline !== ""];
   const isDone = step === 3;
 
+  function validateField(field: "name" | "message", value: string) {
+    const trimmedValue = value.trim();
+    if (field === "name" && trimmedValue.length < 2) return "Le nom doit contenir au moins 2 caractères.";
+    if (field === "message" && trimmedValue.length < 10) return "Le message doit contenir au moins 10 caractères.";
+    return "";
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const errors = {
+      name: validateField("name", formData.name),
+      message: validateField("message", formData.message),
+    };
+    setTouchedFields({ name: true, message: true });
+    setFieldErrors(errors);
+    if (errors.name || errors.message) return;
     if (submitting.current) return;
     submitting.current = true;
     setFormStatus("loading");
@@ -261,7 +281,7 @@ export default function DevisSimulator() {
     scrollToStepStart();
   }
 
-  async function downloadPDF() {
+  async function downloadPDF(includePersonalDetails = true) {
     if (!quote) return;
     setPdfLoading(true);
     try {
@@ -278,9 +298,9 @@ export default function DevisSimulator() {
         <DevisRecapPDF
           quoteNumber={quoteNumber}
           emissionDate={emissionDate}
-          name={formData.name}
-          email={formData.email}
-          address={formData.address}
+          name={includePersonalDetails ? formData.name : ""}
+          email={includePersonalDetails ? formData.email : ""}
+          address={includePersonalDetails ? formData.address : ""}
           packId={selectedPack}
           packLabel={quote.planLabel}
           packPrice={quote.price}
@@ -290,15 +310,8 @@ export default function DevisSimulator() {
       ).toBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const safeName = formData.name
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
-      const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `estimation-gregodev-${safeName}-${dateStr}.pdf`;
+      a.download = "recapitulatif-devis-gregodev.pdf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -313,6 +326,8 @@ export default function DevisSimulator() {
     setSelectedPack(""); setWithMaintenance(null); setTimeline("");
     setFormData({ name: "", email: "", address: "", message: "", privacyAcknowledged: false, companyWebsite: "" });
     setFormStatus("idle");
+    setFieldErrors({});
+    setTouchedFields({});
     requestId.current = null;
     scrollToStepStart();
   }
@@ -619,39 +634,29 @@ export default function DevisSimulator() {
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02] space-y-3">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-4">Modalités de paiement</p>
                 {quote.plan === "maintenance" ? (
-                  <>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted">Facturation</span>
-                      <span className="text-foreground font-medium">Mensuelle</span>
-                    </div>
-                    <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">Résiliation</span>
-                      <span className="text-foreground font-medium">À tout moment</span>
-                    </div>
-                  </>
-                ) : isCustomQuote ? (
-                  <p className="text-sm text-muted leading-relaxed">
-                    30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
-                  </p>
+                  <p className="text-sm text-muted leading-relaxed">{MAINTENANCE_TERMS}</p>
                 ) : (
                   <>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted">À la commande</span>
-                      <span className="text-foreground font-medium">30 % d&apos;acompte</span>
-                    </div>
-                    <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">Après vérification en préproduction</span>
-                      <span className="text-foreground font-medium">70 % de solde</span>
-                    </div>
-                    <p className="text-xs text-muted leading-relaxed">
-                      Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
-                    </p>
-                    {withMaintenance && (
-                      <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                        <span className="text-muted">Maintenance — facturation</span>
-                        <span className="text-foreground font-medium">Mensuelle dès la livraison</span>
-                      </div>
+                    {isCustomQuote ? (
+                      <p className="text-sm text-muted leading-relaxed">
+                        30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted">À la commande</span>
+                          <span className="text-foreground font-medium">30 % d&apos;acompte</span>
+                        </div>
+                        <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
+                          <span className="text-muted">Après vérification en préproduction</span>
+                          <span className="text-foreground font-medium">70 % de solde</span>
+                        </div>
+                        <p className="text-xs text-muted leading-relaxed">
+                          Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
+                        </p>
+                      </>
                     )}
+                    {withMaintenance && <p className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 text-sm text-muted leading-relaxed">{MAINTENANCE_TERMS}</p>}
                   </>
                 )}
               </div>
@@ -694,6 +699,16 @@ export default function DevisSimulator() {
                 </div>
               )}
 
+              <button
+                type="button"
+                onClick={() => downloadPDF(false)}
+                disabled={pdfLoading}
+                className="inline-flex w-full items-center justify-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-3 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download size={16} />
+                {pdfLoading ? "Génération du PDF…" : "Télécharger mon récapitulatif PDF"}
+              </button>
+
               {/* Contact form */}
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-6">Démarrer ce projet</p>
@@ -735,27 +750,40 @@ export default function DevisSimulator() {
                         </>
                       )}
                       <button
-                        onClick={downloadPDF}
+                        onClick={() => downloadPDF()}
                         disabled={pdfLoading}
                         className="inline-flex items-center gap-2 bg-accent/10 hover:bg-accent/20 border border-accent/30 text-accent text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Download size={15} />
-                        {pdfLoading ? "Génération…" : "Télécharger mon récap PDF"}
+                        {pdfLoading ? "Génération…" : "Télécharger mon récapitulatif PDF"}
                       </button>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <input
-                      type="text"
-                      placeholder="Votre nom"
-                      aria-label="Votre nom"
-                      disabled={formStatus === "loading"}
-                      value={formData.name}
-                      onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
-                    />
+                    <div className="flex flex-col gap-1">
+                      <input
+                        type="text"
+                        placeholder="Votre nom"
+                        aria-label="Votre nom"
+                        aria-invalid={Boolean(touchedFields.name && fieldErrors.name)}
+                        aria-describedby={touchedFields.name && fieldErrors.name ? "quote-name-error" : undefined}
+                        disabled={formStatus === "loading"}
+                        value={formData.name}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((f) => ({ ...f, name: value }));
+                          if (touchedFields.name) setFieldErrors((errors) => ({ ...errors, name: validateField("name", value) }));
+                        }}
+                        onBlur={() => {
+                          setTouchedFields((fields) => ({ ...fields, name: true }));
+                          setFieldErrors((errors) => ({ ...errors, name: validateField("name", formData.name) }));
+                        }}
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
+                      />
+                      {touchedFields.name && fieldErrors.name && <p id="quote-name-error" aria-live="polite" className="text-red-400 text-xs px-1">{fieldErrors.name}</p>}
+                    </div>
                     <input
                       type="email"
                       placeholder="Votre email"
@@ -775,15 +803,28 @@ export default function DevisSimulator() {
                       onChange={(e) => setFormData((f) => ({ ...f, address: e.target.value }))}
                       className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all"
                     />
-                    <textarea
-                      rows={5}
-                      aria-label="Votre message"
-                      disabled={formStatus === "loading"}
-                      value={formData.message}
-                      onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
-                    />
+                    <div className="flex flex-col gap-1">
+                      <textarea
+                        rows={5}
+                        aria-label="Votre message"
+                        aria-invalid={Boolean(touchedFields.message && fieldErrors.message)}
+                        aria-describedby={touchedFields.message && fieldErrors.message ? "quote-message-error" : undefined}
+                        disabled={formStatus === "loading"}
+                        value={formData.message}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setFormData((f) => ({ ...f, message: value }));
+                          if (touchedFields.message) setFieldErrors((errors) => ({ ...errors, message: validateField("message", value) }));
+                        }}
+                        onBlur={() => {
+                          setTouchedFields((fields) => ({ ...fields, message: true }));
+                          setFieldErrors((errors) => ({ ...errors, message: validateField("message", formData.message) }));
+                        }}
+                        required
+                        className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-transparent text-foreground placeholder:text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/30 transition-all resize-none"
+                      />
+                      {touchedFields.message && fieldErrors.message && <p id="quote-message-error" aria-live="polite" className="text-red-400 text-xs px-1">{fieldErrors.message}</p>}
+                    </div>
                     <div aria-hidden="true" className="sr-only">
                       <label htmlFor="quote-company-website">Ne pas remplir ce champ</label>
                       <input

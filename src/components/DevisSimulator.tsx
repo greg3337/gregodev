@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_SUPPORT } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Layers, Cpu, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -90,7 +90,7 @@ const packFeatures = {
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    "Support prioritaire avec réponse sous 48 heures ouvrées",
+    MAINTENANCE_SUPPORT,
     "Rapport mensuel d'activité",
   ],
 } as const;
@@ -555,7 +555,7 @@ export default function DevisSimulator() {
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Mises à jour de sécurité mensuelles et suivi de maintenance
+                        Mises à jour de sécurité mensuelles
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
@@ -567,7 +567,7 @@ export default function DevisSimulator() {
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        Support prioritaire avec réponse sous 48 heures ouvrées
+                        {MAINTENANCE_SUPPORT}
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
@@ -629,7 +629,7 @@ export default function DevisSimulator() {
                   </>
                 ) : isCustomQuote ? (
                   <p className="text-sm text-muted leading-relaxed">
-                    Les modalités de paiement seront précisées dans le devis personnalisé.
+                    30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
                   </p>
                 ) : (
                   <>

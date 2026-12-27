@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_SUPPORT } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_BACKUPS, MAINTENANCE_CLARIFICATIONS, MAINTENANCE_COMPATIBILITY, MAINTENANCE_CRITICAL_SUPPORT, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_RESPONSE } from "@/lib/maintenance";
 import {
   ChevronRight, ChevronLeft, Check, Zap, Clock, Calendar,
   Globe, Monitor, Server, Layers, Cpu, Sparkles, RefreshCw, ArrowRight, Shield, X, Download,
@@ -93,7 +93,10 @@ const packFeatures = {
     "Mises à jour de sécurité mensuelles",
     MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    MAINTENANCE_SUPPORT,
+    MAINTENANCE_RESPONSE,
+    MAINTENANCE_CRITICAL_SUPPORT,
+    MAINTENANCE_BACKUPS,
+    MAINTENANCE_COMPATIBILITY,
     "Rapport mensuel d'activité",
   ],
 } as const;
@@ -411,7 +414,12 @@ export default function DevisSimulator() {
                   <div className="mb-6">
                     <h2 className="text-xl font-semibold text-foreground">Souhaitez-vous ajouter la Maintenance Sérénité ?</h2>
                     <p className="text-muted text-sm mt-2">{MAINTENANCE_HOSTING} · mises à jour de sécurité · 59 €/mois</p>
-                    <p className="text-muted text-sm mt-2">{MAINTENANCE_INCLUDED}. {MAINTENANCE_ADDITIONAL}</p>
+                    <p className="text-muted text-sm mt-2">{MAINTENANCE_ADDITIONAL}</p>
+                    <ul className="mt-3 grid gap-2 sm:grid-cols-2" aria-label="Informations importantes sur la Maintenance Sérénité">
+                      {MAINTENANCE_CLARIFICATIONS.map((disclosure) => (
+                        <li key={disclosure} className="text-xs leading-relaxed text-muted">{disclosure}</li>
+                      ))}
+                    </ul>
                   </div>
 
                   {/* Oui */}
@@ -584,7 +592,19 @@ export default function DevisSimulator() {
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />
-                        {MAINTENANCE_SUPPORT}
+                        {MAINTENANCE_RESPONSE}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        {MAINTENANCE_CRITICAL_SUPPORT}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        {MAINTENANCE_BACKUPS}
+                      </li>
+                      <li className="flex items-center gap-3 text-sm text-accent font-medium">
+                        <Shield size={15} className="text-accent shrink-0" />
+                        {MAINTENANCE_COMPATIBILITY}
                       </li>
                       <li className="flex items-center gap-3 text-sm text-accent font-medium">
                         <Shield size={15} className="text-accent shrink-0" />

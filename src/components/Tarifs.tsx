@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { Check, Shield, Layers, Cpu } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_SUPPORT } from "@/lib/maintenance";
+import { EXTERNAL_COSTS_NOTE, MAINTENANCE_ADDITIONAL, MAINTENANCE_BACKUPS, MAINTENANCE_COMPATIBILITY, MAINTENANCE_CRITICAL_SUPPORT, MAINTENANCE_HOSTING, MAINTENANCE_INCLUDED, MAINTENANCE_RESPONSE } from "@/lib/maintenance";
 
 const MotionLink = motion.create(Link);
 
@@ -103,9 +103,8 @@ const maintenancePlan = {
   features: [
     MAINTENANCE_HOSTING,
     "Mises à jour de sécurité mensuelles",
-    MAINTENANCE_INCLUDED,
     MAINTENANCE_ADDITIONAL,
-    MAINTENANCE_SUPPORT,
+    MAINTENANCE_CRITICAL_SUPPORT,
     "Rapport mensuel d'activité",
   ],
 };
@@ -243,6 +242,14 @@ export default function Tarifs() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-4 border-t border-black/10 pt-4 dark:border-white/10">
+                  <p className="text-xs font-semibold text-muted mb-2">À savoir</p>
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {[MAINTENANCE_BACKUPS, MAINTENANCE_INCLUDED, MAINTENANCE_COMPATIBILITY, MAINTENANCE_RESPONSE].map((disclosure) => (
+                      <li key={disclosure} className="text-xs leading-relaxed text-muted">{disclosure}</li>
+                    ))}
+                  </ul>
+                </div>
                 <p className="text-xs text-muted mt-4">Cette offre est proposée séparément et n&apos;est pas automatiquement applicable à chaque projet.</p>
               </div>
               <MotionLink

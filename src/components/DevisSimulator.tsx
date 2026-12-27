@@ -29,7 +29,7 @@ const projectGroups = [
   {
     title: "Automatisation / intégration IA",
     options: [
-      { id: "automation", icon: Cpu, label: "Automatisation et intégration IA", sublabel: "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin", price: "À partir de 900 €" },
+      { id: "automation", icon: Cpu, label: "Automatisation et intégration IA", sublabel: "Prix final selon la complexité, le nombre d’intégrations et le périmètre du projet", price: "À partir de 900 €" },
     ],
   },
   {
@@ -82,8 +82,10 @@ const packFeatures = {
   ],
   automation: [
     "À partir de 900 €",
-    "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin",
-    "Périmètre défini après étude ; les projets plus importants font l’objet d’un devis personnalisé",
+    "Automatisation des tâches répétitives et du traitement de formulaires ou de données",
+    "Workflows entre outils professionnels et connexion de services ou d’API",
+    "Intégration de fonctionnalités IA dans les processus métier",
+    "Tarif final selon la complexité, le nombre d’intégrations et le périmètre défini après étude",
   ],
   maintenance: [
     MAINTENANCE_HOSTING,
@@ -114,7 +116,7 @@ function getInitialMessage(plan: string, withMaintenance: boolean | null, timeli
   if (plan === "application-web" || plan === "automation") {
     const priceFactors = plan === "application-web"
       ? "les fonctionnalités, la complexité, les intégrations et le périmètre"
-      : "le nombre d’automatisations, les outils à connecter et la complexité du besoin";
+      : "la complexité, le nombre d’intégrations et le périmètre du projet";
     return `Projet : ${q.planLabel}\nRepère tarifaire : ${q.price} (prix de départ indicatif). Tarif définitif selon ${priceFactors}; les projets plus importants font l’objet d’un devis personnalisé.\n\nBonjour, je souhaite échanger au sujet de ce projet et recevoir un devis personnalisé.`;
   }
   const timelineLabel = timelines.find((t) => t.id === timeline)?.label ?? "";
@@ -533,7 +535,7 @@ export default function DevisSimulator() {
                 <p className="-mt-3 text-center text-xs leading-relaxed text-muted">
                   {quote.plan === "application-web"
                     ? "Le tarif dépend des fonctionnalités, de la complexité, des intégrations et du périmètre. Les projets plus importants font l’objet d’un devis personnalisé."
-                    : "Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé."}
+                    : "Le tarif final dépend de la complexité, du nombre d’intégrations et du périmètre du projet. Un devis personnalisé est établi après étude du besoin."}
                 </p>
               )}
 

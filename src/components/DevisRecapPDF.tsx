@@ -100,8 +100,8 @@ const PACK_DATA: Record<string, {
     title: "Projet d’automatisation ou d’intégration IA",
     features: [
       "À partir de 900 €",
-      "Tarif selon le nombre d’automatisations, les outils à connecter et la complexité du besoin",
-      "Les projets plus importants font l’objet d’un devis personnalisé",
+      "Tarif final selon la complexité, le nombre d’intégrations et le périmètre du projet",
+      "Périmètre et devis personnalisé définis après étude du besoin",
     ],
     price: null,
     display: "À partir de 900,00",

@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Quel est le tarif d’une automatisation ou d’une intégration IA ?",
-    a: "Les projets d’automatisation et d’intégration IA démarrent à partir de 900 €. Le tarif dépend du nombre d’automatisations, des outils à connecter et de la complexité du besoin. Les projets plus importants font l’objet d’un devis personnalisé après étude.",
+    a: "Les projets d’automatisation et d’intégration IA démarrent à partir de 900 €. Le tarif final dépend de la complexité, du nombre d’intégrations et du périmètre du projet. Un devis personnalisé est établi après étude du besoin.",
   },
   {
     q: "Comment demander un devis pour une application ou une automatisation ?",
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Quels projets d’automatisation et d’intégration IA sont possibles ?",
-    a: "Selon le besoin, un projet peut porter sur l’automatisation de tâches ou de processus métier, la connexion entre applications, l’intégration de solutions d’intelligence artificielle ou la création de fonctionnalités adaptées. Le périmètre est étudié avant tout engagement.",
+    a: "Selon vos besoins, la prestation peut automatiser des tâches répétitives ou le traitement de formulaires et de données, créer des workflows entre vos outils professionnels, connecter des services et des API, ou intégrer des fonctionnalités IA à vos processus métier. L’objectif est de réduire les opérations manuelles, de faire gagner du temps aux équipes et de faciliter la circulation des informations. Le périmètre est défini après étude.",
   },
   {
     q: "Que comprend la Maintenance Sérénité ?",

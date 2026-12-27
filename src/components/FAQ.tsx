@@ -12,6 +12,10 @@ const faqs = [
     a: "À titre indicatif, comptez 7 jours ouvrés pour Starter, 2 à 3 semaines pour Vitrine Pro et généralement 4 à 8 semaines pour un site web sur mesure. Ces délais ne sont pas garantis : le délai définitif est confirmé dans le devis après cadrage du projet et réception des éléments nécessaires.",
   },
   {
+    q: "Quelles sont les étapes d’un projet ?",
+    a: "Nous commençons par comprendre votre besoin, puis définissons le périmètre et vous transmettons un devis personnalisé gratuit et sans engagement. Après validation du devis, le projet est conçu et développé, puis présenté en préproduction pour vérification. Les corrections portent sur les anomalies signalées relevant du périmètre convenu. La livraison finale et la mise en ligne suivent les modalités précisées dans le devis.",
+  },
+  {
     q: "Que comprend l'offre Starter ?",
     a: `Starter à 490 € comprend un site vitrine de 1 à 3 pages (une landing page est possible dans cette limite), un design responsive, le SEO de base, un formulaire de contact et la mise en ligne. ${EXTERNAL_COSTS_NOTE}`,
   },

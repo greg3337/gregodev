@@ -24,9 +24,9 @@ const projects = [
     category: "Sites web",
     title: "Boulangerie du Quartier",
     href: "https://boulangerie.gregodev.com",
-    tag: "Création de site vitrine · HTML/CSS",
+    tag: "Démonstration fictive · site vitrine",
     description:
-      "Création d’un site vitrine pour une boulangerie locale, avec présentation de ses produits et formulaire de contact.",
+      "Exemple fictif de site vitrine pour une boulangerie, imaginé pour présenter des produits et un formulaire de contact. Ce projet de démonstration n’est pas une commande client.",
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive"],
     flagship: false,
   },
@@ -34,9 +34,9 @@ const projects = [
     category: "Sites web",
     title: "Nocturne Restaurant",
     href: "https://nocturne-adu6.vercel.app",
-    tag: "Création de site web · Next.js",
+    tag: "Démonstration fictive · site de restaurant",
     description:
-      "Création d’une page de présentation pour un restaurant gastronomique, avec son système de réservation intégré.",
+      "Exemple fictif de page de présentation pour un restaurant, avec une interface de réservation. Ce projet de démonstration n’est pas une commande client.",
     tech: ["Next.js", "React", "Tailwind CSS"],
     flagship: false,
   },
@@ -44,9 +44,9 @@ const projects = [
     category: "Sites web",
     title: "Cave & Terroir",
     href: "https://cave-terroir.vercel.app",
-    tag: "Création de site e-commerce · Next.js",
+    tag: "Démonstration fictive · boutique en ligne",
     description:
-      "Création d’un site e-commerce pour une épicerie fine bordelaise, présentant vins, fromages et produits du terroir.",
+      "Exemple fictif de boutique en ligne pour une épicerie fine, présentant des vins, fromages et produits du terroir. Ce projet de démonstration n’est pas une commande client.",
     tech: ["Next.js 14", "TypeScript", "Tailwind CSS"],
     flagship: false,
   },
@@ -54,8 +54,8 @@ const projects = [
     category: "Sites web",
     title: "Électricité Moreau",
     href: "https://electricien-chi.vercel.app",
-    tag: "Création de site vitrine · Next.js",
-    description: "Création d’un site vitrine pour un électricien indépendant à Bordeaux, avec présentation de ses services et formulaire de contact.",
+    tag: "Démonstration fictive · site vitrine",
+    description: "Exemple fictif de site vitrine pour un électricien, avec présentation de services et formulaire de contact. Ce projet de démonstration n’est pas une commande client.",
     tech: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     flagship: false,
   },
@@ -77,13 +77,15 @@ export default function Projets() {
         >
           <motion.div variants={fadeInUp} className="text-center mb-16">
             <span className="text-accent text-sm font-semibold uppercase tracking-widest">
-              Réalisations
+              Projets
             </span>
             <h2 className="text-3xl md:text-5xl font-bold mt-2 text-foreground">
-              Projets
+              Exemples de projets
             </h2>
             <p className="text-muted mt-4 max-w-2xl mx-auto text-lg">
-              Des projets concrets, livrés et en production.
+              Mon Frigo Malin est un projet applicatif personnel. Les quatre sites présentés sont
+              des démonstrations fictives, conçues pour illustrer différents formats de site ;
+              ils ne correspondent pas à des commandes clients.
             </p>
           </motion.div>
 

@@ -342,10 +342,10 @@ export default function CGV() {
 
           <H2>11. Maintenance Sérénité</H2>
           <P>
-            L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance,
-            sans engagement de durée minimale. Il comprend jusqu’à une heure de petites modifications
-            par mois; le temps non utilisé n’est pas reporté. Toute intervention supplémentaire ou
-            évolution hors de ce volume fait l’objet d’un devis accepté avant intervention.
+            L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance. Il commence à la livraison effective du projet, sans durée minimale. Il peut être résilié à tout moment par e-mail, sans frais. La résiliation prend effet à la fin de la période déjà payée ; aucune nouvelle période n’est facturée après cette date.
+          </P>
+          <P>
+            Il comprend jusqu’à une heure de petites modifications par mois; le temps non utilisé n’est pas reporté. Toute intervention supplémentaire ou évolution hors de ce volume fait l’objet d’un devis accepté avant intervention.
           </P>
           <P>
             L’offre comprend les mises à jour de sécurité mensuelles dans la mesure de leur
@@ -361,10 +361,7 @@ export default function CGV() {
             sa disponibilité et à sa compatibilité technique.
           </P>
           <P>
-            Le Client peut résilier l’abonnement à tout moment par e-mail, sans frais. La résiliation
-            prend effet à la fin de la période déjà payée; aucune nouvelle période n’est facturée
-            après cette date. Les éléments de réversibilité sont remis dans les conditions de
-            l’article 12.
+            Les éléments de réversibilité sont remis dans les conditions de l’article 12.
           </P>
 
           <H2>12. Réversibilité et restitution des éléments</H2>

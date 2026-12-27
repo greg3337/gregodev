@@ -49,6 +49,7 @@ const timelines = [
 // Step indices for non-maintenance packs: 0=Pack, 1=Options, 2=Délai, 3=Result
 // Step indices for maintenance pack:       0=Pack, skip to 3=Result
 const STEPS = ["Pack", "Options", "Délai"];
+const MAINTENANCE_TERMS = "L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance. Il commence à la livraison effective du projet, sans durée minimale. Il peut être résilié à tout moment par e-mail, sans frais. La résiliation prend effet à la fin de la période déjà payée ; aucune nouvelle période n’est facturée après cette date.";
 
 // ─── Pack features ───────────────────────────────────────────────────────────
 
@@ -633,39 +634,29 @@ export default function DevisSimulator() {
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02] space-y-3">
                 <p className="text-xs font-semibold text-muted uppercase tracking-wide mb-4">Modalités de paiement</p>
                 {quote.plan === "maintenance" ? (
-                  <>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted">Facturation</span>
-                      <span className="text-foreground font-medium">Mensuelle</span>
-                    </div>
-                    <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">Résiliation</span>
-                      <span className="text-foreground font-medium">À tout moment</span>
-                    </div>
-                  </>
-                ) : isCustomQuote ? (
-                  <p className="text-sm text-muted leading-relaxed">
-                    30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
-                  </p>
+                  <p className="text-sm text-muted leading-relaxed">{MAINTENANCE_TERMS}</p>
                 ) : (
                   <>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted">À la commande</span>
-                      <span className="text-foreground font-medium">30 % d&apos;acompte</span>
-                    </div>
-                    <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                      <span className="text-muted">Après vérification en préproduction</span>
-                      <span className="text-foreground font-medium">70 % de solde</span>
-                    </div>
-                    <p className="text-xs text-muted leading-relaxed">
-                      Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
-                    </p>
-                    {withMaintenance && (
-                      <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
-                        <span className="text-muted">Maintenance — facturation</span>
-                        <span className="text-foreground font-medium">Mensuelle dès la livraison</span>
-                      </div>
+                    {isCustomQuote ? (
+                      <p className="text-sm text-muted leading-relaxed">
+                        30 % d&apos;acompte à la commande. Le solde de 70 % est dû après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant la remise des livrables finaux et la mise en ligne.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted">À la commande</span>
+                          <span className="text-foreground font-medium">30 % d&apos;acompte</span>
+                        </div>
+                        <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 flex justify-between text-sm">
+                          <span className="text-muted">Après vérification en préproduction</span>
+                          <span className="text-foreground font-medium">70 % de solde</span>
+                        </div>
+                        <p className="text-xs text-muted leading-relaxed">
+                          Après correction des anomalies relevant du périmètre convenu, le solde est dû avant la remise des livrables finaux et la mise en ligne.
+                        </p>
+                      </>
                     )}
+                    {withMaintenance && <p className="border-t border-black/[0.06] dark:border-white/[0.06] pt-3 text-sm text-muted leading-relaxed">{MAINTENANCE_TERMS}</p>}
                   </>
                 )}
               </div>

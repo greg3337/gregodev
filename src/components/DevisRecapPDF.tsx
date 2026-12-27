@@ -20,6 +20,8 @@ export interface DevisRecapProps {
 
 // ─── Static provider data ─────────────────────────────────────────────────────
 
+const MAINTENANCE_TERMS = "L’abonnement Maintenance Sérénité est facturé 59 € par mois, mensuellement à l’avance. Il commence à la livraison effective du projet, sans durée minimale. Il peut être résilié à tout moment par e-mail, sans frais. La résiliation prend effet à la fin de la période déjà payée ; aucune nouvelle période n’est facturée après cette date.";
+
 const PROVIDER = {
   name: "Grégoire Pelizzardi",
   brand: "GregoDev",
@@ -368,7 +370,7 @@ export function DevisRecapPDF({
   }
 
   const paymentConditions = isMaintenance
-    ? "Facturation mensuelle à l’avance.\nRésiliation possible à tout moment sans frais."
+    ? MAINTENANCE_TERMS
     : "Acompte de 30 % à la commande.\nSolde de 70 % après vérification en préproduction et correction des anomalies signalées relevant du périmètre convenu, avant remise des livrables finaux et mise en ligne.\nPaiement par Stripe ou virement bancaire.";
 
   return (
@@ -469,8 +471,9 @@ export function DevisRecapPDF({
                   <Text key={i} style={s.tableFeature}>• {f}</Text>
                 ))}
                 <Text style={[s.tableFeature, { marginTop: 3, fontFamily: "Helvetica-Oblique" }]}>
-                  Abonnement démarrant à la livraison du projet — résiliable à tout moment
+                  {MAINTENANCE_TERMS}
                 </Text>
+
               </View>
               <View>
                 <Text style={s.tablePrice}>{MAINTENANCE_ADDON.display}</Text>

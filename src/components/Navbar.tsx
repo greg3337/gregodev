@@ -125,7 +125,7 @@ export default function Navbar() {
           </a>
           <button
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="p-2 rounded-lg text-muted hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
+            className="h-11 w-11 inline-flex shrink-0 items-center justify-center rounded-lg text-muted hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
             aria-label="Changer de thème"
           >
             {mounted ? (
@@ -147,7 +147,7 @@ export default function Navbar() {
         <div className="flex xl:hidden items-center gap-1">
           <button
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="p-2 rounded-lg text-muted hover:text-foreground transition-all"
+            className="h-11 w-11 inline-flex shrink-0 items-center justify-center rounded-lg text-muted hover:text-foreground transition-all"
             aria-label="Changer de thème"
           >
             {mounted ? (
@@ -157,7 +157,7 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="p-1 text-foreground"
+            className="h-11 w-11 inline-flex shrink-0 items-center justify-center rounded-lg text-foreground"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={mobileOpen}

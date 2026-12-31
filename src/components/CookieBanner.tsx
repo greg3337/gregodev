@@ -53,11 +53,11 @@ export default function CookieBanner() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 sm:px-6 sm:pb-6"
+            className="fixed bottom-0 left-0 right-0 z-50 px-2 pb-2 sm:px-4 sm:pb-4 lg:px-6 lg:pb-6"
           >
-            <div className="mx-auto flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-black/10 bg-background px-5 py-4 shadow-lg dark:border-white/10 sm:flex-row sm:items-center">
+            <div className="mx-auto flex max-w-3xl flex-col items-start gap-3 rounded-2xl border border-black/10 bg-background px-3 py-3 shadow-lg dark:border-white/10 sm:flex-row sm:items-center sm:px-4 sm:py-3">
               <div className="flex-1">
-                <p className="text-sm leading-relaxed text-muted">
+                <p className="text-sm leading-5 text-muted">
                   Aucun traceur Google Analytics ne sera chargé sans identifiant réel et sans votre accord. Vous pouvez modifier votre choix à tout moment.{" "}
                   <Link
                     href="/confidentialite"
@@ -76,14 +76,14 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => saveChoice("refused")}
-                  className="rounded-xl border border-black/10 px-4 py-2 text-sm text-muted transition-colors hover:border-black/20 hover:text-foreground dark:border-white/10 dark:hover:border-white/20"
+                  className="min-h-11 rounded-xl border border-black/10 px-4 py-2 text-sm text-muted transition-colors hover:border-black/20 hover:text-foreground dark:border-white/10 dark:hover:border-white/20"
                 >
                   Refuser
                 </button>
                 <button
                   type="button"
                   onClick={() => saveChoice("accepted")}
-                  className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent/90"
+                  className="min-h-11 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent/90"
                 >
                   Accepter
                 </button>
@@ -91,7 +91,7 @@ export default function CookieBanner() {
                   <button
                     type="button"
                     onClick={withdrawChoice}
-                    className="rounded-xl px-3 py-2 text-sm text-muted underline underline-offset-2 transition-colors hover:text-foreground"
+                    className="min-h-11 rounded-xl px-3 py-2 text-sm text-muted underline underline-offset-2 transition-colors hover:text-foreground"
                   >
                     Retirer mon choix
                   </button>

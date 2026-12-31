@@ -73,3 +73,7 @@ body {
   border-color: rgba(37, 99, 235, 0.5);
   box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
 }
+
+.dark a.text-accent:not(.bg-accent) {
+  color: var(--accent-light);
+}

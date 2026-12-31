@@ -14,7 +14,7 @@ const projects = [
     category: "Applications web et SaaS",
     title: "Mon Frigo Malin",
     href: "https://monfrigomalin.fr",
-    tag: "Application web · Projet applicatif",
+    tag: "Projet personnel · application web",
     description:
       "Projet applicatif personnel consacré à la gestion des ingrédients et aux suggestions de recettes. Mon Frigo Malin illustre le développement d’une expérience numérique pensée pour un usage mobile.",
     tech: ["Next.js", "Gemini AI", "PWA", "Tailwind CSS"],
@@ -150,7 +150,7 @@ export default function Projets() {
                               <h4 className="text-xl font-bold text-foreground">
                                 {project.title}
                               </h4>
-                              <span className="text-sm font-medium text-accent">
+                              <span className={`inline-flex mt-1 rounded-full border px-2.5 py-1 text-xs font-medium ${project.flagship ? "border-accent/30 bg-accent/10 text-accent" : "border-foreground/15 bg-black/[0.03] text-muted dark:bg-white/[0.04]"}`}>
                                 {project.tag}
                               </span>
                             </div>

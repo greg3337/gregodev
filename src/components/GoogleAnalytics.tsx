@@ -64,6 +64,14 @@ export default function GoogleAnalytics() {
     analyticsWindow.gtag("consent", "update", { analytics_storage: "granted" });
     analyticsWindow.gtag("config", GA_ID, { anonymize_ip: true });
 
+    const handleConversion = (event: Event) => {
+      const detail = (event as CustomEvent<{ eventName: string; params?: Record<string, string | boolean> }>).detail;
+      if (detail?.eventName === "generate_lead" || detail?.eventName === "quote_pdf_download") {
+        analyticsWindow.gtag?.("event", detail.eventName, detail.params ?? {});
+      }
+    };
+    window.addEventListener("gregodev-conversion", handleConversion);
+
     if (!document.querySelector("script[data-ga4-loader]")) {
       const script = document.createElement("script");
       script.async = true;
@@ -71,6 +79,8 @@ export default function GoogleAnalytics() {
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
       document.head.appendChild(script);
     }
+
+    return () => window.removeEventListener("gregodev-conversion", handleConversion);
   }, [consent]);
 
   return null;

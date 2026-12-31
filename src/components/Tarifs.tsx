@@ -33,7 +33,7 @@ const websitePlans = [
     name: "Vitrine Pro",
     price: "1 500 €",
     description: "Le site qui convertit vos visiteurs en clients",
-    badge: "Le plus populaire",
+    badge: null,
     features: [
       "Site vitrine de 5 à 8 pages",
       "Design responsive et animations",

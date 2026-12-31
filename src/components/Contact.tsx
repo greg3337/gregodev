@@ -249,8 +249,13 @@ export default function Contact() {
         body: JSON.stringify({ ...form, requestId: submission.current.id }),
       });
       const result = await res.json();
-      if (res.ok && result.status === "sent") setStatus("success");
-      else if (res.ok && result.status === "partial") setStatus("partial");
+      if (res.ok && result.status === "sent") {
+        setStatus("success");
+        window.dispatchEvent(new CustomEvent("gregodev-conversion", { detail: { eventName: "generate_lead", params: { method: "contact_form" } } }));
+      } else if (res.ok && result.status === "partial") {
+        setStatus("partial");
+        window.dispatchEvent(new CustomEvent("gregodev-conversion", { detail: { eventName: "generate_lead", params: { method: "contact_form", delivery_status: "partial" } } }));
+      }
       else if (result.status === "rejected" || res.status === 400) setStatus("error");
       else setStatus("unknown");
     } catch {
@@ -539,6 +544,12 @@ export default function Contact() {
                       </span>
                     </label>
 
+                    {status === "error" && (
+                      <p role="alert" aria-live="assertive" className="text-sm text-red-500">
+                        Votre message n&apos;a pas été transmis. Vérifiez les champs signalés ou réessayez.
+                      </p>
+                    )}
+
                     {/* Submit */}
                     <button
                       type="submit"
@@ -555,7 +566,7 @@ export default function Contact() {
                           Envoi en cours...
                         </>
                       ) : status === "error" ? (
-                        "⚠ Erreur — Réessayez"
+                        "Erreur — Réessayez"
                       ) : (
                         <>
                           <Send size={16} />

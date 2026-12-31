@@ -38,7 +38,7 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <section className="relative flex min-h-0 items-center justify-center overflow-hidden px-0 pb-12 pt-24 md:min-h-screen md:pt-16 md:pb-16">
       <div className="absolute inset-0 dot-grid opacity-40 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -67,12 +67,12 @@ export default function Hero() {
           variants={fadeInUp}
           className="text-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
         >
-          Trois prestations distinctes : création ou refonte de sites web, développement d’applications web et SaaS, et automatisation ou intégration de solutions IA. Chaque projet est défini selon votre besoin et son périmètre. Basé à Bordeaux, j’interviens en Gironde et accompagne aussi les projets à distance.
+          Création ou refonte de sites web, applications web et SaaS, automatisation et intégration IA : des prestations adaptées au besoin et au périmètre de chaque projet. Basé à Bordeaux, j’interviens en Gironde et à distance.
         </motion.p>
 
         <motion.div
           variants={fadeInUp}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+          className="flex flex-col sm:flex-row gap-3 justify-center mb-8 md:mb-16"
         >
           <motion.a
             href="/devis"

@@ -199,6 +199,7 @@ export default function DevisSimulator() {
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; message?: string }>({});
   const [touchedFields, setTouchedFields] = useState<{ name?: boolean; message?: boolean }>({});
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfError, setPdfError] = useState(false);
   const requestId = useRef<string | null>(null);
   const submitting = useRef(false);
 
@@ -239,8 +240,13 @@ export default function DevisSimulator() {
         }),
       });
       const result = await res.json();
-      if (res.ok && result.status === "sent") setFormStatus("success");
-      else if (res.ok && result.status === "partial") setFormStatus("partial");
+      if (res.ok && result.status === "sent") {
+        setFormStatus("success");
+        window.dispatchEvent(new CustomEvent("gregodev-conversion", { detail: { eventName: "generate_lead", params: { method: "quote_simulator" } } }));
+      } else if (res.ok && result.status === "partial") {
+        setFormStatus("partial");
+        window.dispatchEvent(new CustomEvent("gregodev-conversion", { detail: { eventName: "generate_lead", params: { method: "quote_simulator", delivery_status: "partial" } } }));
+      }
       else if (result.status === "rejected" || res.status === 400) setFormStatus("error");
       else setFormStatus("unknown");
     } catch {
@@ -286,6 +292,7 @@ export default function DevisSimulator() {
 
   async function downloadPDF(includePersonalDetails = true) {
     if (!quote) return;
+    setPdfError(false);
     setPdfLoading(true);
     try {
       const [{ pdf }, { DevisRecapPDF }] = await Promise.all([
@@ -319,6 +326,9 @@ export default function DevisSimulator() {
       a.click();
       document.body.removeChild(a);
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.dispatchEvent(new CustomEvent("gregodev-conversion", { detail: { eventName: "quote_pdf_download", params: { personal_details_included: includePersonalDetails } } }));
+    } catch {
+      setPdfError(true);
     } finally {
       setPdfLoading(false);
     }
@@ -728,6 +738,11 @@ export default function DevisSimulator() {
                 <Download size={16} />
                 {pdfLoading ? "Génération du PDF…" : "Télécharger mon récapitulatif PDF"}
               </button>
+              {pdfError && (
+                <p role="alert" className="text-sm text-red-500" aria-live="assertive">
+                  Le PDF n&apos;a pas pu être généré. Réessayez dans un instant.
+                </p>
+              )}
 
               {/* Contact form */}
               <div className="card-border rounded-2xl p-6 bg-black/[0.03] dark:bg-white/[0.02]">
